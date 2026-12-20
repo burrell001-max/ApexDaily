@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "phone-backup-without-subscription",
+    "title": "How to Back Up Your Phone Without Paying a Monthly Fee",
+    "date": "2026-12-20",
+    "category": "Technology",
+    "author": "ApexDaily Editors",
+    "excerpt": "Your phone holds years of photos, contacts and documents. Here is how to back them up with free tools and a simple monthly habit, without paying for extra storage.",
+    "readTime": "5 min read",
+    "tags": ["backup", "phone", "free tools", "photos"],
+    "file": "phone-backup-without-subscription.html"
+  },
+  {
+    "slug": "grocery-budget-that-works",
+    "title": "A Grocery Budget That Survives Real Life",
+    "date": "2026-12-18",
+    "category": "Money",
+    "author": "ApexDaily Editors",
+    "excerpt": "A grocery budget only works if it fits your week. Set a weekly number, plan three dinners instead of seven, and use a few simple rules at the shop.",
+    "readTime": "6 min read",
+    "tags": ["groceries", "budgeting", "saving money", "meal planning"],
+    "file": "grocery-budget-that-works.html"
+  },
+  {
+    "slug": "bedtime-routine-sleep",
+    "title": "A Bedtime Routine That Helps You Fall Asleep Faster",
+    "date": "2026-12-16",
+    "category": "Health",
+    "author": "ApexDaily Editors",
+    "excerpt": "Good sleep starts an hour before bed. A few simple steps, done at the same time each night, help you fall asleep faster without screens.",
+    "readTime": "5 min read",
+    "tags": ["sleep", "evening routine", "habits", "health"],
+    "file": "bedtime-routine-sleep.html"
+  },
+  {
+    "slug": "90-minute-focus-block",
+    "title": "The 90-Minute Focus Block: A Simple Way to Get Real Work Done",
+    "date": "2026-12-14",
+    "category": "Productivity",
+    "author": "ApexDaily Editors",
+    "excerpt": "Most to-do lists fail because they mix tiny tasks with deep work. A 90-minute block gives your hardest task a real home on the calendar.",
+    "readTime": "6 min read",
+    "tags": ["focus", "deep work", "time blocking", "planning"],
+    "file": "90-minute-focus-block.html"
+  },
+  {
+    "slug": "cut-forgotten-subscriptions",
+    "title": "How to Find and Cut the Subscriptions You Forgot You Were Paying For",
+    "date": "2026-12-08",
+    "category": "Money",
+    "author": "ApexDaily Editors",
+    "excerpt": "Small monthly charges add up fast. Here is a calm, step-by-step way to list every subscription, decide what stays, and cancel the rest without losing access you paid for.",
+    "readTime": "5 min read",
+    "tags": ["budgeting", "subscriptions", "saving money", "personal finance"],
+    "file": "cut-forgotten-subscriptions.html"
+  },
+  {
+    "slug": "second-brain-free-tools",
+    "title": "A Second Brain That Runs on Free Tools",
+    "date": "2026-12-02",
+    "category": "Technology",
+    "author": "ApexDaily Editors",
+    "excerpt": "You do not need an expensive notes app to keep track of what you learn. A plain folder, a clear naming rule, and a weekly review are enough to start.",
+    "readTime": "5 min read",
+    "tags": ["notes", "free tools", "knowledge management", "digital organization"],
+    "file": "second-brain-free-tools.html"
+  },
+  {
+    "slug": "daily-walk-brain",
+    "title": "Why a Daily Walk Does More for Your Brain Than You Think",
+    "date": "2026-11-25",
+    "category": "Health",
+    "author": "ApexDaily Editors",
+    "excerpt": "A walk is not just exercise for your legs. It changes how you think, helps you solve problems, and gives your attention a break from screens.",
+    "readTime": "5 min read",
+    "tags": ["walking", "brain health", "habits", "movement"],
+    "file": "daily-walk-brain.html"
+  },
+  {
+    "slug": "home-office-under-200",
+    "title": "A Home Office Setup That Costs Less Than $200",
+    "date": "2026-11-18",
+    "category": "Lifestyle",
+    "author": "ApexDaily Editors",
+    "excerpt": "You can build a desk you actually want to sit at without spending like a startup. Start with the three items that change how your body feels, then stop.",
+    "readTime": "6 min read",
+    "tags": ["home office", "budget", "workspace", "ergonomics"],
+    "file": "home-office-under-200.html"
+  }
+]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article | ApexDaily Blog</title>
+  <meta name="description" content="Read practical guides on productivity, money, technology, health and everyday life from ApexDaily Blog.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" id="canonical-link" href="https://apexdaily.xyz/post.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph (script.js updates title, description and url for the chosen post) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ApexDaily Blog">
+  <meta property="og:title" content="Article | ApexDaily Blog">
+  <meta property="og:description" content="Read practical guides on productivity, money, technology, health and everyday life from ApexDaily Blog.">
+  <meta property="og:url" content="https://apexdaily.xyz/post.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Article | ApexDaily Blog">
+  <meta name="twitter:description" content="Read practical guides on productivity, money, technology, health and everyday life from ApexDaily Blog.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="ApexDaily Blog home">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#111111"/>
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+          <circle cx="24" cy="24" r="18.6" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.55"/>
+          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
+        </svg>
+        <span class="brand-name">ApexDaily</span>
+        <span class="brand-pill">Blog</span>
+      </a>
+      <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="nav-overlay"></div>
+  <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Menu</span>
+      <button type="button" class="drawer-close" id="nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#posts">All articles</a>
+      <span class="drawer-sep" aria-hidden="true"></span>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <p class="drawer-note">ApexDaily Blog &middot; apexdaily.xyz<br>Short reads for a sharper day.</p>
+  </nav>
+
+  <main id="main">
+    <!-- ============================================================
+         AD SLOT 1: TOP BANNER (below the header, above the article)
+         Paste your Google AdSense or Adsterra code inside the ad-box div.
+         Keep the box size in styles.css (728x90 leaderboard).
+         ============================================================ -->
+    <div class="wrap ad-top">
+      <aside class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-box ad-box--leaderboard" data-ad-slot="top-banner">
+          <!-- Paste top banner ad code here -->
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap post-shell" id="post-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="index.html#posts" id="crumb-cat">Articles</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current" id="crumb-title">Article</span>
+      </nav>
+
+      <div class="post-status" id="post-status">Loading article&hellip;</div>
+
+      <article class="post-layout" id="post-article" hidden>
+        <div class="post-main">
+          <header class="post-header">
+            <span class="badge" id="post-category"></span>
+            <h1 id="post-title"></h1>
+            <div class="post-meta">
+              <span>By <strong id="post-author">ApexDaily Editors</strong></span>
+              <span class="dot" aria-hidden="true"></span>
+              <time id="post-date"></time>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="post-readtime"></span>
+            </div>
+          </header>
+
+          <!-- Article body is loaded from posts/<file>.html. Ads never sit inside this element. -->
+          <div class="post-body" id="post-body"></div>
+
+          <div class="post-tags" id="post-tags" aria-label="Tags"></div>
+
+          <!-- ============================================================
+               AD SLOT 2: IN-CONTENT BREAK (after the article, before related posts)
+               Paste your in-article ad code inside the ad-box div.
+               ============================================================ -->
+          <aside class="ad-slot" aria-label="Advertisement">
+            <span class="ad-label">Advertisement</span>
+            <div class="ad-box ad-box--inline" data-ad-slot="in-content">
+              <!-- Paste in-content ad code here -->
+            </div>
+          </aside>
+        </div>
+
+        <aside class="post-sidebar">
+          <div class="side-card">
+            <h2>More from ApexDaily</h2>
+            <ul class="side-list" id="sidebar-list">
+              <li>Loading&hellip;</li>
+            </ul>
+          </div>
+
+          <!-- ============================================================
+               AD SLOT 3: SIDEBAR UNIT (300x250)
+               Shown beside the article on desktop and below it on mobile.
+               Paste your ad code inside the ad-box div.
+               ============================================================ -->
+          <aside class="ad-slot" aria-label="Advertisement">
+            <span class="ad-label">Advertisement</span>
+            <div class="ad-box ad-box--rect" data-ad-slot="sidebar">
+              <!-- Paste 300x250 ad code here -->
+            </div>
+          </aside>
+        </aside>
+      </article>
+
+      <section class="related" id="related-section" aria-labelledby="related-title">
+        <h2 id="related-title">Related posts</h2>
+        <div class="related-grid" id="related-grid"></div>
+      </section>
+
+      <!-- ============================================================
+           AD SLOT 4: BOTTOM UNIT (below related posts)
+           Paste your bottom ad code inside the ad-box div.
+           ============================================================ -->
+      <aside class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-box ad-box--leaderboard" data-ad-slot="bottom">
+          <!-- Paste bottom ad code here -->
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#111111"/>
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
+        </svg>
+        <span>ApexDaily Blog</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 ApexDaily Blog &middot; apexdaily.xyz</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

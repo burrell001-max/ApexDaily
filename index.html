@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApexDaily Blog | Practical Guides for Work, Money, Tech and Health</title>
+  <meta name="description" content="ApexDaily Blog publishes clear, practical articles on productivity, money, technology, health and everyday life. Short reads, real steps, no filler.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://apexdaily.xyz/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ApexDaily Blog">
+  <meta property="og:title" content="ApexDaily Blog | Practical Guides for Work, Money, Tech and Health">
+  <meta property="og:description" content="Clear, practical articles on productivity, money, technology, health and everyday life. Short reads, real steps, no filler.">
+  <meta property="og:url" content="https://apexdaily.xyz/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ApexDaily Blog">
+  <meta name="twitter:description" content="Clear, practical articles on productivity, money, technology, health and everyday life.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="ApexDaily Blog home">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#111111"/>
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+          <circle cx="24" cy="24" r="18.6" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.55"/>
+          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
+        </svg>
+        <span class="brand-name">ApexDaily</span>
+        <span class="brand-pill">Blog</span>
+      </a>
+      <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="nav-overlay"></div>
+  <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Menu</span>
+      <button type="button" class="drawer-close" id="nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-nav">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html#posts">All articles</a>
+      <span class="drawer-sep" aria-hidden="true"></span>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <p class="drawer-note">ApexDaily Blog &middot; apexdaily.xyz<br>Short reads for a sharper day.</p>
+  </nav>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>ApexDaily <span class="accent">Blog</span></h1>
+      <p>Practical guides for work, money, technology and health. Clear steps, honest advice, and reads that fit into a coffee break.</p>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+        </svg>
+        <label class="sr-only" for="search-input">Search articles</label>
+        <input type="search" id="search-input" placeholder="Search articles, topics or tags" autocomplete="off">
+      </div>
+      <div class="filters" id="category-filters" role="group" aria-label="Filter by category"></div>
+    </section>
+
+    <section class="section wrap" id="posts" aria-label="Articles">
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="post-grid" id="post-grid">
+        <noscript>
+          <div class="empty-state">
+            <strong>JavaScript is off</strong>
+            Turn it on to browse and filter ApexDaily articles.
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#111111"/>
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
+        </svg>
+        <span>ApexDaily Blog</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 ApexDaily Blog &middot; apexdaily.xyz</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

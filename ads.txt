@@ -1,0 +1,2 @@
+# ads.txt for ApexDaily Blog (apexdaily.xyz)
+google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0
