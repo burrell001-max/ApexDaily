@@ -1,0 +1,29 @@
+/* Paste into src/app/globals.css (after the Tailwind directives). */
+:root {
+  --gold: #D4AF37;
+  --gold-dark: #8A6A0A;      /* hover + text on light backgrounds (AA contrast) */
+  --gold-light: #F5D77A;
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --text: #17140D;
+  --muted: #5E584A;
+  --border: #E6E0CF;
+  --on-gold: #1A1405;        /* text on gold buttons */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B0B0F;
+    --surface: #16161D;
+    --text: #F4F0E6;
+    --muted: #A8A292;
+    --border: #2A2A33;
+    --gold-dark: #E6C45A;    /* on dark backgrounds, "dark gold" becomes the brighter one */
+  }
+}
+:root[data-theme="light"] { --bg:#FAF8F3; --surface:#fff; --text:#17140D; --muted:#5E584A; --border:#E6E0CF; --gold-dark:#8A6A0A; }
+:root[data-theme="dark"]  { --bg:#0B0B0F; --surface:#16161D; --text:#F4F0E6; --muted:#A8A292; --border:#2A2A33; --gold-dark:#E6C45A; }
+
+body { background: var(--bg); color: var(--text); }
+.btn-gold { background: var(--gold); color: var(--on-gold); font-weight: 700; border-radius: 9999px; padding: .7rem 1.4rem; }
+.btn-gold:hover { background: var(--gold-light); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
