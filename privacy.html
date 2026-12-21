@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | ApexDaily Blog</title>
-  <meta name="description" content="How ApexDaily Blog handles your data: no accounts, no email list, and clear details on cookies, ads, analytics and your choices.">
+  <meta name="description" content="How ApexDaily Blog handles your data: newsletter emails, GitHub Discussions comments, cookies, ads, analytics and your choices.">
   <meta name="theme-color" content="#ffffff">
   <meta name="google-adsense-account" content="ca-pub-5783852883880667">
   <link rel="canonical" href="https://burrell001-max.github.io/ApexDaily/privacy.html">
@@ -14,12 +14,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=20261221b">
+  <link rel="stylesheet" href="./styles.css?v=20261221d">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
   <meta property="og:title" content="Privacy Policy | ApexDaily Blog">
-  <meta property="og:description" content="How ApexDaily Blog handles cookies, ads and your privacy.">
+  <meta property="og:description" content="How ApexDaily Blog handles cookies, ads, newsletter emails and comments.">
   <meta property="og:url" content="https://burrell001-max.github.io/ApexDaily/privacy.html">
   <meta property="og:image" content="https://burrell001-max.github.io/ApexDaily/assets/logo.png">
   <meta property="og:image:width" content="512">
@@ -28,36 +28,42 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Privacy Policy | ApexDaily Blog">
-  <meta name="twitter:description" content="How ApexDaily Blog handles cookies, ads and your privacy.">
+  <meta name="twitter:description" content="How ApexDaily Blog handles cookies, ads, newsletter emails and comments.">
   <meta name="twitter:image" content="https://burrell001-max.github.io/ApexDaily/assets/logo.png">
 </head>
 <body data-base="">
   <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
+      <header class="site-header">
     <div class="header-pill">
       <a class="brand" href="index.html" aria-label="ApexDaily home">
         <img class="brand-logo" src="assets/logo.png" width="40" height="40" alt="">
         <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
+        <a href="community.html">Community</a>
         <div class="nav-dropdown">
-          <button type="button" class="nav-drop-toggle" id="cat-toggle" aria-expanded="false" aria-controls="category-menu">
-            Categories
+          <button type="button" class="nav-drop-toggle" id="tools-toggle" aria-expanded="false" aria-controls="tools-menu">
+            Tools
             <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <ul class="nav-drop-menu" id="category-menu" hidden>
-            <li><a href="index.html#posts">All articles</a></li>
+          <ul class="nav-drop-menu" id="tools-menu" hidden>
+            <li><a href="tools/index.html">All tools</a></li>
+            <li><a href="tools/subscription-cost-calculator.html">Subscription cost calculator</a></li>
+            <li><a href="tools/grocery-budget-planner.html">Grocery budget planner</a></li>
+            <li><a href="tools/focus-timer.html">Focus timer</a></li>
+            <li><a href="tools/sleep-calculator.html">Sleep calculator</a></li>
+            <li><a href="tools/emergency-fund-calculator.html">Emergency fund calculator</a></li>
           </ul>
         </div>
+        <a href="index.html#posts">Guides</a>
+        <a href="index.html?category=All#posts">Blog</a>
         <a href="index.html#faq">FAQ</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
       </nav>
       <div class="header-actions">
-        <span class="badge-free">&#10003; Free to read</span>
-        <a class="btn-start" href="index.html#posts">Latest posts</a>
+        <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
+        <a class="nav-subscribe" href="subscribe.html">Subscribe</a>
+        <a class="btn-start" href="index.html#posts">Start reading</a>
         <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -65,7 +71,7 @@
     </div>
   </header>
 
-    <div class="drawer-overlay" id="nav-overlay"></div>
+      <div class="drawer-overlay" id="nav-overlay"></div>
   <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
     <div class="drawer-head">
       <span class="drawer-title">Menu</span>
@@ -73,9 +79,23 @@
     </div>
     <div class="drawer-nav">
       <a href="index.html">Home</a>
-      <a href="index.html#posts">Latest posts</a>
-      <a href="index.html#topics">Browse by topic</a>
-      <a href="index.html#how">How it works</a>
+      <a href="community.html">Community</a>
+      <div class="drawer-group">
+        <button type="button" class="drawer-group-toggle" id="tools-drawer-toggle" aria-expanded="false" aria-controls="tools-drawer-list">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="drawer-group-list" id="tools-drawer-list" hidden>
+          <a href="tools/index.html">All tools</a>
+          <a href="tools/subscription-cost-calculator.html">Subscription cost calculator</a>
+          <a href="tools/grocery-budget-planner.html">Grocery budget planner</a>
+          <a href="tools/focus-timer.html">Focus timer</a>
+          <a href="tools/sleep-calculator.html">Sleep calculator</a>
+          <a href="tools/emergency-fund-calculator.html">Emergency fund calculator</a>
+        </div>
+      </div>
+      <a href="index.html#posts">Guides</a>
+      <a href="index.html?category=All#posts">Blog</a>
       <a href="index.html#faq">FAQ</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
@@ -83,7 +103,9 @@
       <a href="terms.html">Terms of Use</a>
     </div>
     <div class="drawer-actions">
-      <a class="btn-start" href="index.html#posts">Latest posts</a>
+      <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
+      <a class="drawer-subscribe" href="subscribe.html">Subscribe</a>
+      <a class="btn-start" href="index.html#posts">Start reading</a>
     </div>
     <p class="drawer-note">ApexDaily &middot; burrell001-max.github.io/ApexDaily<br>Short reads for a sharper day.</p>
   </nav>
@@ -100,10 +122,12 @@
         <p>This policy applies to <strong>burrell001-max.github.io/ApexDaily</strong> ("ApexDaily Blog", "we", "us"). By using this website you agree to this policy. If you do not agree, please do not use the site.</p>
 
         <h2>What we collect</h2>
-        <p>ApexDaily Blog is a static reading site. We do not offer accounts, sign-ups or comments, and we do not ask for your name, address or payment details.</p>
+        <p>ApexDaily Blog is a static reading site. We do not offer site accounts or paid sign-ups, and we do not ask for your name, address or payment details.</p>
         <ul>
           <li><strong>Messages you send us.</strong> If you email us, we receive your email address and whatever you write. We use it only to reply and keep it only as long as needed.</li>
           <li><strong>Basic server logs.</strong> GitHub Pages, which hosts this site, may record standard technical data such as IP address, browser type and the pages you open. This is used for security and to keep the site running.</li>
+          <li><strong>Newsletter email.</strong> If you subscribe through the <a href="subscribe.html">Subscribe page</a>, we collect the email address you enter and use it only to send new guides. The form sends it through our email form provider (for example Formspree). Every email includes an unsubscribe link, and you can ask us to delete your address at any time.</li>
+          <li><strong>Community comments.</strong> Comments on the <a href="community.html">Community page</a> are hosted by GitHub Discussions and shown through giscus. If you post a comment, GitHub stores your GitHub account name and the comment under GitHub&rsquo;s own privacy policy. We do not receive your email address from GitHub.</li>
           <li><strong>Cookies and similar technologies.</strong> Third-party advertising and analytics partners (see below) may set cookies or read device identifiers in your browser.</li>
         </ul>
 
@@ -123,13 +147,15 @@
         <ul>
           <li>To run, secure and improve the website.</li>
           <li>To reply to messages you send us.</li>
+          <li>To send the newsletter, if you subscribed to it.</li>
+          <li>To show community comments on the Community page.</li>
           <li>To show and measure advertising, where ads are enabled.</li>
           <li>To meet legal obligations.</li>
         </ul>
         <p>We do not sell your personal information.</p>
 
         <h2>Your rights</h2>
-        <p>Depending on where you live (for example in the EU, UK or California), you may have the right to ask what personal data we hold, to correct it, or to delete it. Since we hold almost no personal data, most requests are simple to answer. Email hello [at] apexdaily [dot] xyz and we will respond within 30 days.</p>
+        <p>Depending on where you live (for example in the EU, UK or California), you may have the right to ask what personal data we hold, to correct it, or to delete it. Since we hold almost no personal data, most requests are simple to answer. Email hello [at] apexdaily [dot] xyz and we will respond within 30 days. To leave the newsletter, use the unsubscribe link in any email or ask us and we will delete your address.</p>
 
         <h2>Children</h2>
         <p>This site is not directed at children under 13. We do not knowingly collect personal information from children.</p>
@@ -144,11 +170,11 @@
         <p>Questions about privacy? Email hello [at] apexdaily [dot] xyz or use the <a href="contact.html">Contact page</a>.</p>
       </div>
 
-      <p class="updated">Last updated: December 20, 2026</p>
+      <p class="updated">Last updated: December 21, 2026</p>
     </div>
   </main>
 
-    <footer class="site-footer">
+      <footer class="site-footer">
     <div class="footer-panel">
       <div class="footer-grid">
         <div class="footer-about">
@@ -185,11 +211,23 @@
             <li><a href="index.html#posts">Latest posts</a></li>
           </ul>
         </nav>
+        <nav class="footer-col" aria-label="Free tools">
+          <h2 class="footer-heading">Free tools</h2>
+          <ul class="footer-list" id="footer-tools">
+            <li><a href="tools/index.html">All tools</a></li>
+            <li><a href="tools/subscription-cost-calculator.html">Subscription cost calculator</a></li>
+            <li><a href="tools/grocery-budget-planner.html">Grocery budget planner</a></li>
+            <li><a href="tools/focus-timer.html">Focus timer</a></li>
+            <li><a href="tools/sleep-calculator.html">Sleep calculator</a></li>
+            <li><a href="tools/emergency-fund-calculator.html">Emergency fund calculator</a></li>
+          </ul>
+        </nav>
         <nav class="footer-col" aria-label="ApexDaily">
           <h2 class="footer-heading">ApexDaily</h2>
           <ul class="footer-list">
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="subscribe.html">Subscribe</a></li>
             <li><a href="index.html#posts">All articles</a></li>
           </ul>
         </nav>
@@ -205,6 +243,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=20261221b" defer></script>
+  <script src="./script.js?v=20261221d" defer></script>
 </body>
 </html>

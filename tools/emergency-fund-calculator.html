@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency Fund Calculator | ApexDaily Blog</title>
+  <meta name="description" content="Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <link rel="canonical" href="https://burrell001-max.github.io/ApexDaily/tools/emergency-fund-calculator.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=20261221d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ApexDaily Blog">
+  <meta property="og:title" content="Emergency fund calculator | ApexDaily Blog">
+  <meta property="og:description" content="Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.">
+  <meta property="og:url" content="https://burrell001-max.github.io/ApexDaily/tools/emergency-fund-calculator.html">
+  <meta property="og:image" content="https://burrell001-max.github.io/ApexDaily/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ApexDaily Blog gold Apex Warrior emblem">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Emergency fund calculator | ApexDaily Blog">
+  <meta name="twitter:description" content="Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/ApexDaily/assets/logo.png">
+</head>
+<body data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-pill">
+      <a class="brand" href="../index.html" aria-label="ApexDaily home">
+        <img class="brand-logo" src="../assets/logo.png" width="40" height="40" alt="">
+        <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../community.html">Community</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-toggle" id="tools-toggle" aria-expanded="false" aria-controls="tools-menu" aria-current="page">
+            Tools
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-drop-menu" id="tools-menu" hidden>
+            <li><a href="../tools/index.html">All tools</a></li>
+            <li><a href="../tools/subscription-cost-calculator.html">Subscription cost calculator</a></li>
+            <li><a href="../tools/grocery-budget-planner.html">Grocery budget planner</a></li>
+            <li><a href="../tools/focus-timer.html">Focus timer</a></li>
+            <li><a href="../tools/sleep-calculator.html">Sleep calculator</a></li>
+            <li><a href="../tools/emergency-fund-calculator.html" aria-current="page">Emergency fund calculator</a></li>
+          </ul>
+        </div>
+        <a href="../index.html#posts">Guides</a>
+        <a href="../index.html?category=All#posts">Blog</a>
+        <a href="../index.html#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
+        <a class="nav-subscribe" href="../subscribe.html">Subscribe</a>
+        <a class="btn-start" href="../index.html#posts">Start reading</a>
+        <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="nav-overlay"></div>
+  <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Menu</span>
+      <button type="button" class="drawer-close" id="nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-nav">
+      <a href="../index.html">Home</a>
+      <a href="../community.html">Community</a>
+      <div class="drawer-group">
+        <button type="button" class="drawer-group-toggle" id="tools-drawer-toggle" aria-expanded="true" aria-controls="tools-drawer-list" aria-current="page">
+          Tools
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="drawer-group-list" id="tools-drawer-list">
+          <a href="../tools/index.html">All tools</a>
+          <a href="../tools/subscription-cost-calculator.html">Subscription cost calculator</a>
+          <a href="../tools/grocery-budget-planner.html">Grocery budget planner</a>
+          <a href="../tools/focus-timer.html">Focus timer</a>
+          <a href="../tools/sleep-calculator.html">Sleep calculator</a>
+          <a href="../tools/emergency-fund-calculator.html" aria-current="page">Emergency fund calculator</a>
+        </div>
+      </div>
+      <a href="../index.html#posts">Guides</a>
+      <a href="../index.html?category=All#posts">Blog</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Use</a>
+    </div>
+    <div class="drawer-actions">
+      <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
+      <a class="drawer-subscribe" href="../subscribe.html">Subscribe</a>
+      <a class="btn-start" href="../index.html#posts">Start reading</a>
+    </div>
+    <p class="drawer-note">ApexDaily &middot; burrell001-max.github.io/ApexDaily<br>Short reads for a sharper day.</p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="index.html">Tools</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current">Emergency fund calculator</span>
+      </nav>
+      <header class="page-header">
+        <p class="eyebrow">Free tool</p>
+        <h1>Emergency fund calculator</h1>
+        <p>Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.</p>
+      </header>
+      <section class="tool-card" aria-label="Emergency fund calculator">
+        <form id="ef-form" novalidate>
+          <div class="tool-grid tool-grid--2">
+            <label class="tool-field" for="ef-expenses">Monthly essential expenses ($)
+              <input type="number" id="ef-expenses" name="ef-expenses" min="0" step="10" inputmode="decimal" placeholder="1500">
+            </label>
+            <label class="tool-field" for="ef-months">How many months to cover
+              <select id="ef-months" name="ef-months">
+                <option value="3">3 months</option>
+                <option value="6">6 months</option>
+              </select>
+            </label>
+            <label class="tool-field" for="ef-saved">Already saved ($)
+              <input type="number" id="ef-saved" name="ef-saved" min="0" step="10" inputmode="decimal" value="0">
+            </label>
+            <label class="tool-field" for="ef-date">Save by this date
+              <input type="date" id="ef-date" name="ef-date">
+            </label>
+          </div>
+          <div class="tool-actions">
+            <button type="submit" class="btn btn-gold">Calculate</button>
+            <span class="tool-hint" id="ef-hint" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div class="tool-result" id="ef-result" hidden>
+          <p class="tool-total-label">Emergency fund target</p>
+          <p class="tool-total" id="ef-target">$0</p>
+          <ul class="tool-breakdown">
+            <li><span>Still to save</span><strong id="ef-left">$0</strong></li>
+            <li><span>Save each month to reach it by <span id="ef-date-label"></span></span><strong id="ef-monthly">-</strong></li>
+          </ul>
+        </div>
+      </section>
+      <section class="prose" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <p>Enter the amount you need to cover your essential monthly costs, such as rent, food, transport and bills. Choose 3 months for a starter fund or 6 months for a bigger cushion. The calculator multiplies the two numbers to show your target.</p>
+        <p>Add what you have already saved and a date you want to reach the target by. The calculator works out the number of months to that date and how much to put away each month. If you have already reached the target, it tells you so.</p>
+        <p class="tool-note">This is general information, not financial advice.</p>
+        <div class="tool-cta">
+          <a class="btn btn-gold" href="../posts/emergency-fund-500.html">Read the guide: build a $500 starter emergency fund</a>
+          <a class="btn btn-white" href="index.html">All free tools</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="../index.html" aria-label="ApexDaily home">
+            <img src="../assets/logo.png" width="44" height="44" alt="">
+            <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+          </a>
+          <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
+          <div class="footer-social" role="group" aria-label="ApexDaily on social media">
+            <a class="social-btn social-x" href="#" aria-label="ApexDaily on X (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.6l4.2 5.8L17.6 3H21l-6.5 8.2L21.4 21h-4.6l-4.5-6.2L7.1 21H3.7l6.9-8.7L4 3z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn social-fb" href="#" aria-label="ApexDaily on Facebook (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn social-pin" href="#" aria-label="ApexDaily on Pinterest (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.8-.2-2 0-2.8l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-.9 2-1.4 2.7A9 9 0 1 0 12 3z" fill="currentColor"/></svg>
+            </a>
+          </div>
+          <div class="footer-cta">
+            <a class="btn btn-gold btn-sm" href="../index.html#posts">Read the latest</a>
+            <a class="footer-text-link" href="../about.html">About ApexDaily</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Topics">
+          <h2 class="footer-heading">Topics</h2>
+          <ul class="footer-list" id="footer-topics">
+            <li><a href="../index.html#topics">All topics</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular reads">
+          <h2 class="footer-heading">Popular reads</h2>
+          <ul class="footer-list" id="footer-popular">
+            <li><a href="../index.html#posts">Latest posts</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Free tools">
+          <h2 class="footer-heading">Free tools</h2>
+          <ul class="footer-list" id="footer-tools">
+            <li><a href="../tools/index.html">All tools</a></li>
+            <li><a href="../tools/subscription-cost-calculator.html">Subscription cost calculator</a></li>
+            <li><a href="../tools/grocery-budget-planner.html">Grocery budget planner</a></li>
+            <li><a href="../tools/focus-timer.html">Focus timer</a></li>
+            <li><a href="../tools/sleep-calculator.html">Sleep calculator</a></li>
+            <li><a href="../tools/emergency-fund-calculator.html">Emergency fund calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="ApexDaily">
+          <h2 class="footer-heading">ApexDaily</h2>
+          <ul class="footer-list">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../subscribe.html">Subscribe</a></li>
+            <li><a href="../index.html#posts">All articles</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ApexDaily &middot; burrell001-max.github.io/ApexDaily</p>
+        <nav class="footer-nav" aria-label="Legal">
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261221d" defer></script>
+<script>
+(function () {
+  var form = document.getElementById("ef-form");
+  var expensesEl = document.getElementById("ef-expenses");
+  var monthsEl = document.getElementById("ef-months");
+  var savedEl = document.getElementById("ef-saved");
+  var dateEl = document.getElementById("ef-date");
+  var hint = document.getElementById("ef-hint");
+  var result = document.getElementById("ef-result");
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function isoDate(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  var defaultDate = new Date();
+  defaultDate.setDate(defaultDate.getDate() + 182);
+  dateEl.value = isoDate(defaultDate);
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var expenses = parseFloat(expensesEl.value);
+    var months = parseInt(monthsEl.value, 10) === 6 ? 6 : 3;
+    var saved = parseFloat(savedEl.value);
+    if (!isFinite(saved) || saved < 0) saved = 0;
+    if (!isFinite(expenses) || expenses <= 0) { hint.textContent = "Enter your monthly essential expenses above 0."; result.hidden = true; return; }
+    var target = expenses * months;
+    var left = Math.max(0, target - saved);
+    document.getElementById("ef-target").textContent = money(target);
+    document.getElementById("ef-left").textContent = money(left);
+    var monthlyEl = document.getElementById("ef-monthly");
+    var dateLabel = document.getElementById("ef-date-label");
+    var chosen = dateEl.value ? new Date(dateEl.value + "T00:00:00") : null;
+    hint.textContent = "";
+    if (left === 0) {
+      dateLabel.textContent = dateEl.value || "your date";
+      monthlyEl.textContent = money(0);
+      hint.textContent = "You have already saved this target.";
+    } else if (!chosen || isNaN(chosen.getTime())) {
+      dateLabel.textContent = "your date";
+      monthlyEl.textContent = "Pick a date";
+      hint.textContent = "Add a target date to see the monthly saving.";
+    } else {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var days = Math.ceil((chosen - today) / 86400000);
+      if (days <= 0) {
+        dateLabel.textContent = "today or earlier";
+        monthlyEl.textContent = "Pick a future date";
+        hint.textContent = "Choose a date in the future to see the monthly saving.";
+      } else {
+        var monthsLeft = Math.max(1, Math.round(days / 30.44));
+        dateLabel.textContent = chosen.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        monthlyEl.textContent = money(Math.ceil(left / monthsLeft));
+        hint.textContent = "About " + monthsLeft + (monthsLeft === 1 ? " month" : " months") + " from today.";
+      }
+    }
+    result.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

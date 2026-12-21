@@ -66,7 +66,7 @@
   }
 
   function postHref(post) {
-    return BASE + (post.file || ("posts/" + post.slug + ".html"));
+    return BASE + "post.html?slug=" + encodeURIComponent(post.slug || "");
   }
 
   function formatDate(iso) {
@@ -129,12 +129,15 @@
   var drawer = $("#nav-drawer");
   var overlay = $("#nav-overlay");
   var closeBtn = $("#nav-close");
-  var dropToggle = $("#cat-toggle");
-  var dropMenu = $("#category-menu");
+  var dropToggle = $("#tools-toggle");
+  var dropMenu = $("#tools-menu");
   var dropWrap = dropToggle ? dropToggle.closest(".nav-dropdown") : null;
+
+  var dropOpenedByHover = false;
 
   function setDropdown(open, restoreFocus) {
     if (!dropToggle || !dropMenu) return;
+    if (!open) dropOpenedByHover = false;
     dropToggle.setAttribute("aria-expanded", open ? "true" : "false");
     dropMenu.hidden = !open;
     if (!open && restoreFocus) dropToggle.focus();
@@ -183,7 +186,9 @@
     /* Keep Tab and Shift+Tab inside the open drawer. */
     drawer.addEventListener("keydown", function (event) {
       if (event.key !== "Tab" || !drawer.classList.contains("is-open")) return;
-      var items = $$("a[href], button", drawer);
+      var items = $$("a[href], button", drawer).filter(function (el) {
+        return el.offsetWidth > 0 || el.offsetHeight > 0;
+      });
       if (!items.length) return;
       var first = items[0];
       var last = items[items.length - 1];
@@ -198,8 +203,20 @@
   }
 
   if (dropToggle && dropMenu) {
+    var dropHoverTimer = null;
+    var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+    var menuLinks = function () { return $$("a[href]", dropMenu); };
+    var focusItem = function (index) {
+      var links = menuLinks();
+      if (!links.length) return;
+      links[(index + links.length) % links.length].focus();
+    };
+
     dropToggle.addEventListener("click", function (event) {
       event.stopPropagation();
+      /* If hover already opened the menu, the first click keeps it open. */
+      if (!dropMenu.hidden && dropOpenedByHover) { dropOpenedByHover = false; return; }
+      dropOpenedByHover = false;
       setDropdown(dropToggle.getAttribute("aria-expanded") !== "true");
     });
     dropMenu.addEventListener("click", function (event) {
@@ -210,13 +227,44 @@
       if (dropWrap && dropWrap.contains(event.target)) return;
       setDropdown(false);
     });
-    /* Close the menu when keyboard focus moves out of the dropdown. */
+
     if (dropWrap) {
+      /* Open on hover with a mouse; a short delay lets the pointer reach the menu. */
+      if (canHover) {
+        dropWrap.addEventListener("mouseenter", function () {
+          clearTimeout(dropHoverTimer);
+          if (dropMenu.hidden) { setDropdown(true); dropOpenedByHover = true; }
+        });
+        dropWrap.addEventListener("mouseleave", function () {
+          clearTimeout(dropHoverTimer);
+          dropHoverTimer = setTimeout(function () { setDropdown(false); }, 180);
+        });
+      }
+      /* Close the menu when keyboard focus moves out of the dropdown. */
       dropWrap.addEventListener("focusout", function (event) {
         if (dropMenu.hidden) return;
         var next = event.relatedTarget;
         if (next && dropWrap.contains(next)) return;
         setDropdown(false);
+      });
+      /* Keyboard: ArrowDown/ArrowUp open and move through the links; Home/End jump. */
+      dropWrap.addEventListener("keydown", function (event) {
+        var key = event.key;
+        var links = menuLinks();
+        var current = links.indexOf(document.activeElement);
+        if (event.target === dropToggle) {
+          if (key === "ArrowDown" || key === "ArrowUp") {
+            event.preventDefault();
+            setDropdown(true);
+            focusItem(key === "ArrowDown" ? 0 : -1);
+          }
+          return;
+        }
+        if (dropMenu.hidden) return;
+        if (key === "ArrowDown") { event.preventDefault(); focusItem(current + 1); }
+        else if (key === "ArrowUp") { event.preventDefault(); focusItem(current - 1); }
+        else if (key === "Home") { event.preventDefault(); focusItem(0); }
+        else if (key === "End") { event.preventDefault(); focusItem(-1); }
       });
     }
   }
@@ -233,6 +281,29 @@
   window.addEventListener("resize", function () {
     if (window.innerWidth >= 1060 && drawer && drawer.classList.contains("is-open")) setMenu(false, false);
   });
+
+  /* ---------- Drawer: Tools expandable group ---------- */
+
+  var drawerToolsToggle = $("#tools-drawer-toggle");
+  var drawerToolsList = $("#tools-drawer-list");
+  if (drawerToolsToggle && drawerToolsList) {
+    drawerToolsToggle.addEventListener("click", function () {
+      var isOpen = drawerToolsToggle.getAttribute("aria-expanded") === "true";
+      drawerToolsToggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      drawerToolsList.hidden = isOpen;
+    });
+  }
+
+  /* ---------- Sticky header (shrinks a little after 40px of scroll) ---------- */
+
+  var siteHeader = $(".site-header");
+  if (siteHeader) {
+    var syncHeader = function () {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    syncHeader();
+  }
 
   /* ---------- FAQ accordion (one open at a time) ---------- */
 
@@ -328,7 +399,10 @@
     if (footerTopics) {
       footerTopics.innerHTML = categories
         .map(function (cat) {
-          return '<li><a href="' + escapeHtml(BASE + "index.html#topic-" + catKey(cat)) + '">' + escapeHtml(cat) + "</a></li>";
+          return (
+            '<li><a href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
+            '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(cat) + "</a></li>"
+          );
         })
         .join("");
     }
@@ -382,22 +456,6 @@
     return escapeHtml(head) + ' <mark class="hl">' + escapeHtml(tail) + "</mark>";
   }
 
-  function fillCategoryMenu(categories) {
-    var menu = $("#category-menu");
-    if (!menu) return;
-    menu.innerHTML =
-      '<li><a href="' + escapeHtml(BASE + "index.html#posts") + '">All articles</a></li>' +
-      categories
-        .map(function (cat) {
-          return (
-            '<li><a href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat) + "#posts") +
-            '" data-category="' + escapeHtml(cat) + '"><span class="cat-dot" data-cat="' + escapeHtml(catKey(cat)) + '" aria-hidden="true"></span>' +
-            escapeHtml(cat) + "</a></li>"
-          );
-        })
-        .join("");
-  }
-
   function fillHeroCats(categories) {
     var box = $("#hero-cats");
     if (!box) return;
@@ -405,7 +463,8 @@
       .map(function (cat) {
         var key = catKey(cat);
         return (
-          '<a class="hero-cat" href="#topic-' + key + '" data-cat="' + key + '">' +
+          '<a class="hero-cat" href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
+          '" data-cat="' + key + '" data-category="' + escapeHtml(cat) + '">' +
           '<span class="hero-cat-icon">' + iconSvg(cat) + "</span>" +
           "<span>" + escapeHtml(cat) + "</span>" +
           "</a>"
@@ -467,7 +526,8 @@
           var x = 50 + 43 * Math.cos(angle);
           var y = 50 + 43 * Math.sin(angle);
           return (
-            '<a class="hub-node" href="#topic-' + catKey(cat) + '" data-cat="' + catKey(cat) + '"' +
+            '<a class="hub-node" href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
+            '" data-category="' + escapeHtml(cat) + '" data-cat="' + catKey(cat) + '"' +
             ' style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%"' +
             ' aria-label="' + escapeHtml(cat) + ' guides">' +
             iconSvg(cat) +
@@ -505,7 +565,9 @@
           '<section class="topic" id="topic-' + key + '" data-cat="' + key + '" aria-labelledby="topic-title-' + key + '">' +
           '<div class="topic-head">' +
           '<div class="topic-head-top">' +
-          '<h3 class="topic-title" id="topic-title-' + key + '">' + escapeHtml(cat) + "</h3>" +
+          '<h3 class="topic-title" id="topic-title-' + key + '"><a href="' +
+          escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
+          '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(cat) + "</a></h3>" +
           '<span class="count-pill">' + list.length + (list.length === 1 ? " article" : " articles") + "</span>" +
           "</div>" +
           '<p class="topic-desc">' + escapeHtml(catDesc(cat)) + "</p>" +
@@ -538,8 +600,8 @@
       if (visible.length === 0) {
         grid.innerHTML =
           '<div class="empty-state"><strong>No articles found</strong>' +
-          "Try a different word, or clear the filters to see all posts." +
-          '<br><button type="button" id="clear-filters">Clear search and filters</button></div>';
+          "No guide matches that search and category. Try another word, or clear the filters to see all guides." +
+          '<br><button type="button" id="clear-filters">Clear filters</button></div>';
         var clearBtn = $("#clear-filters");
         if (clearBtn) {
           clearBtn.addEventListener("click", function () {
@@ -551,10 +613,13 @@
       }
 
       if (resultCount) {
-        resultCount.textContent =
-          visible.length === allPosts.length
-            ? "Showing all " + allPosts.length + " articles"
-            : "Showing " + visible.length + " of " + allPosts.length + " articles";
+        if (visible.length === allPosts.length) {
+          resultCount.textContent = "Showing all " + allPosts.length + " articles";
+        } else if (state.category !== "All" && !state.query.trim()) {
+          resultCount.textContent = "Showing " + visible.length + " " + state.category + (visible.length === 1 ? " article" : " articles");
+        } else {
+          resultCount.textContent = "Showing " + visible.length + " of " + allPosts.length + " articles";
+        }
       }
     };
 
@@ -570,13 +635,25 @@
       if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     };
 
-    var applyCategory = function (name) {
+    /* The top of the grid sits just below the sticky header (html scroll-padding-top). */
+    var scrollToGrid = function (smooth) {
+      grid.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "auto", block: "start" });
+    };
+
+    var updateUrl = function () {
+      if (!window.history || !window.history.replaceState) return;
+      var url = window.location.pathname + (state.category === "All" ? "" : "?category=" + encodeURIComponent(state.category));
+      window.history.replaceState(null, "", url);
+    };
+
+    var applyCategory = function (name, smoothScroll) {
       if (allPosts.length === 0) return;
       var known = name === "All" || allPosts.some(function (post) { return post.category === name; });
       state.category = known ? name : "All";
       syncPills();
       renderGrid();
-      scrollToPosts();
+      updateUrl();
+      scrollToGrid(smoothScroll !== false);
     };
 
     var resetFilters = function () {
@@ -585,9 +662,7 @@
       if (searchInput) searchInput.value = "";
       syncPills();
       renderGrid();
-      if (window.history && window.history.replaceState && window.location.search) {
-        window.history.replaceState(null, "", window.location.pathname + "#posts");
-      }
+      updateUrl();
     };
 
     var renderFilters = function () {
@@ -606,9 +681,7 @@
         .join("");
       $$(".filter-pill", filtersBox).forEach(function (pill) {
         pill.addEventListener("click", function () {
-          state.category = pill.getAttribute("data-category") || "All";
-          syncPills();
-          renderGrid();
+          applyCategory(pill.getAttribute("data-category") || "All");
         });
       });
     };
@@ -635,28 +708,39 @@
         var categories = lists.categories;
         allPosts = sorted;
 
-        fillCategoryMenu(categories);
         fillSharedLists(sorted, categories);
         fillHeroCats(categories);
         fillStats(sorted, categories);
         fillSpotlight(sorted, categories);
         fillTopics(sorted, categories);
 
-        // Category chosen on another page (index.html?category=Money#posts).
-        var params = new URLSearchParams(window.location.search);
-        var wanted = params.get("category");
-        if (wanted && categories.indexOf(wanted) !== -1) state.category = wanted;
+        // Deep link from another page: index.html?category=Money or index.html#category=Money.
+        var wanted = new URLSearchParams(window.location.search).get("category");
+        if (!wanted) {
+          var hashMatch = window.location.hash.match(/^#category=(.+)$/);
+          if (hashMatch) {
+            try { wanted = decodeURIComponent(hashMatch[1]); } catch (e) { wanted = hashMatch[1]; }
+          }
+        }
+        if (wanted) {
+          var known = categories.filter(function (cat) { return cat.toLowerCase() === String(wanted).toLowerCase(); })[0];
+          if (known) state.category = known;
+        }
 
         renderFilters();
         renderGrid();
 
-        // Category links in the header menu filter the grid on the home page.
-        $$("#category-menu a[data-category]").forEach(function (link) {
-          link.addEventListener("click", function (event) {
-            event.preventDefault();
-            setDropdown(false);
-            applyCategory(link.getAttribute("data-category") || "All");
-          });
+        if (state.category !== "All") {
+          updateUrl();
+          scrollToGrid(false);
+        }
+
+        // Category links (header menu, hero icons, topic headings, footer topics) filter in place on this page.
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest ? event.target.closest("a[data-category]") : null;
+          if (!link) return;
+          event.preventDefault();
+          applyCategory(link.getAttribute("data-category") || "All");
         });
       })
       .catch(function (error) {
@@ -671,7 +755,6 @@
     loadPosts()
       .then(function (posts) {
         var lists = splitPosts(posts);
-        fillCategoryMenu(lists.categories);
         fillSharedLists(lists.sorted, lists.categories);
       })
       .catch(function () { /* Lists keep their fallback links. */ });
@@ -718,7 +801,7 @@
           document.title = post.title + " | ApexDaily Blog";
           var desc = doc.querySelector('meta[name="description"]');
           var description = desc ? desc.getAttribute("content") : post.excerpt;
-          var canonical = siteUrl + "posts/" + (post.slug || "") + ".html";
+          var canonical = siteUrl + "post.html?slug=" + encodeURIComponent(post.slug || "");
           var canonicalLink = document.getElementById("canonical-link");
           if (canonicalLink) canonicalLink.setAttribute("href", canonical);
           setMeta('meta[name="description"]', "name", description);
@@ -737,7 +820,10 @@
           var crumbTitle = $("#crumb-title");
           if (crumbTitle) crumbTitle.textContent = post.title;
           var crumbCat = $("#crumb-cat");
-          if (crumbCat) crumbCat.textContent = post.category;
+          if (crumbCat) {
+            crumbCat.textContent = post.category;
+            crumbCat.setAttribute("href", "index.html?category=" + encodeURIComponent(post.category));
+          }
           $("#template-body").innerHTML = body.innerHTML;
           $("#template-tags").innerHTML = (post.tags || [])
             .map(function (tag) { return '<span class="tag">#' + escapeHtml(tag) + "</span>"; })
@@ -755,7 +841,7 @@
           $("#template-sidebar").innerHTML = related
             .slice(0, 4)
             .map(function (p) {
-              var href = p.file || ("posts/" + p.slug + ".html");
+              var href = postHref(p);
               return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(p.title) + "</a><span>" + escapeHtml(p.category) + " &middot; " + escapeHtml(p.readTime) + "</span></li>";
             })
             .join("");

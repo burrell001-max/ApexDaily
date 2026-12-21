@@ -1,5 +1,21 @@
 [
   {
+    "slug": "password-manager-basics",
+    "title": "How to Start Using a Password Manager",
+    "date": "2026-12-20",
+    "category": "Technology",
+    "author": "ApexDaily Editors",
+    "excerpt": "One strong password for every site is a habit worth breaking. A password manager remembers the rest, so you can stop reusing the same few words.",
+    "readTime": "6 min read",
+    "tags": [
+      "passwords",
+      "security",
+      "privacy",
+      "free tools"
+    ],
+    "file": "posts/password-manager-basics.html"
+  },
+  {
     "slug": "phone-backup-without-subscription",
     "title": "How to Back Up Your Phone Without Paying a Monthly Fee",
     "date": "2026-12-20",
@@ -7,8 +23,29 @@
     "author": "ApexDaily Editors",
     "excerpt": "Your phone holds years of photos, contacts and documents. Here is how to back them up with free tools and a simple monthly habit, without paying for extra storage.",
     "readTime": "5 min read",
-    "tags": ["backup", "phone", "free tools", "photos"],
+    "tags": [
+      "backup",
+      "phone",
+      "free tools",
+      "photos"
+    ],
     "file": "posts/phone-backup-without-subscription.html"
+  },
+  {
+    "slug": "emergency-fund-500",
+    "title": "How to Build a $500 Starter Emergency Fund",
+    "date": "2026-12-19",
+    "category": "Money",
+    "author": "ApexDaily Editors",
+    "excerpt": "You do not need a year of expenses saved to feel safer. A first $500 buffer covers most small surprises, and you can build it a little at a time.",
+    "readTime": "5 min read",
+    "tags": [
+      "saving money",
+      "emergency fund",
+      "budgeting",
+      "personal finance"
+    ],
+    "file": "posts/emergency-fund-500.html"
   },
   {
     "slug": "grocery-budget-that-works",
@@ -18,8 +55,29 @@
     "author": "ApexDaily Editors",
     "excerpt": "A grocery budget only works if it fits your week. Set a weekly number, plan three dinners instead of seven, and use a few simple rules at the shop.",
     "readTime": "6 min read",
-    "tags": ["groceries", "budgeting", "saving money", "meal planning"],
+    "tags": [
+      "groceries",
+      "budgeting",
+      "saving money",
+      "meal planning"
+    ],
     "file": "posts/grocery-budget-that-works.html"
+  },
+  {
+    "slug": "desk-stretches",
+    "title": "Simple Stretches to Undo a Day at the Desk",
+    "date": "2026-12-17",
+    "category": "Health",
+    "author": "ApexDaily Editors",
+    "excerpt": "Sitting still for hours leaves your neck, shoulders and hips stiff. A short set of gentle stretches, done twice a day, keeps the tightness from building up.",
+    "readTime": "5 min read",
+    "tags": [
+      "stretching",
+      "desk work",
+      "movement",
+      "back"
+    ],
+    "file": "posts/desk-stretches.html"
   },
   {
     "slug": "bedtime-routine-sleep",
@@ -29,8 +87,29 @@
     "author": "ApexDaily Editors",
     "excerpt": "Good sleep starts an hour before bed. A few simple steps, done at the same time each night, help you fall asleep faster without screens.",
     "readTime": "5 min read",
-    "tags": ["sleep", "evening routine", "habits", "health"],
+    "tags": [
+      "sleep",
+      "evening routine",
+      "habits",
+      "health"
+    ],
     "file": "posts/bedtime-routine-sleep.html"
+  },
+  {
+    "slug": "two-minute-rule",
+    "title": "The Two-Minute Rule for Small Tasks",
+    "date": "2026-12-15",
+    "category": "Productivity",
+    "author": "ApexDaily Editors",
+    "excerpt": "Small tasks pile up because each one feels too tiny to plan. If it takes under two minutes, do it now, and let the list hold only the real work.",
+    "readTime": "5 min read",
+    "tags": [
+      "two-minute rule",
+      "tasks",
+      "habits",
+      "time management"
+    ],
+    "file": "posts/two-minute-rule.html"
   },
   {
     "slug": "90-minute-focus-block",
@@ -40,8 +119,93 @@
     "author": "ApexDaily Editors",
     "excerpt": "Most to-do lists fail because they mix tiny tasks with deep work. A 90-minute block gives your hardest task a real home on the calendar.",
     "readTime": "6 min read",
-    "tags": ["focus", "deep work", "time blocking", "planning"],
+    "tags": [
+      "focus",
+      "deep work",
+      "time blocking",
+      "planning"
+    ],
     "file": "posts/90-minute-focus-block.html"
+  },
+  {
+    "slug": "declutter-one-room-weekend",
+    "title": "How to Declutter One Room in a Weekend",
+    "date": "2026-12-13",
+    "category": "Lifestyle",
+    "author": "ApexDaily Editors",
+    "excerpt": "You do not need to sort the whole house. Pick one room, work in small zones, and use three simple piles to decide what stays, what goes and what belongs elsewhere.",
+    "readTime": "5 min read",
+    "tags": [
+      "declutter",
+      "home",
+      "organisation",
+      "weekend"
+    ],
+    "file": "posts/declutter-one-room-weekend.html"
+  },
+  {
+    "slug": "speed-up-old-laptop",
+    "title": "How to Speed Up an Old Laptop Without Buying Anything",
+    "date": "2026-12-12",
+    "category": "Technology",
+    "author": "ApexDaily Editors",
+    "excerpt": "A slow laptop is often just full and cluttered. A few free clean-up steps can make an older machine feel usable again before you spend money on a new one.",
+    "readTime": "5 min read",
+    "tags": [
+      "laptop",
+      "performance",
+      "free tools",
+      "maintenance"
+    ],
+    "file": "posts/speed-up-old-laptop.html"
+  },
+  {
+    "slug": "understand-credit-score",
+    "title": "Your Credit Score, Explained in Plain Words",
+    "date": "2026-12-11",
+    "category": "Money",
+    "author": "ApexDaily Editors",
+    "excerpt": "A credit score is a number lenders use to guess how risky it is to lend to you. Here is what moves it, what does not, and how to check yours for free.",
+    "readTime": "5 min read",
+    "tags": [
+      "credit score",
+      "borrowing",
+      "personal finance",
+      "credit"
+    ],
+    "file": "posts/understand-credit-score.html"
+  },
+  {
+    "slug": "drink-more-water",
+    "title": "How to Drink More Water Without Trying",
+    "date": "2026-12-10",
+    "category": "Health",
+    "author": "ApexDaily Editors",
+    "excerpt": "You do not need an app or a giant bottle to stay hydrated. A few small habits around drinks, meals and reminders make water the easy choice.",
+    "readTime": "5 min read",
+    "tags": [
+      "water",
+      "hydration",
+      "habits",
+      "health"
+    ],
+    "file": "posts/drink-more-water.html"
+  },
+  {
+    "slug": "plan-your-week-15-minutes",
+    "title": "Plan Your Week in 15 Minutes",
+    "date": "2026-12-09",
+    "category": "Productivity",
+    "author": "ApexDaily Editors",
+    "excerpt": "A weekly plan does not need an hour or a fancy planner. Pick three priorities, block time for them, and let the small stuff fill the gaps.",
+    "readTime": "5 min read",
+    "tags": [
+      "weekly planning",
+      "time management",
+      "goals",
+      "habits"
+    ],
+    "file": "posts/plan-your-week-15-minutes.html"
   },
   {
     "slug": "cut-forgotten-subscriptions",
@@ -51,8 +215,93 @@
     "author": "ApexDaily Editors",
     "excerpt": "Small monthly charges add up fast. Here is a calm, step-by-step way to list every subscription, decide what stays, and cancel the rest without losing access you paid for.",
     "readTime": "5 min read",
-    "tags": ["budgeting", "subscriptions", "saving money", "personal finance"],
+    "tags": [
+      "budgeting",
+      "subscriptions",
+      "saving money",
+      "personal finance"
+    ],
     "file": "posts/cut-forgotten-subscriptions.html"
+  },
+  {
+    "slug": "20-minute-morning-routine",
+    "title": "A Calm Morning Routine in 20 Minutes",
+    "date": "2026-12-07",
+    "category": "Lifestyle",
+    "author": "ApexDaily Editors",
+    "excerpt": "A good morning does not need to start at five. Twenty unhurried minutes, planned the night before, can give you a calm start even on a busy day.",
+    "readTime": "5 min read",
+    "tags": [
+      "morning routine",
+      "habits",
+      "slow living",
+      "wellbeing"
+    ],
+    "file": "posts/20-minute-morning-routine.html"
+  },
+  {
+    "slug": "spot-phishing-emails",
+    "title": "How to Spot a Phishing Email Before You Click",
+    "date": "2026-12-06",
+    "category": "Technology",
+    "author": "ApexDaily Editors",
+    "excerpt": "Scam emails try to rush you into a click. Learn the few signs that give them away, and what to do instead of replying, clicking or paying.",
+    "readTime": "5 min read",
+    "tags": [
+      "phishing",
+      "email",
+      "scams",
+      "security"
+    ],
+    "file": "posts/spot-phishing-emails.html"
+  },
+  {
+    "slug": "24-hour-rule-impulse-buys",
+    "title": "The 24-Hour Rule That Stops Impulse Buys",
+    "date": "2026-12-05",
+    "category": "Money",
+    "author": "ApexDaily Editors",
+    "excerpt": "Most unplanned buys feel urgent for a minute and pointless by tomorrow. A simple waiting rule separates the things you want from the things you forgot you wanted.",
+    "readTime": "5 min read",
+    "tags": [
+      "impulse buying",
+      "spending",
+      "budgeting",
+      "habits"
+    ],
+    "file": "posts/24-hour-rule-impulse-buys.html"
+  },
+  {
+    "slug": "weekly-meal-prep-routine",
+    "title": "A Simple Weekly Meal-Prep Routine",
+    "date": "2026-12-04",
+    "category": "Health",
+    "author": "ApexDaily Editors",
+    "excerpt": "Meal prep does not mean cooking seven identical boxes on Sunday. Plan a few flexible parts, cook once, and let the week mix them together.",
+    "readTime": "5 min read",
+    "tags": [
+      "meal prep",
+      "cooking",
+      "planning",
+      "habits"
+    ],
+    "file": "posts/weekly-meal-prep-routine.html"
+  },
+  {
+    "slug": "stop-multitasking",
+    "title": "How to Stop Multitasking and Get More Done",
+    "date": "2026-12-03",
+    "category": "Productivity",
+    "author": "ApexDaily Editors",
+    "excerpt": "Jumping between tasks feels productive but leaves you with half-finished work. Here is how to work on one thing at a time without getting bored.",
+    "readTime": "5 min read",
+    "tags": [
+      "focus",
+      "multitasking",
+      "attention",
+      "deep work"
+    ],
+    "file": "posts/stop-multitasking.html"
   },
   {
     "slug": "second-brain-free-tools",
@@ -62,8 +311,29 @@
     "author": "ApexDaily Editors",
     "excerpt": "You do not need an expensive notes app to keep track of what you learn. A plain folder, a clear naming rule, and a weekly review are enough to start.",
     "readTime": "5 min read",
-    "tags": ["notes", "free tools", "knowledge management", "digital organization"],
+    "tags": [
+      "notes",
+      "free tools",
+      "knowledge management",
+      "digital organization"
+    ],
     "file": "posts/second-brain-free-tools.html"
+  },
+  {
+    "slug": "small-space-garden-savings",
+    "title": "Save Money on a Small-Space Garden",
+    "date": "2026-12-01",
+    "category": "Lifestyle",
+    "author": "ApexDaily Editors",
+    "excerpt": "A few pots on a balcony can cut your herb and salad bills. Grow the expensive things, start from seed, and keep the setup cheap and simple.",
+    "readTime": "5 min read",
+    "tags": [
+      "gardening",
+      "balcony",
+      "saving money",
+      "small space"
+    ],
+    "file": "posts/small-space-garden-savings.html"
   },
   {
     "slug": "daily-walk-brain",
@@ -73,7 +343,12 @@
     "author": "ApexDaily Editors",
     "excerpt": "A walk is not just exercise for your legs. It changes how you think, helps you solve problems, and gives your attention a break from screens.",
     "readTime": "5 min read",
-    "tags": ["walking", "brain health", "habits", "movement"],
+    "tags": [
+      "walking",
+      "brain health",
+      "habits",
+      "movement"
+    ],
     "file": "posts/daily-walk-brain.html"
   },
   {
@@ -84,7 +359,12 @@
     "author": "ApexDaily Editors",
     "excerpt": "You can build a desk you actually want to sit at without spending like a startup. Start with the three items that change how your body feels, then stop.",
     "readTime": "6 min read",
-    "tags": ["home office", "budget", "workspace", "ergonomics"],
+    "tags": [
+      "home office",
+      "budget",
+      "workspace",
+      "ergonomics"
+    ],
     "file": "posts/home-office-under-200.html"
   }
 ]

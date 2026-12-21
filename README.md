@@ -6,17 +6,22 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 
 | Path | What it does |
 | --- | --- |
-| `index.html` | Homepage. Loads `posts.json` and fills the stats bar, feature spotlight, latest grid (search + category filter), topic groups, FAQ and footer lists. |
-| `post.html` | Reusable article template (`post.html?slug=<slug>`). Loads `posts.json` and the matching file in `posts/`. |
-| `posts/` | One complete HTML file per article. These are the pages Google indexes. |
+| `index.html` | Homepage. Loads `posts.json` and fills the stats bar, feature spotlight, latest grid (search + category filter), topic groups, FAQ and footer lists. Category deep links: `index.html?category=Money` or `index.html#category=Money`. |
+| `post.html` | Reusable article template (`post.html?slug=<slug>`). Every article card links here. Loads `posts.json` and the matching file in `posts/`. |
+| `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a canonical URL of `post.html?slug=<slug>`. |
 | `posts.json` | The list of posts: `slug`, `title`, `date`, `category`, `author`, `excerpt`, `readTime`, `tags`, `file`. |
 | `styles.css` | The only stylesheet. Mobile-first, cream and gold theme, Nunito from Google Fonts. |
-| `script.js` | Menu, Categories dropdown, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
+| `script.js` | Header menu (hover and keyboard Tools dropdown), mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
 | `assets/logo.png` | Apex Warrior gold emblem. Used in the header, featured card, favicon and `og:image`. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
+| `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (add your repo and category IDs). |
+| `subscribe.html` | Newsletter sign-up form. Posts to a form endpoint (replace the placeholder Formspree URL). |
+| `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
 | `robots.txt`, `sitemap.xml` | SEO files that point to `https://burrell001-max.github.io/ApexDaily/`. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it. |
+
+All counts on the site (the stats bar, the "N articles" pills in Browse by topic, "Showing all N articles", and the footer lists) are read from `posts.json`. To change a count, add or remove a post entry there. No page hardcodes a count.
 
 All internal links and asset paths are relative. The site is served from the project path `https://burrell001-max.github.io/ApexDaily/`.
 
@@ -61,6 +66,17 @@ The homepage featured card always shows the first post in `posts.json`, so put t
 - **Custom code.** To use other ad code instead of AdSense, replace the `<ins>` inside the matching `<div class="ad-box ...">` and remove that slot from `AD_UNITS`.
 
 Google requires a certified consent management platform (CMP) for ads shown to visitors in the EEA and UK. The built-in notice stops ad scripts until consent is given; for EEA/UK traffic, also turn on a Google-certified consent message in AdSense (**Privacy & messaging**).
+
+## Header, tools, community and subscribe
+
+The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog and FAQ on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group.
+
+Free tools live in `tools/` and run fully in the browser with plain JavaScript. Results stay in memory and are not saved.
+
+Two things need your own values before they work:
+
+- **Comments (`community.html`).** Turn on GitHub Discussions for the repository, set up giscus at https://giscus.app for `burrell001-max/ApexDaily`, then copy the generated `data-repo-id` and `data-category-id` into the two `TODO` attributes on `community.html`. The giscus script loads by itself once both placeholders are replaced. Until then the page shows a link to GitHub Discussions.
+- **Newsletter (`subscribe.html`).** Create a form at Formspree (https://formspree.io) or use your Buttondown endpoint, then replace `https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID` in the form `action` on `subscribe.html`. Until then the page shows "Subscriptions open soon." and sends nothing.
 
 ## Deploy to GitHub Pages
 
