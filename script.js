@@ -647,7 +647,7 @@
     var params = new URLSearchParams(window.location.search);
     var wantedSlug = params.get("slug");
 
-    var siteUrl = "https://apexdaily.xyz/";
+    var siteUrl = "https://burrell001-max.github.io/ApexDaily/";
     var setMeta = function (selector, attr, value) {
       var el = document.head.querySelector(selector);
       if (!el) {

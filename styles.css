@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ApexDaily Blog (apexdaily.xyz)
+   ApexDaily Blog (burrell001-max.github.io/ApexDaily)
    Single stylesheet. Plain CSS. Mobile-first, warm cream and gold theme.
    Sections: tokens, base, header, hero, stats, spotlight, latest, topics,
    how it works, FAQ, CTA, back to top, footer, ads, article pages, simple
@@ -497,24 +497,6 @@ button {
   white-space: nowrap;
 }
 
-.login-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 10px;
-  border-radius: 999px;
-  color: #1d1a12;
-  font-size: 0.93rem;
-  font-weight: 750;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.login-link:hover {
-  background: rgba(255, 255, 255, 0.45);
-  text-decoration: underline;
-}
-
 .btn-start {
   display: inline-flex;
   align-items: center;
@@ -664,14 +646,6 @@ button {
   gap: 10px;
 }
 
-.drawer-actions .login-link {
-  flex: 1;
-  justify-content: center;
-  padding: 11px 14px;
-  border: 2px solid var(--gold-border);
-  background: #fff;
-}
-
 .drawer-actions .btn-start {
   flex: 1;
   padding: 11px 14px;
@@ -705,7 +679,6 @@ body.menu-open {
     font-size: 1.18rem;
   }
 
-  .header-actions .login-link,
   .header-actions .btn-start {
     display: none;
   }
