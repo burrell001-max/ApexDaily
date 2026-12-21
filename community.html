@@ -139,15 +139,23 @@
         </ul>
 
         <h2>Comments</h2>
-        <div class="giscus-box" id="giscus-host"
-             data-repo="burrell001-max/ApexDaily"
-             data-repo-id="TODO_REPLACE_WITH_GISCUS_REPO_ID"
-             data-category="General"
-             data-category-id="TODO_REPLACE_WITH_GISCUS_CATEGORY_ID"></div>
-        <!-- TODO (comments): after GitHub Discussions is enabled and giscus is set up at https://giscus.app,
-             copy data-repo-id and data-category-id from giscus.app into the two TODO attributes above.
-             The giscus script loads by itself once both placeholders are replaced. -->
-        <p class="giscus-pending" id="giscus-pending">The comment box is not switched on yet. Until it is, you can open the Discussions tab on GitHub and start a thread there.</p>
+        <div class="giscus-box" id="giscus-host">
+          <script src="https://giscus.app/client.js"
+                  data-repo="burrell001-max/ApexDaily"
+                  data-repo-id="R_kgDOWbLAjw"
+                  data-category="Announcements"
+                  data-category-id="DIC_kwDOWbLAj84DN-Fr"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="light"
+                  data-lang="en"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+        </div>
         <p><a class="btn btn-gold btn-sm" href="https://github.com/burrell001-max/ApexDaily/discussions" target="_blank" rel="noopener noreferrer">Open Discussions on GitHub</a></p>
         <p>Comments are public. Your GitHub account name and anything you write will be visible to others. Do not share private details in a comment.</p>
       </div>
@@ -225,34 +233,5 @@
   </footer>
 
   <script src="script.js?v=20261221d" defer></script>
-<script>
-(function () {
-  var host = document.getElementById("giscus-host");
-  if (!host) return;
-  var repo = host.getAttribute("data-repo");
-  var repoId = host.getAttribute("data-repo-id") || "";
-  var category = host.getAttribute("data-category") || "General";
-  var categoryId = host.getAttribute("data-category-id") || "";
-  if (!repo || repoId.indexOf("TODO") === 0 || categoryId.indexOf("TODO") === 0) return;
-  var script = document.createElement("script");
-  script.src = "https://giscus.app/client.js";
-  script.async = true;
-  script.crossOrigin = "anonymous";
-  script.setAttribute("data-repo", repo);
-  script.setAttribute("data-repo-id", repoId);
-  script.setAttribute("data-category", category);
-  script.setAttribute("data-category-id", categoryId);
-  script.setAttribute("data-mapping", "pathname");
-  script.setAttribute("data-strict", "0");
-  script.setAttribute("data-reactions-enabled", "1");
-  script.setAttribute("data-emit-metadata", "0");
-  script.setAttribute("data-input-position", "bottom");
-  script.setAttribute("data-theme", "light");
-  script.setAttribute("data-lang", "en");
-  host.appendChild(script);
-  var pending = document.getElementById("giscus-pending");
-  if (pending) pending.hidden = true;
-})();
-</script>
 </body>
 </html>

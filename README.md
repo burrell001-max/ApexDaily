@@ -14,7 +14,7 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | `script.js` | Header menu (hover and keyboard Tools dropdown), mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
 | `assets/logo.png` | Apex Warrior gold emblem. Used in the header, featured card, favicon and `og:image`. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
-| `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (add your repo and category IDs). |
+| `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
 | `subscribe.html` | Newsletter sign-up form. Posts to a form endpoint (replace the placeholder Formspree URL). |
 | `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
@@ -73,9 +73,9 @@ The header, drawer and footer are the same on every page. The yellow pill header
 
 Free tools live in `tools/` and run fully in the browser with plain JavaScript. Results stay in memory and are not saved.
 
-Two things need your own values before they work:
+One thing still needs your own value before it works:
 
-- **Comments (`community.html`).** Turn on GitHub Discussions for the repository, set up giscus at https://giscus.app for `burrell001-max/ApexDaily`, then copy the generated `data-repo-id` and `data-category-id` into the two `TODO` attributes on `community.html`. The giscus script loads by itself once both placeholders are replaced. Until then the page shows a link to GitHub Discussions.
+- **Comments (`community.html`).** Enabled through giscus for `burrell001-max/ApexDaily`, category `Announcements`. GitHub Discussions must stay on and the giscus app must stay installed on the repository, or the comment box stops loading.
 - **Newsletter (`subscribe.html`).** Create a form at Formspree (https://formspree.io) or use your Buttondown endpoint, then replace `https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID` in the form `action` on `subscribe.html`. Until then the page shows "Subscriptions open soon." and sends nothing.
 
 ## Deploy to GitHub Pages
