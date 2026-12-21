@@ -3240,6 +3240,14 @@ body.menu-open {
   font-weight: 800;
 }
 
+.house-rules-card {
+  margin: 22px 0;
+}
+
+.house-rules-card h2 {
+  margin-top: 0;
+}
+
 .giscus-box {
   margin: 16px 0;
 }
