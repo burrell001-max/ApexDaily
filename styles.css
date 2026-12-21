@@ -36,18 +36,18 @@
   --radius: 22px;
 
   /* Default category accent (overridden by [data-cat] below). */
-  --cat: #d98600;
+  --cat: #b97200;
   --cat-soft: #fdf0d5;
   --cat-ink: #7a4a00;
   --cat-border: #f3d08a;
-  --cat-edge: #b36f00;
+  --cat-edge: #9a5c00;
 
   --wrap: 1180px;
   --font: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* Per-category accent colours. Put data-cat on a group or a single element. */
-[data-cat="productivity"] { --cat: #d98600; --cat-soft: #fdf0d5; --cat-ink: #7a4a00; --cat-border: #f3d08a; --cat-edge: #b36f00; }
+[data-cat="productivity"] { --cat: #b97200; --cat-soft: #fdf0d5; --cat-ink: #7a4a00; --cat-border: #f3d08a; --cat-edge: #9a5c00; }
 [data-cat="money"] { --cat: #1f9d55; --cat-soft: #def5e6; --cat-ink: #125c34; --cat-border: #a9dfbe; --cat-edge: #157a40; }
 [data-cat="technology"] { --cat: #3b7df0; --cat-soft: #e1edff; --cat-ink: #1b47b8; --cat-border: #b4d0ff; --cat-edge: #2560c4; }
 [data-cat="health"] { --cat: #e0508a; --cat-soft: #ffe2ee; --cat-ink: #9c1f53; --cat-border: #f7bbd5; --cat-edge: #c03570; }
@@ -109,6 +109,11 @@ button {
 .stats-panel :focus-visible,
 .btn-dark:focus-visible {
   outline-color: #ffe066;
+}
+
+/* Skip-link target: focus moves here, but no ring is needed. */
+main:focus {
+  outline: none;
 }
 
 .sr-only {
@@ -591,12 +596,13 @@ button {
   box-shadow: 0 8px 0 #e9ce86, 0 24px 60px rgba(60, 44, 0, 0.3);
   transform: translateY(calc(-100% - 24px));
   visibility: hidden;
-  transition: transform 0.22s ease, visibility 0.22s ease;
+  transition: transform 0.22s ease, visibility 0s linear 0.22s;
 }
 
 .drawer.is-open {
   transform: translateY(0);
   visibility: visible;
+  transition: transform 0.22s ease, visibility 0s;
 }
 
 .drawer-head {
@@ -1248,6 +1254,8 @@ body.menu-open {
 
 .search-box:focus-within {
   border-color: var(--gold-2);
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .search-box svg {
@@ -1270,7 +1278,7 @@ body.menu-open {
 }
 
 .search-box input::placeholder {
-  color: #857b68;
+  color: var(--muted);
   font-weight: 600;
 }
 
@@ -2153,7 +2161,7 @@ body.menu-open {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #857b68;
+  color: var(--muted);
 }
 
 .ad-box {

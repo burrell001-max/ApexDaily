@@ -140,6 +140,15 @@
     if (!open && restoreFocus) dropToggle.focus();
   }
 
+  /* While the drawer is open, the rest of the page cannot be reached (inert). */
+  function setBackgroundInert(on) {
+    $$("body > *").forEach(function (el) {
+      if (el === drawer || el === overlay) return;
+      if (on) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
+
   function setMenu(open, restoreFocus) {
     if (!toggle || !drawer) return;
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -148,6 +157,7 @@
     drawer.classList.toggle("is-open", open);
     if (overlay) overlay.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
+    setBackgroundInert(open);
     if (open) {
       setDropdown(false);
       if (closeBtn) closeBtn.focus();
@@ -170,6 +180,21 @@
       if (drawer.contains(event.target) || toggle.contains(event.target)) return;
       setMenu(false, false);
     });
+    /* Keep Tab and Shift+Tab inside the open drawer. */
+    drawer.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab" || !drawer.classList.contains("is-open")) return;
+      var items = $$("a[href], button", drawer);
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 
   if (dropToggle && dropMenu) {
@@ -185,6 +210,15 @@
       if (dropWrap && dropWrap.contains(event.target)) return;
       setDropdown(false);
     });
+    /* Close the menu when keyboard focus moves out of the dropdown. */
+    if (dropWrap) {
+      dropWrap.addEventListener("focusout", function (event) {
+        if (dropMenu.hidden) return;
+        var next = event.relatedTarget;
+        if (next && dropWrap.contains(next)) return;
+        setDropdown(false);
+      });
+    }
   }
 
   document.addEventListener("keydown", function (event) {
@@ -230,6 +264,9 @@
     syncToTop();
     toTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      /* The button hides at the top, so move focus to the first link on the page. */
+      var brand = $(".site-header .brand");
+      if (brand) brand.focus({ preventScroll: true });
     });
   }
 
@@ -239,7 +276,7 @@
     var key = catKey(category);
     var colors = CATEGORY_COLORS[key] || ["#f1ede1", "#7a5c00"];
     var icon = CATEGORY_ICONS[key] || CATEGORY_ICONS.lifestyle;
-    var label = escapeHtml(category || "Article").toUpperCase();
+    var label = escapeHtml(category || "Article");
     return (
       '<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + label + ' illustration" focusable="false">' +
       '<defs>' +
