@@ -128,22 +128,6 @@
     "file": "posts/grocery-budget-that-works.html"
   },
   {
-    "slug": "desk-stretches",
-    "title": "Simple Stretches to Undo a Day at the Desk",
-    "date": "2026-12-17",
-    "category": "Health",
-    "author": "ApexDaily Editors",
-    "excerpt": "Sitting still for hours leaves your neck, shoulders and hips stiff. A short set of gentle stretches, done twice a day, keeps the tightness from building up.",
-    "readTime": "5 min read",
-    "tags": [
-      "stretching",
-      "desk work",
-      "movement",
-      "back"
-    ],
-    "file": "posts/desk-stretches.html"
-  },
-  {
     "slug": "bedtime-routine-sleep",
     "title": "A Bedtime Routine That Helps You Fall Asleep Faster",
     "date": "2026-12-16",
@@ -192,22 +176,6 @@
     "file": "posts/90-minute-focus-block.html"
   },
   {
-    "slug": "declutter-one-room-weekend",
-    "title": "How to Declutter One Room in a Weekend",
-    "date": "2026-12-13",
-    "category": "Lifestyle",
-    "author": "ApexDaily Editors",
-    "excerpt": "You do not need to sort the whole house. Pick one room, work in small zones, and use three simple piles to decide what stays, what goes and what belongs elsewhere.",
-    "readTime": "5 min read",
-    "tags": [
-      "declutter",
-      "home",
-      "organisation",
-      "weekend"
-    ],
-    "file": "posts/declutter-one-room-weekend.html"
-  },
-  {
     "slug": "speed-up-old-laptop",
     "title": "How to Speed Up an Old Laptop Without Buying Anything",
     "date": "2026-12-12",
@@ -254,22 +222,6 @@
       "health"
     ],
     "file": "posts/drink-more-water.html"
-  },
-  {
-    "slug": "plan-your-week-15-minutes",
-    "title": "Plan Your Week in 15 Minutes",
-    "date": "2026-12-09",
-    "category": "Productivity",
-    "author": "ApexDaily Editors",
-    "excerpt": "A weekly plan does not need an hour or a fancy planner. Pick three priorities, block time for them, and let the small stuff fill the gaps.",
-    "readTime": "5 min read",
-    "tags": [
-      "weekly planning",
-      "time management",
-      "goals",
-      "habits"
-    ],
-    "file": "posts/plan-your-week-15-minutes.html"
   },
   {
     "slug": "cut-forgotten-subscriptions",

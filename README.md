@@ -15,10 +15,12 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | `assets/logo.png` | Apex Warrior gold emblem. Used in the header, featured card, favicon and `og:image`. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
-| `subscribe.html` | Newsletter sign-up form. Posts to a form endpoint (replace the placeholder Formspree URL). |
+| `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form, and the site collects no email addresses. |
 | `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
 | `robots.txt`, `sitemap.xml` | SEO files that point to `https://burrell001-max.github.io/ApexDaily/`. |
+| `feed.xml` | RSS 2.0 feed of all posts, built from `posts.json`. Linked from every page with `<link rel="alternate">` and from `subscribe.html`. Rebuild it when you add a post (or regenerate with a small script). |
+| `404.html` | Not-found page used by GitHub Pages. Links back to the home page, tools, community and contact. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it. |
 
 All counts on the site (the stats bar, the "N articles" pills in Browse by topic, "Showing all N articles", and the footer lists) are read from `posts.json`. To change a count, add or remove a post entry there. No page hardcodes a count.
@@ -49,7 +51,8 @@ All internal links and asset paths are relative. The site is served from the pro
    ```
 
 4. Add the new URL to `sitemap.xml`.
-5. Commit and push (see below).
+5. Add the new post to `feed.xml` (or rebuild the feed from `posts.json`).
+6. Commit and push (see below).
 
 The homepage featured card always shows the first post in `posts.json`, so put the latest post first. Categories are free text: a new category name creates a new filter pill and a new badge colour. To give it its own colour, add `data-cat` rules in `styles.css` and an entry in `CATEGORY_COLORS` / `CATEGORY_ICONS` in `script.js`.
 
@@ -69,14 +72,16 @@ Google requires a certified consent management platform (CMP) for ads shown to v
 
 ## Header, tools, community and subscribe
 
-The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog and FAQ on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group.
+The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog, FAQ and a More dropdown (About, Contact, Privacy Policy, Terms of Use) on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group. The footer links About, Community, Contact, Subscribe, Privacy Policy and Terms of Use on every page. All dropdowns share one script (`.nav-dropdown`), with hover, click and keyboard support.
 
 Free tools live in `tools/` and run fully in the browser with plain JavaScript. Results stay in memory and are not saved.
 
-One thing still needs your own value before it works:
+Setup notes:
 
 - **Comments (`community.html`).** Enabled through giscus for `burrell001-max/ApexDaily`, category `Announcements`. GitHub Discussions must stay on and the giscus app must stay installed on the repository, or the comment box stops loading.
-- **Newsletter (`subscribe.html`).** Create a form at Formspree (https://formspree.io) or use your Buttondown endpoint, then replace `https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID` in the form `action` on `subscribe.html`. Until then the page shows "Subscriptions open soon." and sends nothing.
+- **Newsletter and follow (`subscribe.html`).** There is no email newsletter and no email form. The page explains how to follow new guides with the RSS feed `feed.xml` or the Community page. If you add a newsletter provider later, update `subscribe.html`, `privacy.html` and the FAQ answer on `index.html` together so they stay accurate.
+- **Contact.** The site has no email inbox. Contact happens through GitHub Discussions (`https://github.com/burrell001-max/ApexDaily/discussions`), linked from `contact.html`, `about.html`, `privacy.html`, `terms.html` and the home page FAQ. If you own a mailbox and want to list it, update those pages together.
+- **Older duplicate guides.** The URLs `posts/plan-your-week-15-minutes.html`, `posts/declutter-one-room-weekend.html` and `posts/desk-stretches.html` are now small redirect pages (`noindex`) that send readers to the newer guides. They are not in `posts.json` or `sitemap.xml`.
 
 ## Deploy to GitHub Pages
 

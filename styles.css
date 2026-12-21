@@ -2292,10 +2292,28 @@ body.menu-open {
 .ad-box--leaderboard,
 .ad-box--inline {
   max-width: 728px;
+  /* Reserve space so a loading ad does not move the page (CLS). */
+  min-height: 100px;
 }
 
 .ad-box--rect {
   max-width: 300px;
+  min-height: 250px;
+}
+
+/* On small screens, reserve space for a responsive unit and keep ads out of the top. */
+@media (max-width: 700px) {
+  .ad-box--leaderboard,
+  .ad-box--inline {
+    min-height: 250px;
+  }
+}
+
+/* Never place an ad above the main content on mobile. */
+@media (max-width: 767px) {
+  .ad-top {
+    display: none;
+  }
 }
 
 .ad-box .adsbygoogle {

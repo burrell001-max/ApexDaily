@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=20261221e">
+  <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="feed.xml">
+  <link rel="stylesheet" href="./styles.css?v=20261221f">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
@@ -59,6 +60,31 @@
         <a href="index.html#posts">Guides</a>
         <a href="index.html?category=All#posts">Blog</a>
         <a href="index.html#faq">FAQ</a>
+
+        <div class="nav-dropdown">
+
+          <button type="button" class="nav-drop-toggle" id="site-toggle" aria-expanded="false" aria-controls="site-menu">
+
+            More
+
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </button>
+
+          <ul class="nav-drop-menu" id="site-menu" hidden>
+
+            <li><a href="about.html">About</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+            <li><a href="privacy.html">Privacy Policy</a></li>
+
+            <li><a href="terms.html">Terms of Use</a></li>
+
+          </ul>
+
+        </div>
+
       </nav>
       <div class="header-actions">
         <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
@@ -123,10 +149,13 @@
         <p>Our guides are for general information only. They are not medical, legal or financial advice. If a topic needs a professional, we tell you. Always use your own judgement before you act on a guide.</p>
 
         <h2>Accuracy and corrections</h2>
-        <p>We test the steps in our guides ourselves when we can, and we say so when we cannot. We work to keep every article correct and current, but we cannot promise that every detail is complete or free of errors. If you find a mistake, email hello [at] apexdaily [dot] xyz and we will fix it quickly.</p>
+        <p>We test the steps in our guides ourselves when we can, and we say so when we cannot. We work to keep every article correct and current, but we cannot promise that every detail is complete or free of errors. If you find a mistake, tell us on the <a href="contact.html">Contact page</a> and we will fix it quickly.</p>
 
         <h2>Ads and sponsored content</h2>
-        <p>ApexDaily Blog is free to read. We may show ads from networks such as Google AdSense or Adsterra. Ads always sit outside the article text. Sponsored placements are always labelled. Read our <a href="privacy.html">Privacy Policy</a> to learn how ads and cookies work here.</p>
+        <p>ApexDaily Blog is free to read. We may show ads from Google AdSense and, if turned on, Adsterra banners. Ads always sit outside the article text and are labelled &ldquo;Advertisement&rdquo;. We do not currently publish sponsored posts. If we publish sponsored content in the future, it will be clearly labelled as sponsored. Read our <a href="privacy.html">Privacy Policy</a> to learn how ads and cookies work here.</p>
+
+        <h2>Comments</h2>
+        <p>Comments on the <a href="community.html">Community page</a> are hosted on GitHub Discussions through giscus. By posting a comment you also agree to GitHub&rsquo;s terms and privacy policy. We may hide or remove comments that break the house rules on that page.</p>
 
         <h2>Links to other sites</h2>
         <p>Articles may link to other websites. We do not control those sites and are not responsible for their content or their privacy practices. Read their policies before you share data with them.</p>
@@ -138,7 +167,7 @@
         <p>We may update these terms from time to time. The date below shows the last change. Big changes will be noted on this page.</p>
 
         <h2>Contact</h2>
-        <p>Questions about these terms? Email hello [at] apexdaily [dot] xyz or use the <a href="contact.html">Contact page</a>.</p>
+        <p>Questions about these terms? Open a thread on <a href="https://github.com/burrell001-max/ApexDaily/discussions" target="_blank" rel="noopener noreferrer">ApexDaily Discussions on GitHub</a> or use the <a href="contact.html">Contact page</a>.</p>
       </div>
 
       <p class="updated">Last updated: December 21, 2026</p>
@@ -154,17 +183,6 @@
             <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
           </a>
           <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
-          <div class="footer-social" role="group" aria-label="ApexDaily on social media">
-            <a class="social-btn social-x" href="#" aria-label="ApexDaily on X (add your link here)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.6l4.2 5.8L17.6 3H21l-6.5 8.2L21.4 21h-4.6l-4.5-6.2L7.1 21H3.7l6.9-8.7L4 3z" fill="currentColor"/></svg>
-            </a>
-            <a class="social-btn social-fb" href="#" aria-label="ApexDaily on Facebook (add your link here)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z" fill="currentColor"/></svg>
-            </a>
-            <a class="social-btn social-pin" href="#" aria-label="ApexDaily on Pinterest (add your link here)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.8-.2-2 0-2.8l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-.9 2-1.4 2.7A9 9 0 1 0 12 3z" fill="currentColor"/></svg>
-            </a>
-          </div>
           <div class="footer-cta">
             <a class="btn btn-gold btn-sm" href="index.html#posts">Read the latest</a>
             <a class="footer-text-link" href="about.html">About ApexDaily</a>
@@ -200,6 +218,8 @@
             <li><a href="community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="subscribe.html">Subscribe</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
             <li><a href="index.html#posts">All articles</a></li>
           </ul>
         </nav>
@@ -208,13 +228,13 @@
         <p class="footer-copy">&copy; 2026 ApexDaily &middot; burrell001-max.github.io/ApexDaily</p>
         <nav class="footer-nav" aria-label="Legal">
           <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms</a>
+          <a href="terms.html">Terms of Use</a>
           <a href="contact.html">Contact</a>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script src="./script.js?v=20261221e" defer></script>
+  <script src="./script.js?v=20261221f" defer></script>
 </body>
 </html>

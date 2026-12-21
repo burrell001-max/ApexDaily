@@ -129,18 +129,26 @@
   var drawer = $("#nav-drawer");
   var overlay = $("#nav-overlay");
   var closeBtn = $("#nav-close");
-  var dropToggle = $("#tools-toggle");
-  var dropMenu = $("#tools-menu");
-  var dropWrap = dropToggle ? dropToggle.closest(".nav-dropdown") : null;
+  var dropdowns = $$(".nav-dropdown").map(function (wrap) {
+    var btn = $(".nav-drop-toggle", wrap);
+    var menu = $(".nav-drop-menu", wrap);
+    if (!btn || !menu) return null;
+    return { wrap: wrap, btn: btn, menu: menu, openedByHover: false, hoverTimer: null };
+  }).filter(Boolean);
 
-  var dropOpenedByHover = false;
+  function setDropdown(item, open, restoreFocus) {
+    if (!item) return;
+    if (!open) item.openedByHover = false;
+    item.btn.setAttribute("aria-expanded", open ? "true" : "false");
+    item.menu.hidden = !open;
+    if (!open && restoreFocus) item.btn.focus();
+  }
 
-  function setDropdown(open, restoreFocus) {
-    if (!dropToggle || !dropMenu) return;
-    if (!open) dropOpenedByHover = false;
-    dropToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    dropMenu.hidden = !open;
-    if (!open && restoreFocus) dropToggle.focus();
+  function closeAllDropdowns(except) {
+    dropdowns.forEach(function (item) {
+      if (item === except || item.menu.hidden) return;
+      setDropdown(item, false);
+    });
   }
 
   /* While the drawer is open, the rest of the page cannot be reached (inert). */
@@ -162,7 +170,7 @@
     document.body.classList.toggle("menu-open", open);
     setBackgroundInert(open);
     if (open) {
-      setDropdown(false);
+      closeAllDropdowns(null);
       if (closeBtn) closeBtn.focus();
     } else if (restoreFocus !== false) {
       toggle.focus();
@@ -202,77 +210,83 @@
     });
   }
 
-  if (dropToggle && dropMenu) {
-    var dropHoverTimer = null;
-    var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
-    var menuLinks = function () { return $$("a[href]", dropMenu); };
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  dropdowns.forEach(function (item) {
+    var menuLinks = function () { return $$("a[href]", item.menu); };
     var focusItem = function (index) {
       var links = menuLinks();
       if (!links.length) return;
       links[(index + links.length) % links.length].focus();
     };
 
-    dropToggle.addEventListener("click", function (event) {
+    item.btn.addEventListener("click", function (event) {
       event.stopPropagation();
       /* If hover already opened the menu, the first click keeps it open. */
-      if (!dropMenu.hidden && dropOpenedByHover) { dropOpenedByHover = false; return; }
-      dropOpenedByHover = false;
-      setDropdown(dropToggle.getAttribute("aria-expanded") !== "true");
+      if (!item.menu.hidden && item.openedByHover) { item.openedByHover = false; return; }
+      item.openedByHover = false;
+      var willOpen = item.btn.getAttribute("aria-expanded") !== "true";
+      closeAllDropdowns(item);
+      setDropdown(item, willOpen);
     });
-    dropMenu.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setDropdown(false);
-    });
-    document.addEventListener("click", function (event) {
-      if (dropMenu.hidden) return;
-      if (dropWrap && dropWrap.contains(event.target)) return;
-      setDropdown(false);
+    item.menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setDropdown(item, false);
     });
 
-    if (dropWrap) {
-      /* Open on hover with a mouse; a short delay lets the pointer reach the menu. */
-      if (canHover) {
-        dropWrap.addEventListener("mouseenter", function () {
-          clearTimeout(dropHoverTimer);
-          if (dropMenu.hidden) { setDropdown(true); dropOpenedByHover = true; }
-        });
-        dropWrap.addEventListener("mouseleave", function () {
-          clearTimeout(dropHoverTimer);
-          dropHoverTimer = setTimeout(function () { setDropdown(false); }, 180);
-        });
-      }
-      /* Close the menu when keyboard focus moves out of the dropdown. */
-      dropWrap.addEventListener("focusout", function (event) {
-        if (dropMenu.hidden) return;
-        var next = event.relatedTarget;
-        if (next && dropWrap.contains(next)) return;
-        setDropdown(false);
+    /* Open on hover with a mouse; a short delay lets the pointer reach the menu. */
+    if (canHover) {
+      item.wrap.addEventListener("mouseenter", function () {
+        clearTimeout(item.hoverTimer);
+        if (item.menu.hidden) { closeAllDropdowns(item); setDropdown(item, true); item.openedByHover = true; }
       });
-      /* Keyboard: ArrowDown/ArrowUp open and move through the links; Home/End jump. */
-      dropWrap.addEventListener("keydown", function (event) {
-        var key = event.key;
-        var links = menuLinks();
-        var current = links.indexOf(document.activeElement);
-        if (event.target === dropToggle) {
-          if (key === "ArrowDown" || key === "ArrowUp") {
-            event.preventDefault();
-            setDropdown(true);
-            focusItem(key === "ArrowDown" ? 0 : -1);
-          }
-          return;
-        }
-        if (dropMenu.hidden) return;
-        if (key === "ArrowDown") { event.preventDefault(); focusItem(current + 1); }
-        else if (key === "ArrowUp") { event.preventDefault(); focusItem(current - 1); }
-        else if (key === "Home") { event.preventDefault(); focusItem(0); }
-        else if (key === "End") { event.preventDefault(); focusItem(-1); }
+      item.wrap.addEventListener("mouseleave", function () {
+        clearTimeout(item.hoverTimer);
+        item.hoverTimer = setTimeout(function () { setDropdown(item, false); }, 180);
       });
     }
-  }
+    /* Close the menu when keyboard focus moves out of the dropdown. */
+    item.wrap.addEventListener("focusout", function (event) {
+      if (item.menu.hidden) return;
+      var next = event.relatedTarget;
+      if (next && item.wrap.contains(next)) return;
+      setDropdown(item, false);
+    });
+    /* Keyboard: ArrowDown/ArrowUp open and move through the links; Home/End jump. */
+    item.wrap.addEventListener("keydown", function (event) {
+      var key = event.key;
+      var links = menuLinks();
+      var current = links.indexOf(document.activeElement);
+      if (event.target === item.btn) {
+        if (key === "ArrowDown" || key === "ArrowUp") {
+          event.preventDefault();
+          closeAllDropdowns(item);
+          setDropdown(item, true);
+          focusItem(key === "ArrowDown" ? 0 : -1);
+        }
+        return;
+      }
+      if (item.menu.hidden) return;
+      if (key === "ArrowDown") { event.preventDefault(); focusItem(current + 1); }
+      else if (key === "ArrowUp") { event.preventDefault(); focusItem(current - 1); }
+      else if (key === "Home") { event.preventDefault(); focusItem(0); }
+      else if (key === "End") { event.preventDefault(); focusItem(-1); }
+    });
+  });
+
+  /* A click outside any dropdown closes the open menu. */
+  document.addEventListener("click", function (event) {
+    dropdowns.forEach(function (item) {
+      if (item.menu.hidden) return;
+      if (item.wrap.contains(event.target)) return;
+      setDropdown(item, false);
+    });
+  });
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
-    if (dropMenu && !dropMenu.hidden) {
-      setDropdown(false, true);
+    var openDrop = dropdowns.filter(function (item) { return !item.menu.hidden; })[0];
+    if (openDrop) {
+      setDropdown(openDrop, false);
+      openDrop.btn.focus();
       return;
     }
     if (drawer && drawer.classList.contains("is-open")) setMenu(false);

@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=20261221e">
+  <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="feed.xml">
+  <link rel="stylesheet" href="./styles.css?v=20261221f">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
@@ -59,6 +60,31 @@
         <a href="index.html#posts">Guides</a>
         <a href="index.html?category=All#posts">Blog</a>
         <a href="index.html#faq">FAQ</a>
+
+        <div class="nav-dropdown">
+
+          <button type="button" class="nav-drop-toggle" id="site-toggle" aria-expanded="false" aria-controls="site-menu">
+
+            More
+
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </button>
+
+          <ul class="nav-drop-menu" id="site-menu" hidden>
+
+            <li><a href="about.html">About</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+            <li><a href="privacy.html">Privacy Policy</a></li>
+
+            <li><a href="terms.html">Terms of Use</a></li>
+
+          </ul>
+
+        </div>
+
       </nav>
       <div class="header-actions">
         <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
@@ -119,43 +145,57 @@
       </header>
 
       <div class="prose">
-        <p>This policy applies to <strong>burrell001-max.github.io/ApexDaily</strong> ("ApexDaily Blog", "we", "us"). By using this website you agree to this policy. If you do not agree, please do not use the site.</p>
+        <p>This policy applies to <strong>burrell001-max.github.io/ApexDaily</strong> ("ApexDaily Blog", "we", "us"). The site is a static blog published by ApexDaily Editors and hosted on GitHub Pages. By using this website you agree to this policy. If you do not agree, please do not use the site.</p>
+
+        <h2>The short version</h2>
+        <ul>
+          <li>We do not ask you to create an account on this site.</li>
+          <li>We do not collect your email address. There is no email newsletter at the moment.</li>
+          <li>We do not run our own analytics or tracking scripts.</li>
+          <li>Ads load only after you press <strong>Accept ads</strong> in the cookie notice.</li>
+          <li>Comments are hosted on GitHub Discussions through giscus, under GitHub&rsquo;s privacy policy.</li>
+        </ul>
 
         <h2>What we collect</h2>
-        <p>ApexDaily Blog is a static reading site. We do not offer site accounts or paid sign-ups, and we do not ask for your name, address or payment details.</p>
         <ul>
-          <li><strong>Messages you send us.</strong> If you email us, we receive your email address and whatever you write. We use it only to reply and keep it only as long as needed.</li>
+          <li><strong>Messages you send us.</strong> If you contact us through <a href="https://github.com/burrell001-max/ApexDaily/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>, GitHub stores your GitHub account name and what you write, under GitHub&rsquo;s privacy policy. That thread is public. Please do not post personal details such as email addresses, phone numbers or home addresses in a public thread.</li>
           <li><strong>Basic server logs.</strong> GitHub Pages, which hosts this site, may record standard technical data such as IP address, browser type and the pages you open. This is used for security and to keep the site running.</li>
-          <li><strong>Newsletter email.</strong> If you subscribe through the <a href="subscribe.html">Subscribe page</a>, we collect the email address you enter and use it only to send new guides. The form sends it through our email form provider (for example Formspree). Every email includes an unsubscribe link, and you can ask us to delete your address at any time.</li>
           <li><strong>Community comments.</strong> Comments on the <a href="community.html">Community page</a> are provided by giscus and stored in GitHub Discussions, subject to GitHub&rsquo;s privacy policy. If you post a comment, GitHub stores your GitHub account name and the comment. We do not receive your email address from GitHub.</li>
-          <li><strong>Cookies and similar technologies.</strong> Third-party advertising and analytics partners (see below) may set cookies or read device identifiers in your browser.</li>
+          <li><strong>Ad choice in your browser.</strong> When you press Accept ads or Decline in the cookie notice, we save that choice in your browser&rsquo;s local storage under the key <code>apexdaily-ads-consent</code>. It stays in your browser only and is not sent to us.</li>
+          <li><strong>Advertising cookies.</strong> If you accept ads, Google AdSense and its ad partners may set cookies or read device identifiers in your browser (see Advertising below).</li>
         </ul>
+        <p>We do not offer site accounts, paid sign-ups or an email newsletter at this time. The <a href="subscribe.html">Subscribe page</a> explains how to follow new guides with our RSS feed, which needs no email address.</p>
+
+        <h2>Cookies and local storage</h2>
+        <p>This site does not set its own cookies. The only item we store is your ad choice in local storage, as described above. Third-party cookies can come from the sources below:</p>
+        <ul>
+          <li><strong>Advertising.</strong> Only after you press <strong>Accept ads</strong>, Google AdSense and its ad partners may use cookies to show, limit and measure ads.</li>
+          <li><strong>Comments.</strong> The giscus comment box on the <a href="community.html">Community page</a> loads from giscus.app, which reads your GitHub sign-in state to show comments. giscus may use local storage to remember settings.</li>
+          <li><strong>Fonts.</strong> Pages load the Nunito font from Google Fonts. Google may log the request as a normal web request.</li>
+        </ul>
+        <p>You can block or delete cookies and local storage in your browser settings at any time. If you block them, the site still works.</p>
 
         <h2>Advertising</h2>
-        <p>We may show ads from <strong>Google AdSense</strong> to keep the site free. These partners can use cookies or web beacons to show ads that fit your interests and to measure how ads perform. No ad script loads until you accept the ad notice on an article page. We save your choice (accept or decline) in your browser&rsquo;s local storage under the key <code>apexdaily-ads-consent</code>. You can change it at any time with the <strong>Ad settings</strong> button in the footer.</p>
-        <ul>
-          <li>Google uses advertising cookies to serve ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>.</li>
-          <li>You can learn how Google uses data from partner sites at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">policies.google.com/technologies/partner-sites</a>.</li>
-          <li>You can opt out of many advertising partners at <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info/choices</a> or <a href="https://www.youronlinechoices.eu/" rel="noopener noreferrer" target="_blank">youronlinechoices.eu</a>.</li>
-        </ul>
+        <p>We show ads from <strong>Google AdSense</strong> to keep the site free. Our ad script also supports Adsterra banners; if an Adsterra banner is turned on for a slot, Adsterra may also use cookies to show and measure ads. No ad script loads until you accept the cookie notice.</p>
+        <p>The cookie notice appears on pages that have an ad slot. It offers <strong>Accept ads</strong> and <strong>Decline, necessary only</strong>. If you decline, no ad script loads on any page. To change your choice later, press the <strong>Ad settings</strong> button in the footer of any page with an ad slot, or clear this site&rsquo;s data in your browser settings.</p>
+        <p>Google uses advertising cookies to serve ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>. You can learn how Google uses data from partner sites at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">policies.google.com/technologies/partner-sites</a>. You can opt out of many advertising partners at <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info/choices</a> or <a href="https://www.youronlinechoices.eu/" rel="noopener noreferrer" target="_blank">youronlinechoices.eu</a>.</p>
         <p>We do not control these third-party cookies. Check your browser settings to block or delete cookies if you prefer.</p>
 
         <h2>Analytics</h2>
-        <p>We may use privacy-friendly traffic statistics (for example, aggregate page views) to see which articles help readers. We do not build personal profiles from this data.</p>
+        <p>We do not use our own analytics or tracking scripts and we do not build personal profiles. GitHub Pages may keep basic server logs as described above, and ad partners may measure ad performance after you accept ads.</p>
 
         <h2>How we use data</h2>
         <ul>
           <li>To run, secure and improve the website.</li>
-          <li>To reply to messages you send us.</li>
-          <li>To send the newsletter, if you subscribed to it.</li>
+          <li>To reply to messages you post on GitHub Discussions.</li>
           <li>To show community comments on the Community page.</li>
-          <li>To show and measure advertising, where ads are enabled.</li>
+          <li>To show and measure advertising, where ads are enabled and you have accepted them.</li>
           <li>To meet legal obligations.</li>
         </ul>
         <p>We do not sell your personal information.</p>
 
         <h2>Your rights</h2>
-        <p>Depending on where you live (for example in the EU, UK or California), you may have the right to ask what personal data we hold, to correct it, or to delete it. Since we hold almost no personal data, most requests are simple to answer. Email hello [at] apexdaily [dot] xyz and we will respond within 30 days. To leave the newsletter, use the unsubscribe link in any email or ask us and we will delete your address.</p>
+        <p>Depending on where you live (for example in the EU, UK or California), you may have the right to ask what personal data we hold, to correct it, or to delete it. We hold almost no personal data. You can remove the ad choice stored in your browser by clearing this site&rsquo;s data in your browser settings. For anything else, contact us through GitHub Discussions (see Contact below) and we will respond within 30 days.</p>
 
         <h2>Children</h2>
         <p>This site is not directed at children under 13. We do not knowingly collect personal information from children.</p>
@@ -167,7 +207,7 @@
         <p>We may update this policy from time to time. The date below shows the last change. Big changes will be noted on this page.</p>
 
         <h2>Contact</h2>
-        <p>Questions about privacy? Email hello [at] apexdaily [dot] xyz or use the <a href="contact.html">Contact page</a>.</p>
+        <p>Questions about privacy? Open a thread on <a href="https://github.com/burrell001-max/ApexDaily/discussions" target="_blank" rel="noopener noreferrer">ApexDaily Discussions on GitHub</a> or use the <a href="contact.html">Contact page</a>.</p>
       </div>
 
       <p class="updated">Last updated: December 21, 2026</p>
@@ -183,17 +223,6 @@
             <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
           </a>
           <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
-          <div class="footer-social" role="group" aria-label="ApexDaily on social media">
-            <a class="social-btn social-x" href="#" aria-label="ApexDaily on X (add your link here)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.6l4.2 5.8L17.6 3H21l-6.5 8.2L21.4 21h-4.6l-4.5-6.2L7.1 21H3.7l6.9-8.7L4 3z" fill="currentColor"/></svg>
-            </a>
-            <a class="social-btn social-fb" href="#" aria-label="ApexDaily on Facebook (add your link here)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z" fill="currentColor"/></svg>
-            </a>
-            <a class="social-btn social-pin" href="#" aria-label="ApexDaily on Pinterest (add your link here)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.8-.2-2 0-2.8l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-.9 2-1.4 2.7A9 9 0 1 0 12 3z" fill="currentColor"/></svg>
-            </a>
-          </div>
           <div class="footer-cta">
             <a class="btn btn-gold btn-sm" href="index.html#posts">Read the latest</a>
             <a class="footer-text-link" href="about.html">About ApexDaily</a>
@@ -229,6 +258,8 @@
             <li><a href="community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="subscribe.html">Subscribe</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
             <li><a href="index.html#posts">All articles</a></li>
           </ul>
         </nav>
@@ -237,13 +268,13 @@
         <p class="footer-copy">&copy; 2026 ApexDaily &middot; burrell001-max.github.io/ApexDaily</p>
         <nav class="footer-nav" aria-label="Legal">
           <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms</a>
+          <a href="terms.html">Terms of Use</a>
           <a href="contact.html">Contact</a>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script src="./script.js?v=20261221e" defer></script>
+  <script src="./script.js?v=20261221f" defer></script>
 </body>
 </html>
