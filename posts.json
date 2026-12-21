@@ -1,11 +1,11 @@
 [
   {
     "slug": "password-manager-basics",
-    "title": "How to Start Using a Password Manager",
-    "date": "2026-12-20",
+    "title": "Password Manager Basics: Set One Up in 20 Minutes",
+    "date": "2026-12-21",
     "category": "Technology",
     "author": "ApexDaily Editors",
-    "excerpt": "One strong password for every site is a habit worth breaking. A password manager remembers the rest, so you can stop reusing the same few words.",
+    "excerpt": "A password manager gives every site its own long password and types it for you. Here is how to pick one, set it up and move your logins in 20 minutes.",
     "readTime": "6 min read",
     "tags": [
       "passwords",
@@ -14,6 +14,70 @@
       "free tools"
     ],
     "file": "posts/password-manager-basics.html"
+  },
+  {
+    "slug": "starter-emergency-fund",
+    "title": "How to Build a Starter Emergency Fund, Even on a Tight Budget",
+    "date": "2026-12-20",
+    "category": "Money",
+    "author": "ApexDaily Editors",
+    "excerpt": "You do not need months of savings to start. Pick a small first target, find money already leaking, and make small automatic transfers on even the tightest budget.",
+    "readTime": "6 min read",
+    "tags": [
+      "emergency fund",
+      "saving money",
+      "budgeting",
+      "personal finance"
+    ],
+    "file": "posts/starter-emergency-fund.html"
+  },
+  {
+    "slug": "desk-stretches-for-office-workers",
+    "title": "Five Desk Stretches You Can Do in Five Minutes",
+    "date": "2026-12-19",
+    "category": "Health",
+    "author": "ApexDaily Editors",
+    "excerpt": "Five gentle stretches you can do at your desk in five minutes. They loosen your neck, shoulders, chest, back and wrists so a long day feels lighter.",
+    "readTime": "5 min read",
+    "tags": [
+      "stretching",
+      "desk work",
+      "neck",
+      "shoulders"
+    ],
+    "file": "posts/desk-stretches-for-office-workers.html"
+  },
+  {
+    "slug": "plan-your-week-in-15-minutes",
+    "title": "How to Plan Your Week in 15 Minutes",
+    "date": "2026-12-18",
+    "category": "Productivity",
+    "author": "ApexDaily Editors",
+    "excerpt": "A weekly plan should not take an hour. Spend three minutes looking back, five minutes choosing three priorities, and the rest blocking time for them.",
+    "readTime": "5 min read",
+    "tags": [
+      "weekly planning",
+      "time management",
+      "habits",
+      "goals"
+    ],
+    "file": "posts/plan-your-week-in-15-minutes.html"
+  },
+  {
+    "slug": "declutter-one-room-in-a-weekend",
+    "title": "How to Declutter One Room in a Weekend",
+    "date": "2026-12-17",
+    "category": "Lifestyle",
+    "author": "ApexDaily Editors",
+    "excerpt": "One room, one weekend. Work in small zones, sort with four simple boxes and reset the space so it stays tidy after the weekend ends.",
+    "readTime": "5 min read",
+    "tags": [
+      "declutter",
+      "home",
+      "organisation",
+      "weekend"
+    ],
+    "file": "posts/declutter-one-room-in-a-weekend.html"
   },
   {
     "slug": "phone-backup-without-subscription",
