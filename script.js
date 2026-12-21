@@ -32,7 +32,6 @@
     lifestyle: "Home, workspace and daily life on a normal budget.",
   };
 
-  var CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   var BASE = document.body.getAttribute("data-base") || "";
@@ -113,6 +112,17 @@
     });
   }
 
+  function splitPosts(posts) {
+    var sorted = (Array.isArray(posts) ? posts : []).slice().sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date));
+    });
+    var categories = [];
+    sorted.forEach(function (post) {
+      if (categories.indexOf(post.category) === -1) categories.push(post.category);
+    });
+    return { sorted: sorted, categories: categories };
+  }
+
   /* ---------- Header: Categories dropdown and mobile drawer ---------- */
 
   var toggle = $("#nav-toggle");
@@ -167,8 +177,8 @@
       event.stopPropagation();
       setDropdown(dropToggle.getAttribute("aria-expanded") !== "true");
     });
-    $$("a", dropMenu).forEach(function (link) {
-      link.addEventListener("click", function () { setDropdown(false); });
+    dropMenu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setDropdown(false);
     });
     document.addEventListener("click", function (event) {
       if (dropMenu.hidden) return;
@@ -254,9 +264,9 @@
   /* Card used on post pages (related posts, sidebar lists). */
   function cardMarkup(post) {
     var key = catKey(post.category);
-    var href = post.file || ("posts/" + post.slug + ".html");
+    var href = postHref(post);
     return (
-      '<article class="card" data-category="' + escapeHtml(key) + '">' +
+      '<article class="card">' +
       '<a class="card-link" href="' + escapeHtml(href) + '">' +
       '<div class="card-thumb" aria-hidden="true">' + thumbSvg(post.category) + "</div>" +
       '<div class="card-body">' +
@@ -306,7 +316,7 @@
     var author = post.author || "ApexDaily Editors";
     var initial = author.trim().charAt(0).toUpperCase() || "A";
     return (
-      '<article class="post-card" data-category="' + escapeHtml(key) + '">' +
+      '<article class="post-card">' +
       '<div class="post-card-top">' +
       '<div class="post-author">' +
       '<span class="avatar" aria-hidden="true">' + escapeHtml(initial) + "</span>" +
@@ -335,7 +345,7 @@
     return escapeHtml(head) + ' <mark class="hl">' + escapeHtml(tail) + "</mark>";
   }
 
-  function fillCategoryMenu(sorted, categories) {
+  function fillCategoryMenu(categories) {
     var menu = $("#category-menu");
     if (!menu) return;
     menu.innerHTML =
@@ -424,7 +434,7 @@
             ' style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%"' +
             ' aria-label="' + escapeHtml(cat) + ' guides">' +
             iconSvg(cat) +
-            '<span class="hub-check" aria-hidden="true">' + CHECK_SVG + "</span>" +
+            '<span class="hub-check" aria-hidden="true"></span>' +
             "</a>"
           );
         })
@@ -457,11 +467,11 @@
         return (
           '<section class="topic" id="topic-' + key + '" data-cat="' + key + '" aria-labelledby="topic-title-' + key + '">' +
           '<div class="topic-head">' +
-          "<div>" +
+          '<div class="topic-head-top">' +
           '<h3 class="topic-title" id="topic-title-' + key + '">' + escapeHtml(cat) + "</h3>" +
-          '<p class="topic-desc">' + escapeHtml(catDesc(cat)) + "</p>" +
-          "</div>" +
           '<span class="count-pill">' + list.length + (list.length === 1 ? " article" : " articles") + "</span>" +
+          "</div>" +
+          '<p class="topic-desc">' + escapeHtml(catDesc(cat)) + "</p>" +
           "</div>" +
           '<div class="topic-grid">' + cards + "</div>" +
           "</section>"
@@ -583,16 +593,12 @@
 
     loadPosts()
       .then(function (posts) {
-        var sorted = (Array.isArray(posts) ? posts : []).slice().sort(function (a, b) {
-          return String(b.date).localeCompare(String(a.date));
-        });
+        var lists = splitPosts(posts);
+        var sorted = lists.sorted;
+        var categories = lists.categories;
         allPosts = sorted;
-        var categories = [];
-        sorted.forEach(function (post) {
-          if (categories.indexOf(post.category) === -1) categories.push(post.category);
-        });
 
-        fillCategoryMenu(sorted, categories);
+        fillCategoryMenu(categories);
         fillSharedLists(sorted, categories);
         fillHeroCats(categories);
         fillStats(sorted, categories);
@@ -627,15 +633,9 @@
     // All other pages: fill the header Categories menu and the footer lists.
     loadPosts()
       .then(function (posts) {
-        var sorted = (Array.isArray(posts) ? posts : []).slice().sort(function (a, b) {
-          return String(b.date).localeCompare(String(a.date));
-        });
-        var categories = [];
-        sorted.forEach(function (post) {
-          if (categories.indexOf(post.category) === -1) categories.push(post.category);
-        });
-        fillCategoryMenu(sorted, categories);
-        fillSharedLists(sorted, categories);
+        var lists = splitPosts(posts);
+        fillCategoryMenu(lists.categories);
+        fillSharedLists(lists.sorted, lists.categories);
       })
       .catch(function () { /* Lists keep their fallback links. */ });
   }

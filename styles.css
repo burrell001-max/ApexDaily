@@ -12,7 +12,6 @@
   --bg: #f3eee3;
   --bg-soft: #fffbf0;
   --bg-warm: #fff7d6;
-  --surface: #ffffff;
   --cream: #fffdf6;
   --ink: #1d1a12;
   --ink-2: #3b3527;
@@ -30,18 +29,11 @@
 
   --gold: #d4af37;
   --amber: #ffc700;
-  --amber-soft: #fff3bf;
 
-  --green: #178a4c;
-  --green-soft: #e1f6e8;
 
   --dark-1: #2e2719;
-  --dark-2: #14110b;
 
   --radius: 22px;
-  --radius-sm: 14px;
-  --shadow: 0 12px 30px rgba(80, 60, 10, 0.12);
-  --shadow-sm: 0 2px 10px rgba(80, 60, 10, 0.06);
 
   /* Default category accent (overridden by [data-cat] below). */
   --cat: #d98600;
@@ -84,7 +76,6 @@ body {
   font-weight: 500;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
@@ -116,8 +107,7 @@ button {
 
 .footer-panel :focus-visible,
 .stats-panel :focus-visible,
-.btn-dark:focus-visible,
-.to-top:focus-visible {
+.btn-dark:focus-visible {
   outline-color: #ffe066;
 }
 
@@ -286,10 +276,13 @@ button {
   color: #fff;
 }
 
-.check-badge svg {
-  width: 12px;
-  height: 12px;
-  display: block;
+.check-badge::before {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.6px 2.6px 0;
+  transform: translateY(-1px) rotate(45deg);
 }
 
 .hl {
@@ -1241,10 +1234,13 @@ body.menu-open {
   border: 2px solid #fff;
 }
 
-.hub-check svg {
-  width: 10px;
-  height: 10px;
-  display: block;
+.hub-check::before {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2.2px 2.2px 0;
+  transform: translateY(-1px) rotate(45deg);
 }
 
 @media (min-width: 980px) {
@@ -1523,12 +1519,15 @@ body.menu-open {
 }
 
 .topic-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
   padding-bottom: 14px;
   border-bottom: 3px dashed var(--line-strong);
+}
+
+.topic-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .topic-title {
@@ -1636,10 +1635,6 @@ body.menu-open {
   line-height: 1.28;
   letter-spacing: -0.01em;
   color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .topic-card-desc {
