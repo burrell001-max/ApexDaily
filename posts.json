@@ -1,5 +1,37 @@
 [
   {
+    "slug": "plan-your-week-in-15-minutes",
+    "title": "How to Plan Your Week in 15 Minutes",
+    "date": "2026-12-21",
+    "category": "Productivity",
+    "author": "ApexDaily Editors",
+    "excerpt": "Fifteen minutes is enough to plan a week: look back, choose three priorities, block time for them and keep one spare block for surprises.",
+    "readTime": "6 min read",
+    "tags": [
+      "weekly planning",
+      "time management",
+      "priorities",
+      "checklist"
+    ],
+    "file": "posts/plan-your-week-in-15-minutes.html"
+  },
+  {
+    "slug": "declutter-one-room-in-a-weekend",
+    "title": "How to Declutter One Room in a Weekend",
+    "date": "2026-12-20",
+    "category": "Lifestyle",
+    "author": "ApexDaily Editors",
+    "excerpt": "One room, one weekend. Set up four boxes, clear one small zone at a time, and reset the space so it stays tidy after Sunday.",
+    "readTime": "6 min read",
+    "tags": [
+      "declutter",
+      "home",
+      "organisation",
+      "weekend"
+    ],
+    "file": "posts/declutter-one-room-in-a-weekend.html"
+  },
+  {
     "slug": "password-manager-basics",
     "title": "Password Manager Basics: Set One Up in 20 Minutes",
     "date": "2026-12-21",
@@ -46,38 +78,6 @@
       "shoulders"
     ],
     "file": "posts/desk-stretches-for-office-workers.html"
-  },
-  {
-    "slug": "plan-your-week-in-15-minutes",
-    "title": "How to Plan Your Week in 15 Minutes",
-    "date": "2026-12-18",
-    "category": "Productivity",
-    "author": "ApexDaily Editors",
-    "excerpt": "A weekly plan should not take an hour. Spend three minutes looking back, five minutes choosing three priorities, and the rest blocking time for them.",
-    "readTime": "5 min read",
-    "tags": [
-      "weekly planning",
-      "time management",
-      "habits",
-      "goals"
-    ],
-    "file": "posts/plan-your-week-in-15-minutes.html"
-  },
-  {
-    "slug": "declutter-one-room-in-a-weekend",
-    "title": "How to Declutter One Room in a Weekend",
-    "date": "2026-12-17",
-    "category": "Lifestyle",
-    "author": "ApexDaily Editors",
-    "excerpt": "One room, one weekend. Work in small zones, sort with four simple boxes and reset the space so it stays tidy after the weekend ends.",
-    "readTime": "5 min read",
-    "tags": [
-      "declutter",
-      "home",
-      "organisation",
-      "weekend"
-    ],
-    "file": "posts/declutter-one-room-in-a-weekend.html"
   },
   {
     "slug": "phone-backup-without-subscription",
