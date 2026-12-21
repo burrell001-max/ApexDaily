@@ -4,38 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | ApexDaily Blog</title>
-  <meta name="description" content="The ApexDaily Blog privacy policy explains what data we collect, how cookies and ad partners are used, and the choices you have as a reader.">
+  <meta name="description" content="How ApexDaily Blog handles your data: no accounts, no email list, and clear details on cookies, ads, analytics and your choices.">
   <meta name="theme-color" content="#ffffff">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
   <link rel="canonical" href="https://apexdaily.xyz/privacy.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=20261221">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
   <meta property="og:title" content="Privacy Policy | ApexDaily Blog">
-  <meta property="og:description" content="What data ApexDaily Blog collects, how cookies and ad partners are used, and the choices you have as a reader.">
+  <meta property="og:description" content="How ApexDaily Blog handles cookies, ads and your privacy.">
   <meta property="og:url" content="https://apexdaily.xyz/privacy.html">
+  <meta property="og:image" content="https://apexdaily.xyz/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ApexDaily Blog gold Apex Warrior emblem">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy | ApexDaily Blog">
+  <meta name="twitter:description" content="How ApexDaily Blog handles cookies, ads and your privacy.">
+  <meta name="twitter:image" content="https://apexdaily.xyz/assets/logo.png">
 </head>
-<body>
+<body data-base="">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="ApexDaily Blog home">
-        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="22" fill="#111111"/>
-          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
-          <circle cx="24" cy="24" r="18.6" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.55"/>
-          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
-        </svg>
-        <span class="brand-name">ApexDaily</span>
-        <span class="brand-pill">Blog</span>
+
+    <header class="site-header">
+    <div class="header-pill">
+      <a class="brand" href="index.html" aria-label="ApexDaily home">
+        <img class="brand-logo" src="assets/logo.png" width="40" height="40" alt="">
+        <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
       </a>
-      <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-toggle" id="cat-toggle" aria-expanded="false" aria-controls="category-menu" aria-haspopup="true">
+            Categories
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-drop-menu" id="category-menu" hidden>
+            <li><a href="index.html#posts">All articles</a></li>
+          </ul>
+        </div>
+        <a href="/guides">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="badge-free">&#10003; Free to read</span>
+        <a class="login-link" href="/login">Log in</a>
+        <a class="btn-start" href="index.html#posts">Latest posts</a>
+        <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
-  <div class="drawer-overlay" id="nav-overlay"></div>
+
+    <div class="drawer-overlay" id="nav-overlay"></div>
   <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
     <div class="drawer-head">
       <span class="drawer-title">Menu</span>
@@ -43,80 +75,141 @@
     </div>
     <div class="drawer-nav">
       <a href="index.html">Home</a>
-      <a href="index.html#posts">All articles</a>
-      <span class="drawer-sep" aria-hidden="true"></span>
+      <a href="index.html#posts">Latest posts</a>
+      <a href="index.html#topics">Browse by topic</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="/guides">Guides</a>
+      <a href="/tools">Tools</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
     </div>
-    <p class="drawer-note">ApexDaily Blog &middot; apexdaily.xyz<br>Short reads for a sharper day.</p>
+    <div class="drawer-actions">
+      <a class="login-link" href="/login">Log in</a>
+      <a class="btn-start" href="index.html#posts">Latest posts</a>
+    </div>
+    <p class="drawer-note">ApexDaily &middot; apexdaily.xyz<br>Short reads for a sharper day.</p>
   </nav>
 
   <main id="main">
-    <div class="page-shell">
-      <h1>Privacy Policy</h1>
-      <p class="lede">This policy explains how ApexDaily Blog (apexdaily.xyz) handles information when you visit the site.</p>
-      <p class="updated">Last updated: December 20, 2026</p>
-      <div class="page-body">
-        <h2>Who we are</h2>
-        <p>ApexDaily Blog is a static website published at <strong>apexdaily.xyz</strong>. We do not run a login system or a database, and we do not ask you to create an account.</p>
+    <div class="wrap page-shell">
+      <header class="page-header">
+        <p class="eyebrow">Legal</p>
+        <h1>Privacy Policy</h1>
+        <p>This page explains what data ApexDaily Blog collects, why, and the choices you have.</p>
+      </header>
 
-        <h2>Information we collect</h2>
-        <p><strong>Information you send us.</strong> If you email us through the <a href="contact.html">contact page</a>, we receive your email address and whatever you write. We use it only to reply to you.</p>
-        <p><strong>Information collected automatically.</strong> Like most websites, our host and third-party services may record basic technical data such as your IP address, browser type, device type, referring page and the pages you visit. This data is used to keep the site working and to measure traffic.</p>
-        <p><strong>Search and filters.</strong> The search box and category filters on the home page run in your browser. What you type is not sent to us.</p>
+      <div class="prose">
+        <p>This policy applies to <strong>apexdaily.xyz</strong> ("ApexDaily Blog", "we", "us"). By using this website you agree to this policy. If you do not agree, please do not use the site.</p>
 
-        <h2>Cookies and similar technologies</h2>
-        <p>We do not set our own tracking cookies. Third-party partners, such as advertising networks and analytics providers, may set cookies or use web beacons when you visit the site. These help them show relevant ads and measure their performance.</p>
-
-        <h2>Advertising partners</h2>
-        <p>We may display ads from third-party networks such as Google AdSense or Adsterra. These partners may use cookies, including the DoubleClick cookie, to serve ads based on your visits to this and other websites.</p>
+        <h2>What we collect</h2>
+        <p>ApexDaily Blog is a static reading site. We do not offer accounts, sign-ups or comments, and we do not ask for your name, address or payment details.</p>
         <ul>
-          <li>You can opt out of personalized advertising from Google by visiting Google's Ads Settings page.</li>
-          <li>You can opt out of some third-party vendor cookies through the Network Advertising Initiative opt-out page or YourAdChoices.</li>
-          <li>Your browser settings let you block or delete cookies. Some ads may still appear, but they will be less relevant to you.</li>
+          <li><strong>Messages you send us.</strong> If you email us, we receive your email address and whatever you write. We use it only to reply and keep it only as long as needed.</li>
+          <li><strong>Basic server logs.</strong> GitHub Pages, which hosts this site, may record standard technical data such as IP address, browser type and the pages you open. This is used for security and to keep the site running.</li>
+          <li><strong>Cookies and similar technologies.</strong> Third-party advertising and analytics partners (see below) may set cookies or read device identifiers in your browser.</li>
         </ul>
-        <p>We do not share your name or email address with advertisers.</p>
 
-        <h2>Third-party links</h2>
-        <p>Our articles may link to other websites. We are not responsible for the privacy practices of those sites. Please read their policies before you share personal data with them.</p>
+        <h2>Advertising</h2>
+        <p>We may show ads from <strong>Google AdSense</strong> to keep the site free. These partners can use cookies or web beacons to show ads that fit your interests and to measure how ads perform. No ad script loads until you accept the ad notice on an article page. We save your choice (accept or decline) in your browser&rsquo;s local storage under the key <code>apexdaily-ads-consent</code>. You can change it at any time with the <strong>Ad settings</strong> button in the footer.</p>
+        <ul>
+          <li>Google uses advertising cookies to serve ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>.</li>
+          <li>You can learn how Google uses data from partner sites at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">policies.google.com/technologies/partner-sites</a>.</li>
+          <li>You can opt out of many advertising partners at <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info/choices</a> or <a href="https://www.youronlinechoices.eu/" rel="noopener noreferrer" target="_blank">youronlinechoices.eu</a>.</li>
+        </ul>
+        <p>We do not control these third-party cookies. Check your browser settings to block or delete cookies if you prefer.</p>
 
-        <h2>Children's privacy</h2>
-        <p>This site is written for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has sent us personal data, contact us and we will delete it.</p>
+        <h2>Analytics</h2>
+        <p>We may use privacy-friendly traffic statistics (for example, aggregate page views) to see which articles help readers. We do not build personal profiles from this data.</p>
+
+        <h2>How we use data</h2>
+        <ul>
+          <li>To run, secure and improve the website.</li>
+          <li>To reply to messages you send us.</li>
+          <li>To show and measure advertising, where ads are enabled.</li>
+          <li>To meet legal obligations.</li>
+        </ul>
+        <p>We do not sell your personal information.</p>
 
         <h2>Your rights</h2>
-        <p>Depending on where you live, you may have the right to ask what personal data we hold about you, to ask us to correct or delete it, or to object to certain uses. To make a request, email us through the <a href="contact.html">contact page</a>.</p>
+        <p>Depending on where you live (for example in the EU, UK or California), you may have the right to ask what personal data we hold, to correct it, or to delete it. Since we hold almost no personal data, most requests are simple to answer. Email <a href="mailto:hello@apexdaily.xyz">hello@apexdaily.xyz</a> and we will respond within 30 days.</p>
 
-        <h2>Data retention and security</h2>
-        <p>We keep emails only as long as needed to answer your question and for our own records. We use reasonable measures to protect the data we hold, but no method of transmission over the internet is completely secure.</p>
+        <h2>Children</h2>
+        <p>This site is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+        <h2>Links to other sites</h2>
+        <p>Articles may link to other websites. We are not responsible for their content or privacy practices. Read their policies before sharing data with them.</p>
 
         <h2>Changes to this policy</h2>
-        <p>We may update this policy from time to time. When we do, we change the date at the top of this page. Significant changes will be noted on the home page.</p>
+        <p>We may update this policy from time to time. The date below shows the last change. Big changes will be noted on this page.</p>
 
         <h2>Contact</h2>
-        <p>Questions about this policy? Reach us through the <a href="contact.html">contact page</a>.</p>
+        <p>Questions about privacy? Email <a href="mailto:hello@apexdaily.xyz">hello@apexdaily.xyz</a> or use the <a href="contact.html">Contact page</a>.</p>
       </div>
+
+      <p class="updated">Last updated: December 20, 2026</p>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="index.html">
-        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="22" fill="#111111"/>
-          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
-          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
-        </svg>
-        <span>ApexDaily Blog</span>
-      </a>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 ApexDaily Blog &middot; apexdaily.xyz</p>
+    <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="index.html" aria-label="ApexDaily home">
+            <img src="assets/logo.png" width="44" height="44" alt="">
+            <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+          </a>
+          <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
+          <div class="footer-social" aria-label="ApexDaily on social media">
+            <a class="social-btn social-x" href="#" aria-label="ApexDaily on X (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.6l4.2 5.8L17.6 3H21l-6.5 8.2L21.4 21h-4.6l-4.5-6.2L7.1 21H3.7l6.9-8.7L4 3z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn social-fb" href="#" aria-label="ApexDaily on Facebook (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn social-pin" href="#" aria-label="ApexDaily on Pinterest (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.8-.2-2 0-2.8l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-.9 2-1.4 2.7A9 9 0 1 0 12 3z" fill="currentColor"/></svg>
+            </a>
+          </div>
+          <div class="footer-cta">
+            <a class="btn btn-gold btn-sm" href="index.html#posts">Read the latest</a>
+            <a class="footer-text-link" href="about.html">About ApexDaily</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Topics">
+          <h2 class="footer-heading">Topics</h2>
+          <ul class="footer-list" id="footer-topics">
+            <li><a href="index.html#topics">All topics</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular reads">
+          <h2 class="footer-heading">Popular reads</h2>
+          <ul class="footer-list" id="footer-popular">
+            <li><a href="index.html#posts">Latest posts</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="ApexDaily">
+          <h2 class="footer-heading">ApexDaily</h2>
+          <ul class="footer-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#posts">All articles</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ApexDaily &middot; apexdaily.xyz</p>
+        <nav class="footer-nav" aria-label="Legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
     </div>
   </footer>
-  <script src="script.js" defer></script>
+
+  <script src="./script.js?v=20261221" defer></script>
 </body>
 </html>

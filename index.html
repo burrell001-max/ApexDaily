@@ -3,46 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ApexDaily Blog | Practical Guides for Work, Money, Tech and Health</title>
-  <meta name="description" content="ApexDaily Blog publishes clear, practical articles on productivity, money, technology, health and everyday life. Short reads, real steps, no filler.">
-  <meta name="theme-color" content="#ffffff">
+  <title>ApexDaily Blog | Clear, Practical Guides for Work, Money, Tech and Health</title>
+  <meta name="description" content="ApexDaily Blog publishes short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.">
+  <meta name="theme-color" content="#FFC700">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <meta name="author" content="ApexDaily Blog">
   <link rel="canonical" href="https://apexdaily.xyz/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=20261221">
 
-  <!-- Open Graph -->
+  <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
-  <meta property="og:title" content="ApexDaily Blog | Practical Guides for Work, Money, Tech and Health">
-  <meta property="og:description" content="Clear, practical articles on productivity, money, technology, health and everyday life. Short reads, real steps, no filler.">
+  <meta property="og:title" content="ApexDaily Blog | Clear, Practical Guides for Work, Money, Tech and Health">
+  <meta property="og:description" content="Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.">
   <meta property="og:url" content="https://apexdaily.xyz/">
+  <meta property="og:image" content="https://apexdaily.xyz/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ApexDaily Blog gold Apex Warrior emblem">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ApexDaily Blog">
-  <meta name="twitter:description" content="Clear, practical articles on productivity, money, technology, health and everyday life.">
+  <meta name="twitter:description" content="Short, practical guides on productivity, money, technology, health and everyday life.">
+  <meta name="twitter:image" content="https://apexdaily.xyz/assets/logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "ApexDaily Blog",
+    "url": "https://apexdaily.xyz/",
+    "description": "Short, practical guides on productivity, money, technology, health and everyday life.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ApexDaily Blog",
+      "url": "https://apexdaily.xyz/",
+      "logo": "https://apexdaily.xyz/assets/logo.png"
+    }
+  }
+  </script>
 </head>
-<body>
+<body data-base="">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="ApexDaily Blog home">
-        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="22" fill="#111111"/>
-          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
-          <circle cx="24" cy="24" r="18.6" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.55"/>
-          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
-        </svg>
-        <span class="brand-name">ApexDaily</span>
-        <span class="brand-pill">Blog</span>
+  <!-- ===== Header (shared with about, contact, privacy, terms, post pages) ===== -->
+    <header class="site-header">
+    <div class="header-pill">
+      <a class="brand" href="index.html" aria-label="ApexDaily home">
+        <img class="brand-logo" src="assets/logo.png" width="40" height="40" alt="">
+        <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
       </a>
-      <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-toggle" id="cat-toggle" aria-expanded="false" aria-controls="category-menu" aria-haspopup="true">
+            Categories
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-drop-menu" id="category-menu" hidden>
+            <li><a href="index.html#posts">All articles</a></li>
+          </ul>
+        </div>
+        <a href="/guides">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="badge-free">&#10003; Free to read</span>
+        <a class="login-link" href="/login">Log in</a>
+        <a class="btn-start" href="index.html#posts">Latest posts</a>
+        <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="drawer-overlay" id="nav-overlay"></div>
+    <div class="drawer-overlay" id="nav-overlay"></div>
   <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
     <div class="drawer-head">
       <span class="drawer-title">Menu</span>
@@ -50,61 +94,358 @@
     </div>
     <div class="drawer-nav">
       <a href="index.html" aria-current="page">Home</a>
-      <a href="index.html#posts">All articles</a>
-      <span class="drawer-sep" aria-hidden="true"></span>
+      <a href="index.html#posts">Latest posts</a>
+      <a href="index.html#topics">Browse by topic</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="/guides">Guides</a>
+      <a href="/tools">Tools</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
     </div>
-    <p class="drawer-note">ApexDaily Blog &middot; apexdaily.xyz<br>Short reads for a sharper day.</p>
+    <div class="drawer-actions">
+      <a class="login-link" href="/login">Log in</a>
+      <a class="btn-start" href="index.html#posts">Latest posts</a>
+    </div>
+    <p class="drawer-note">ApexDaily &middot; apexdaily.xyz<br>Short reads for a sharper day.</p>
   </nav>
 
   <main id="main">
-    <section class="hero wrap">
-      <h1>ApexDaily <span class="accent">Blog</span></h1>
-      <p>Practical guides for work, money, technology and health. Clear steps, honest advice, and reads that fit into a coffee break.</p>
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
-        </svg>
-        <label class="sr-only" for="search-input">Search articles</label>
-        <input type="search" id="search-input" placeholder="Search articles, topics or tags" autocomplete="off">
+    <!-- ===== 2. Hero ===== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="pill pill-check">
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Free to read, no sign-up
+          </span>
+          <h1 id="hero-heading">Clear answers for a <mark class="hl">sharper</mark> day.</h1>
+          <p class="lead">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#posts">Browse the latest guides <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-white" href="#how">How it works</a>
+          </div>
+          <ul class="check-row">
+            <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="hero-count">Practical guides</span></li>
+            <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No filler</li>
+            <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>New posts weekly</li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="About ApexDaily">
+          <span class="hero-badge"><img src="assets/logo.png" width="132" height="132" alt="ApexDaily gold warrior emblem"></span>
+          <p class="hero-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></p>
+          <p class="hero-tagline">Short reads for a sharper day.</p>
+          <nav class="hero-cats" id="hero-cats" aria-label="Browse topics"></nav>
+        </aside>
       </div>
-      <div class="filters" id="category-filters" role="group" aria-label="Filter by category"></div>
     </section>
 
-    <section class="section wrap" id="posts" aria-label="Articles">
-      <p class="result-count" id="result-count" aria-live="polite"></p>
-      <div class="post-grid" id="post-grid">
-        <noscript>
-          <div class="empty-state">
-            <strong>JavaScript is off</strong>
-            Turn it on to browse and filter ApexDaily articles.
-          </div>
-        </noscript>
+    <!-- ===== 3. Dark stats bar (values filled from posts.json) ===== -->
+    <section class="stats" aria-labelledby="stats-heading">
+      <div class="wrap">
+        <div class="stats-panel">
+          <p class="stats-head" id="stats-heading"><span class="pulse" aria-hidden="true"></span> At a glance</p>
+          <dl class="stats-grid">
+            <div class="stat"><dt>Articles</dt><dd id="stat-articles">&mdash;</dd></div>
+            <div class="stat"><dt>Topics</dt><dd id="stat-topics">&mdash;</dd></div>
+            <div class="stat"><dt>Avg. read time</dt><dd id="stat-avg">&mdash;</dd></div>
+            <div class="stat"><dt>Total read time</dt><dd id="stat-total">&mdash;</dd></div>
+            <div class="stat"><dt>Latest post</dt><dd id="stat-latest">&mdash;</dd></div>
+            <div class="stat"><dt>Cost to read</dt><dd id="stat-cost">$0</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
+
+    <!-- ===== 4. Feature spotlight (latest article + topic hub) ===== -->
+    <section class="section spotlight" aria-labelledby="featured-heading">
+      <div class="wrap">
+        <div class="spotlight-card">
+          <div class="spotlight-copy">
+            <span class="pill pill-gold">
+              <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span id="featured-pill-text">Featured guide</span>
+            </span>
+            <h2 class="spotlight-title" id="featured-heading"><a id="featured-title" href="#posts">See the latest articles below</a></h2>
+            <p class="spotlight-text" id="featured-excerpt">Fresh, practical guides are published here every week. Pick one and get a real step done today.</p>
+            <ul class="check-list">
+              <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Plain words and short sentences</li>
+              <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Steps you can try the same day</li>
+              <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tested by the editors when we can</li>
+              <li><span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No filler to hit a word count</li>
+            </ul>
+            <a class="btn btn-gold" id="featured-link" href="#posts">Read the guide <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="hub" id="featured-hub">
+            <div class="hub-ring" aria-hidden="true"></div>
+            <div class="hub-center">
+              <div class="hub-thumb" id="hub-thumb"><span class="hub-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+              <span class="hub-line" aria-hidden="true"></span>
+              <span class="hub-line hub-line-short" aria-hidden="true"></span>
+              <a class="hub-btn" id="hub-btn" href="#posts">Read &rarr;</a>
+            </div>
+            <div id="hub-nodes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Latest from the blog (cards from posts.json) ===== -->
+    <section class="section latest" id="posts" aria-labelledby="latest-heading">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="latest-heading">Latest from the blog</h2>
+          <p class="sec-sub">Practical guides with steps you can try today. Search by word or pick a topic.</p>
+        </header>
+        <div class="latest-tools">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <label class="sr-only" for="search-input">Search articles</label>
+            <input type="search" id="search-input" placeholder="Search articles, topics or tags" autocomplete="off">
+          </div>
+          <div class="filters" id="category-filters" role="group" aria-label="Filter articles by category"></div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">Loading articles&hellip;</p>
+        <div class="latest-grid" id="post-grid">
+          <noscript>
+            <div class="empty-state">
+              <strong>JavaScript is off</strong>
+              Turn it on to filter and search ApexDaily articles. You can still open the article files in the <code>posts/</code> folder directly.
+            </div>
+          </noscript>
+        </div>
+        <div class="latest-foot">
+          <a class="btn btn-dark" id="see-all" href="#posts">See all articles</a>
+          <p class="latest-tagline">Free to read. No sign-up. New guides every week.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. Browse by topic (groups built from posts.json) ===== -->
+    <section class="section topics" id="topics" aria-labelledby="topics-heading">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="topics-heading">Browse by topic</h2>
+          <p class="sec-sub">Each topic has its own colour. Pick the part of daily life you want to make easier first.</p>
+        </header>
+        <div class="topic-groups" id="topic-groups"></div>
+      </div>
+    </section>
+
+    <!-- ===== 7. How it works ===== -->
+    <section class="section how" id="how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="how-heading">How it works</h2>
+          <p class="sec-sub">A simple loop: pick, read, try, repeat.</p>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Pick a topic</h3>
+            <p>Choose the part of daily life you want to make easier, from money to sleep.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Read the short guide</h3>
+            <p>Each guide takes about five minutes and uses plain words and short sentences.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Try the steps</h3>
+            <p>Do one small step the same day. The steps work best when you start at once.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Come back for the next one</h3>
+            <p>We publish a few new guides each week, so there is always a next step.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 8. FAQ accordion ===== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="faq-heading">Questions people ask</h2>
+          <p class="sec-sub">Short answers about the site, the posts and your data.</p>
+        </header>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+                <span>Is ApexDaily free?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq-a-inner">
+                <p>Yes. Every guide on ApexDaily is free to read, and you do not need an account or a sign-up. We may show ads to keep the site free. Ads always sit outside the article text. Read our <a href="privacy.html">Privacy Policy</a> to learn how ads and cookies work here.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                <span>How often do you publish?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq-a-inner">
+                <p>We publish a small number of short articles each week. Each one explains one useful thing and gives you steps you can try the same day.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                <span>Do you accept guest posts?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="faq-a-inner">
+                <p>We do not accept paid guest posts or link insertions in articles. Sponsored placements are always labelled. If you have a story idea, see the <a href="contact.html">Contact page</a> for the best subject line.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                <span>How do I contact you?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="faq-a-inner">
+                <p>Email <a href="mailto:hello@apexdaily.xyz">hello@apexdaily.xyz</a>. We are a small team, so a reply can take a day or two. We read every message, and we fix errors quickly.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                <span>Do you use affiliate links or ads?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div class="faq-a-inner">
+                <p>We may show ads from networks such as Google AdSense or Adsterra to keep the site free. Ads always sit outside the article text. No ad script loads until you accept the ad notice on a page. The <a href="privacy.html">Privacy Policy</a> explains the cookies ads can use.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                <span>Is my data safe?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+              <div class="faq-a-inner">
+                <p>ApexDaily is a static reading site. We do not offer accounts, sign-ups or comments, and we do not ask for your name, address or payment details. If you email us, we use your address only to reply. GitHub Pages, which hosts the site, may keep basic server logs. Ad partners may set cookies. Read the <a href="privacy.html">Privacy Policy</a> for details and your rights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. CTA band ===== -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta-panel">
+          <h2 id="cta-heading">One useful thing, every few days.</h2>
+          <p>Short, practical reads on work, money, tech and health. Free, no sign-up, no filler.</p>
+          <a class="btn btn-dark" href="#posts">Read the latest guides <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad slot (homepage bottom). ads.js loads the script after consent. -->
+    <div class="wrap">
+      <aside class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-box ad-box--leaderboard" data-ad-slot="home-bottom">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-5783852883880667"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </aside>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="index.html">
-        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="22" fill="#111111"/>
-          <circle cx="24" cy="24" r="22" fill="none" stroke="#d4af37" stroke-width="2.6"/>
-          <path d="M24 11.5 L35.2 36 H30.3 L28.1 30.6 H19.9 L17.7 36 H12.8 Z M21.4 26.4 H26.6 L24 20 Z" fill="#f5c518" fill-rule="evenodd"/>
-        </svg>
-        <span>ApexDaily Blog</span>
-      </a>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 ApexDaily Blog &middot; apexdaily.xyz</p>
+  <!-- ===== 10. Footer (shared) ===== -->
+    <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="index.html" aria-label="ApexDaily home">
+            <img src="assets/logo.png" width="44" height="44" alt="">
+            <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+          </a>
+          <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
+          <div class="footer-social" aria-label="ApexDaily on social media">
+            <a class="social-btn social-x" href="#" aria-label="ApexDaily on X (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.6l4.2 5.8L17.6 3H21l-6.5 8.2L21.4 21h-4.6l-4.5-6.2L7.1 21H3.7l6.9-8.7L4 3z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn social-fb" href="#" aria-label="ApexDaily on Facebook (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn social-pin" href="#" aria-label="ApexDaily on Pinterest (add your link here)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.8-.2-2 0-2.8l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-.9 2-1.4 2.7A9 9 0 1 0 12 3z" fill="currentColor"/></svg>
+            </a>
+          </div>
+          <div class="footer-cta">
+            <a class="btn btn-gold btn-sm" href="index.html#posts">Read the latest</a>
+            <a class="footer-text-link" href="about.html">About ApexDaily</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Topics">
+          <h2 class="footer-heading">Topics</h2>
+          <ul class="footer-list" id="footer-topics">
+            <li><a href="index.html#topics">All topics</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular reads">
+          <h2 class="footer-heading">Popular reads</h2>
+          <ul class="footer-list" id="footer-popular">
+            <li><a href="index.html#posts">Latest posts</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="ApexDaily">
+          <h2 class="footer-heading">ApexDaily</h2>
+          <ul class="footer-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#posts">All articles</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ApexDaily &middot; apexdaily.xyz</p>
+        <nav class="footer-nav" aria-label="Legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
     </div>
   </footer>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
 
-  <script src="script.js" defer></script>
+
+  <!-- ===== 11. Back to top (button sits after the footer above) ===== -->
+  <script src="./script.js?v=20261221" defer></script>
+  <script src="./ads.js" defer></script>
 </body>
 </html>

@@ -1,339 +1,739 @@
-/* ApexDaily Blog - site script
-   Handles the mobile nav drawer, home page rendering (posts.json),
-   category filtering, search, and the post template. */
+/* ApexDaily Blog - shared script. No dependencies.
+   Header menu + Categories dropdown, homepage sections built from posts.json
+   (stats, spotlight, latest grid with search and category filter, topics),
+   footer lists, FAQ accordion, back-to-top, and the post.html template. */
 (function () {
-  'use strict';
+  "use strict";
 
-  var POSTS_URL = 'posts.json';
+  /* ---------- Category helpers ---------- */
 
-  /* ---------- Small helpers ---------- */
+  var CATEGORY_COLORS = {
+    productivity: ["#fef3c7", "#b45309"],
+    money: ["#dcfce7", "#166534"],
+    technology: ["#dbeafe", "#1e40af"],
+    health: ["#ffe4e6", "#9f1239"],
+    lifestyle: ["#ede9fe", "#5b21b6"],
+  };
 
-  function $(id) {
-    return document.getElementById(id);
+  var CATEGORY_ICONS = {
+    productivity: '<path d="M32 16v18l12 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="4"/>',
+    money: '<circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 20v24M39 26c0-4-3-6-7-6s-7 2-7 6 3 5 7 6 8 2 8 7-4 6-8 6-8-2-8-7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+    technology: '<rect x="16" y="20" width="32" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 48h16M32 42v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+    health: '<path d="M32 48S16 38 16 27a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 11-16 21-16 21z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+    lifestyle: '<path d="M16 46V28l16-11 16 11v18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M26 46V35h12v11" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+  };
+
+  /* Short topic descriptions, taken from the About page. */
+  var CATEGORY_DESC = {
+    productivity: "Focus, planning and routines that fit a real day.",
+    money: "Budgets, bills and small habits that keep more money.",
+    technology: "Free tools, backups and everyday digital setup.",
+    health: "Sleep, movement and habits that are easy to keep.",
+    lifestyle: "Home, workspace and daily life on a normal budget.",
+  };
+
+  var CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  var BASE = document.body.getAttribute("data-base") || "";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function $(selector, root) {
+    return (root || document).querySelector(selector);
   }
 
-  function esc(value) {
-    return String(value == null ? '' : value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+  function $$(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function catKey(category) {
+    return String(category || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  }
+
+  function catDesc(category) {
+    return CATEGORY_DESC[catKey(category)] || "Short, practical guides on " + category + ".";
+  }
+
+  function iconSvg(category) {
+    var key = catKey(category);
+    var icon = CATEGORY_ICONS[key] || CATEGORY_ICONS.lifestyle;
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + icon + "</svg>";
+  }
+
+  function postHref(post) {
+    return BASE + (post.file || ("posts/" + post.slug + ".html"));
   }
 
   function formatDate(iso) {
-    var d = new Date(String(iso) + 'T00:00:00');
-    if (isNaN(d.getTime())) return String(iso || '');
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    var date = new Date(String(iso) + "T00:00:00");
+    if (isNaN(date.getTime())) return String(iso || "");
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
-  function catClass(category) {
-    return String(category || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  function shortDate(iso) {
+    var date = new Date(String(iso) + "T00:00:00");
+    if (isNaN(date.getTime())) return String(iso || "");
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
 
-  function monogram(category) {
-    var s = String(category || 'Post').replace(/[^A-Za-z0-9 ]/g, '').trim();
-    return (s.slice(0, 2) || 'AD').toUpperCase();
+  function relativeDate(iso) {
+    var date = new Date(String(iso) + "T00:00:00");
+    if (isNaN(date.getTime())) return String(iso || "");
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((today - date) / 86400000);
+    if (days === 0) return "Today";
+    if (days === 1) return "Yesterday";
+    if (days > 1 && days < 7) return days + " days ago";
+    if (days >= 7 && days < 14) return "1 week ago";
+    if (days >= 14 && days < 31) return Math.round(days / 7) + " weeks ago";
+    return formatDate(iso);
   }
 
-  function postUrl(post) {
-    return 'post.html?slug=' + encodeURIComponent(post.slug);
+  function minutesOf(readTime) {
+    var match = String(readTime || "").match(/\d+(\.\d+)?/);
+    return match ? parseFloat(match[0]) : 0;
   }
 
-  function cardHtml(post) {
+  function formatMinutes(value) {
+    var rounded = Math.round(value * 10) / 10;
+    return (rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(1)) + " min";
+  }
+
+  function loadPosts() {
+    return fetch(BASE + "posts.json", { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("Could not load posts.json (" + response.status + ")");
+      return response.json();
+    });
+  }
+
+  /* ---------- Header: Categories dropdown and mobile drawer ---------- */
+
+  var toggle = $("#nav-toggle");
+  var drawer = $("#nav-drawer");
+  var overlay = $("#nav-overlay");
+  var closeBtn = $("#nav-close");
+  var dropToggle = $("#cat-toggle");
+  var dropMenu = $("#category-menu");
+  var dropWrap = dropToggle ? dropToggle.closest(".nav-dropdown") : null;
+
+  function setDropdown(open, restoreFocus) {
+    if (!dropToggle || !dropMenu) return;
+    dropToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    dropMenu.hidden = !open;
+    if (!open && restoreFocus) dropToggle.focus();
+  }
+
+  function setMenu(open, restoreFocus) {
+    if (!toggle || !drawer) return;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    drawer.classList.toggle("is-open", open);
+    if (overlay) overlay.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    if (open) {
+      setDropdown(false);
+      if (closeBtn) closeBtn.focus();
+    } else if (restoreFocus !== false) {
+      toggle.focus();
+    }
+  }
+
+  if (toggle && drawer) {
+    toggle.addEventListener("click", function () {
+      setMenu(!drawer.classList.contains("is-open"));
+    });
+    if (overlay) overlay.addEventListener("click", function () { setMenu(false); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
+    $$("a", drawer).forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false, false); });
+    });
+    document.addEventListener("click", function (event) {
+      if (!drawer.classList.contains("is-open")) return;
+      if (drawer.contains(event.target) || toggle.contains(event.target)) return;
+      setMenu(false, false);
+    });
+  }
+
+  if (dropToggle && dropMenu) {
+    dropToggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setDropdown(dropToggle.getAttribute("aria-expanded") !== "true");
+    });
+    $$("a", dropMenu).forEach(function (link) {
+      link.addEventListener("click", function () { setDropdown(false); });
+    });
+    document.addEventListener("click", function (event) {
+      if (dropMenu.hidden) return;
+      if (dropWrap && dropWrap.contains(event.target)) return;
+      setDropdown(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (dropMenu && !dropMenu.hidden) {
+      setDropdown(false, true);
+      return;
+    }
+    if (drawer && drawer.classList.contains("is-open")) setMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 1060 && drawer && drawer.classList.contains("is-open")) setMenu(false, false);
+  });
+
+  /* ---------- FAQ accordion (one open at a time) ---------- */
+
+  var faqItems = $$(".faq-item");
+  faqItems.forEach(function (item) {
+    var btn = $(".faq-toggle", item);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var wasOpen = item.classList.contains("is-open");
+      faqItems.forEach(function (other) {
+        if (other === item) return;
+        other.classList.remove("is-open");
+        var otherBtn = $(".faq-toggle", other);
+        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      });
+      item.classList.toggle("is-open", !wasOpen);
+      btn.setAttribute("aria-expanded", !wasOpen ? "true" : "false");
+    });
+  });
+
+  /* ---------- Back to top ---------- */
+
+  var toTop = $("#to-top");
+  if (toTop) {
+    var syncToTop = function () {
+      toTop.classList.toggle("is-visible", window.scrollY > 480);
+    };
+    window.addEventListener("scroll", syncToTop, { passive: true });
+    syncToTop();
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Shared thumbnail placeholder (inline SVG) ---------- */
+
+  function thumbSvg(category) {
+    var key = catKey(category);
+    var colors = CATEGORY_COLORS[key] || ["#f1ede1", "#7a5c00"];
+    var icon = CATEGORY_ICONS[key] || CATEGORY_ICONS.lifestyle;
+    var label = escapeHtml(category || "Article").toUpperCase();
     return (
-      '<article class="card">' +
-        '<a class="card-link" href="' + esc(postUrl(post)) + '">' +
-          '<div class="card-thumb" data-cat="' + esc(catClass(post.category)) + '" aria-hidden="true">' +
-            '<span>' + esc(monogram(post.category)) + '</span>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<span class="badge">' + esc(post.category) + '</span>' +
-            '<h3 class="card-title">' + esc(post.title) + '</h3>' +
-            '<p class="card-excerpt">' + esc(post.excerpt) + '</p>' +
-            '<div class="card-meta">' +
-              '<time datetime="' + esc(post.date) + '">' + esc(formatDate(post.date)) + '</time>' +
-              '<span class="dot" aria-hidden="true"></span>' +
-              '<span>' + esc(post.readTime) + '</span>' +
-            '</div>' +
-          '</div>' +
-        '</a>' +
-      '</article>'
+      '<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + label + ' illustration" focusable="false">' +
+      '<defs>' +
+      '<linearGradient id="g-' + key + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + colors[0] + '"/><stop offset="1" stop-color="#faf6ea"/>' +
+      "</linearGradient>" +
+      '<pattern id="p-' + key + '" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">' +
+      '<rect width="36" height="36" fill="none"/><circle cx="4" cy="4" r="1.6" fill="' + colors[1] + '" opacity="0.18"/>' +
+      "</pattern>" +
+      "</defs>" +
+      '<rect width="480" height="270" fill="url(#g-' + key + ')"/>' +
+      '<rect width="480" height="270" fill="url(#p-' + key + ')"/>' +
+      '<circle cx="410" cy="40" r="92" fill="' + colors[1] + '" opacity="0.10"/>' +
+      '<circle cx="410" cy="40" r="60" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>' +
+      '<circle cx="70" cy="238" r="70" fill="' + colors[1] + '" opacity="0.08"/>' +
+      '<g transform="translate(176 67) scale(2)" color="' + colors[1] + '" opacity="0.82">' + icon + "</g>" +
+      '<rect x="0" y="246" width="480" height="24" fill="' + colors[1] + '" opacity="0.12"/>' +
+      "</svg>"
     );
   }
 
-  function fetchPosts() {
-    return fetch(POSTS_URL, { cache: 'no-cache' }).then(function (res) {
-      if (!res.ok) throw new Error('Could not load posts.json (' + res.status + ')');
-      return res.json();
-    }).then(function (data) {
-      var list = Array.isArray(data) ? data : (data && Array.isArray(data.posts) ? data.posts : []);
-      return list.slice().sort(function (a, b) {
-        return String(b.date).localeCompare(String(a.date));
-      });
-    });
+  /* Card used on post pages (related posts, sidebar lists). */
+  function cardMarkup(post) {
+    var key = catKey(post.category);
+    var href = post.file || ("posts/" + post.slug + ".html");
+    return (
+      '<article class="card" data-category="' + escapeHtml(key) + '">' +
+      '<a class="card-link" href="' + escapeHtml(href) + '">' +
+      '<div class="card-thumb" aria-hidden="true">' + thumbSvg(post.category) + "</div>" +
+      '<div class="card-body">' +
+      '<span class="badge" data-cat="' + escapeHtml(key) + '">' + escapeHtml(post.category) + "</span>" +
+      '<h3 class="card-title">' + escapeHtml(post.title) + "</h3>" +
+      '<p class="card-excerpt">' + escapeHtml(post.excerpt) + "</p>" +
+      '<div class="card-meta">' +
+      '<time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time>" +
+      '<span class="dot" aria-hidden="true"></span>' +
+      "<span>" + escapeHtml(post.readTime) + "</span>" +
+      "</div>" +
+      "</div>" +
+      "</a>" +
+      "</article>"
+    );
   }
 
-  /* ---------- Mobile nav drawer ---------- */
+  /* ---------- Footer lists (all pages) ---------- */
 
-  function initNav() {
-    var toggle = $('nav-toggle');
-    var drawer = $('nav-drawer');
-    var overlay = $('nav-overlay');
-    var closeBtn = $('nav-close');
-    if (!toggle || !drawer || !overlay) return;
-
-    function setOpen(open) {
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      drawer.classList.toggle('is-open', open);
-      overlay.classList.toggle('is-open', open);
-      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      document.body.classList.toggle('nav-open', open);
-      if (open && closeBtn) closeBtn.focus();
-      else if (!open) toggle.focus();
+  function fillSharedLists(sorted, categories) {
+    var footerTopics = $("#footer-topics");
+    if (footerTopics) {
+      footerTopics.innerHTML = categories
+        .map(function (cat) {
+          return '<li><a href="' + escapeHtml(BASE + "index.html#topic-" + catKey(cat)) + '">' + escapeHtml(cat) + "</a></li>";
+        })
+        .join("");
     }
-
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    overlay.addEventListener('click', function () { setOpen(false); });
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function () { setOpen(false); });
+    var popular = $("#footer-popular");
+    if (popular) {
+      popular.innerHTML = sorted
+        .slice(0, 3)
+        .map(function (post) {
+          return '<li><a href="' + escapeHtml(postHref(post)) + '">' + escapeHtml(post.title) + "</a></li>";
+        })
+        .join("");
     }
-
-    drawer.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
-    });
   }
 
-  /* ---------- Home page ---------- */
+  /* ---------- Homepage ---------- */
 
-  function initHome() {
-    var grid = $('post-grid');
-    if (!grid) return;
+  var grid = $("#post-grid");
 
-    var filtersEl = $('category-filters');
-    var searchEl = $('search-input');
-    var countEl = $('result-count');
-    var wanted = new URLSearchParams(window.location.search).get('category');
-    var state = { posts: [], category: 'All', query: '' };
-
-    function renderFilters() {
-      if (!filtersEl) return;
-      var cats = ['All'];
-      state.posts.forEach(function (p) {
-        if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category);
-      });
-      if (wanted && cats.indexOf(wanted) !== -1) {
-        state.category = wanted;
-        wanted = null;
-      }
-      filtersEl.innerHTML = cats.map(function (cat) {
-        var active = cat === state.category;
-        return '<button type="button" class="pill' + (active ? ' is-active' : '') + '" data-category="' +
-          esc(cat) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + esc(cat) + '</button>';
-      }).join('');
-    }
-
-    function markActive(btn) {
-      if (!filtersEl) return;
-      Array.prototype.forEach.call(filtersEl.querySelectorAll('button[data-category]'), function (el) {
-        var on = el === btn;
-        el.classList.toggle('is-active', on);
-        el.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-
-    function render() {
-      var q = state.query.trim().toLowerCase();
-      var list = state.posts.filter(function (p) {
-        if (state.category !== 'All' && p.category !== state.category) return false;
-        if (!q) return true;
-        var hay = [p.title, p.excerpt, p.category, (p.tags || []).join(' ')].join(' ').toLowerCase();
-        return hay.indexOf(q) !== -1;
-      });
-
-      if (countEl) {
-        var total = state.posts.length;
-        countEl.textContent = list.length === total
-          ? total + (total === 1 ? ' article' : ' articles')
-          : 'Showing ' + list.length + ' of ' + total + ' articles';
-      }
-
-      if (!list.length) {
-        grid.innerHTML = '<div class="empty-state"><strong>No posts found</strong>' +
-          'Try a different word or pick another category.</div>';
-        return;
-      }
-      grid.innerHTML = list.map(cardHtml).join('');
-    }
-
-    if (filtersEl) {
-      filtersEl.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-category]');
-        if (!btn) return;
-        state.category = btn.getAttribute('data-category');
-        markActive(btn);
-        render();
-      });
-    }
-
-    if (searchEl) {
-      searchEl.addEventListener('input', function () {
-        state.query = searchEl.value || '';
-        render();
-      });
-    }
-
-    grid.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
-
-    fetchPosts().then(function (posts) {
-      state.posts = posts;
-      renderFilters();
-      render();
-    }).catch(function () {
-      grid.innerHTML = '<div class="empty-state"><strong>Posts could not be loaded</strong>' +
-        'Open the site through a local web server or GitHub Pages so posts.json can be read.</div>';
-      if (countEl) countEl.textContent = '';
-    });
+  function homeCard(post) {
+    var key = catKey(post.category);
+    var href = postHref(post);
+    var author = post.author || "ApexDaily Editors";
+    var initial = author.trim().charAt(0).toUpperCase() || "A";
+    return (
+      '<article class="post-card" data-category="' + escapeHtml(key) + '">' +
+      '<div class="post-card-top">' +
+      '<div class="post-author">' +
+      '<span class="avatar" aria-hidden="true">' + escapeHtml(initial) + "</span>" +
+      '<span class="author-meta">' +
+      '<span class="author-name">' + escapeHtml(author) + "</span>" +
+      '<time datetime="' + escapeHtml(post.date) + '" title="' + escapeHtml(formatDate(post.date)) + '">' + escapeHtml(relativeDate(post.date)) + "</time>" +
+      "</span>" +
+      "</div>" +
+      '<span class="cat-pill" data-cat="' + escapeHtml(key) + '">' + escapeHtml(post.category) + "</span>" +
+      "</div>" +
+      '<h3 class="post-card-title"><a href="' + escapeHtml(href) + '">' + escapeHtml(post.title) + "</a></h3>" +
+      '<p class="post-card-excerpt">' + escapeHtml(post.excerpt) + "</p>" +
+      '<div class="post-card-foot">' +
+      '<span class="read-time">' + escapeHtml(post.readTime) + "</span>" +
+      '<a class="btn btn-dark btn-sm" href="' + escapeHtml(href) + '" aria-label="Read: ' + escapeHtml(post.title) + '">Read <span aria-hidden="true">&rarr;</span></a>' +
+      "</div>" +
+      "</article>"
+    );
   }
 
-  /* ---------- Post template ---------- */
+  function highlightTitle(title) {
+    var words = String(title || "").split(" ");
+    if (words.length < 3) return escapeHtml(title);
+    var tail = words.slice(-2).join(" ");
+    var head = words.slice(0, -2).join(" ");
+    return escapeHtml(head) + ' <mark class="hl">' + escapeHtml(tail) + "</mark>";
+  }
 
-  function initPost() {
-    var root = $('post-page');
-    if (!root) return;
+  function fillCategoryMenu(sorted, categories) {
+    var menu = $("#category-menu");
+    if (!menu) return;
+    menu.innerHTML =
+      '<li><a href="' + escapeHtml(BASE + "index.html#posts") + '">All articles</a></li>' +
+      categories
+        .map(function (cat) {
+          return (
+            '<li><a href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat) + "#posts") +
+            '" data-category="' + escapeHtml(cat) + '"><span class="cat-dot" data-cat="' + escapeHtml(catKey(cat)) + '" aria-hidden="true"></span>' +
+            escapeHtml(cat) + "</a></li>"
+          );
+        })
+        .join("");
+  }
 
-    var params = new URLSearchParams(window.location.search);
-    var slug = params.get('slug');
-    var statusEl = $('post-status');
-    var articleEl = $('post-article');
-    var relatedSection = $('related-section');
-    var relatedGrid = $('related-grid');
-    var sidebarList = $('sidebar-list');
-    var crumbCat = $('crumb-cat');
-    var crumbTitle = $('crumb-title');
+  function fillHeroCats(categories) {
+    var box = $("#hero-cats");
+    if (!box) return;
+    box.innerHTML = categories
+      .map(function (cat) {
+        var key = catKey(cat);
+        return (
+          '<a class="hero-cat" href="#topic-' + key + '" data-cat="' + key + '">' +
+          '<span class="hero-cat-icon">' + iconSvg(cat) + "</span>" +
+          "<span>" + escapeHtml(cat) + "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+  }
 
-    function showStatus(title, text) {
-      root.innerHTML = '<div class="post-status"><h1>' + esc(title) + '</h1><p>' + esc(text) +
-        '</p><p><a class="btn" href="index.html">Back to all posts</a></p></div>';
+  function fillStats(sorted, categories) {
+    var totalMin = 0;
+    sorted.forEach(function (post) { totalMin += minutesOf(post.readTime); });
+    var latest = sorted[0];
+    var setStat = function (id, text, title) {
+      var el = $(id);
+      if (!el) return;
+      el.textContent = text;
+      if (title) el.setAttribute("title", title);
+    };
+    setStat("#stat-articles", String(sorted.length));
+    setStat("#stat-topics", String(categories.length));
+    setStat("#stat-avg", sorted.length ? formatMinutes(totalMin / sorted.length) : "0 min");
+    setStat("#stat-total", formatMinutes(totalMin));
+    setStat("#stat-latest", latest ? shortDate(latest.date) : "-", latest ? formatDate(latest.date) : "");
+    var heroCount = $("#hero-count");
+    if (heroCount) heroCount.textContent = sorted.length + (sorted.length === 1 ? " practical guide" : " practical guides");
+  }
+
+  function fillSpotlight(sorted, categories) {
+    var featured = sorted[0];
+    if (!featured) return;
+    var href = postHref(featured);
+    var titleEl = $("#featured-title");
+    var excerptEl = $("#featured-excerpt");
+    var linkEl = $("#featured-link");
+    var pillText = $("#featured-pill-text");
+    if (titleEl) {
+      titleEl.innerHTML = highlightTitle(featured.title);
+      titleEl.setAttribute("href", href);
+    }
+    if (excerptEl) excerptEl.textContent = featured.excerpt;
+    if (linkEl) linkEl.setAttribute("href", href);
+    if (pillText) pillText.textContent = "Featured guide \u00b7 " + featured.category;
+
+    var hubBtn = $("#hub-btn");
+    if (hubBtn) hubBtn.setAttribute("href", href);
+    var thumb = $("#hub-thumb");
+    if (thumb) {
+      thumb.innerHTML =
+        thumbSvg(featured.category) +
+        '<span class="hub-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
     }
 
-    function setMeta(name, value, attr) {
-      var key = attr || 'name';
-      var el = document.querySelector('meta[' + key + '="' + name + '"]');
-      if (el) el.setAttribute('content', value);
+    var nodesBox = $("#hub-nodes");
+    if (nodesBox) {
+      var count = categories.length;
+      nodesBox.innerHTML = categories
+        .map(function (cat, index) {
+          var angle = (-90 + (360 / count) * index) * (Math.PI / 180);
+          var x = 50 + 43 * Math.cos(angle);
+          var y = 50 + 43 * Math.sin(angle);
+          return (
+            '<a class="hub-node" href="#topic-' + catKey(cat) + '" data-cat="' + catKey(cat) + '"' +
+            ' style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%"' +
+            ' aria-label="' + escapeHtml(cat) + ' guides">' +
+            iconSvg(cat) +
+            '<span class="hub-check" aria-hidden="true">' + CHECK_SVG + "</span>" +
+            "</a>"
+          );
+        })
+        .join("");
     }
+  }
 
-    function renderSidebar(current, posts) {
-      if (!sidebarList) return;
-      var others = posts.filter(function (p) { return p.slug !== current.slug; }).slice(0, 5);
-      if (!others.length) {
-        sidebarList.innerHTML = '<li>No other posts yet.</li>';
-        return;
-      }
-      sidebarList.innerHTML = others.map(function (p) {
-        return '<li><span class="side-cat">' + esc(p.category) + '</span>' +
-          '<a href="' + esc(postUrl(p)) + '">' + esc(p.title) + '</a></li>';
-      }).join('');
-    }
+  function fillTopics(sorted, categories) {
+    var box = $("#topic-groups");
+    if (!box) return;
+    box.innerHTML = categories
+      .map(function (cat) {
+        var key = catKey(cat);
+        var list = sorted.filter(function (post) { return post.category === cat; });
+        var cards = list
+          .map(function (post) {
+            var href = postHref(post);
+            return (
+              '<a class="topic-card" href="' + escapeHtml(href) + '">' +
+              '<span class="topic-tile" aria-hidden="true">' + iconSvg(cat) + "</span>" +
+              '<span class="topic-text">' +
+              '<span class="topic-card-title">' + escapeHtml(post.title) + "</span>" +
+              '<span class="topic-card-desc">' + escapeHtml(post.excerpt) + "</span>" +
+              "</span>" +
+              '<span class="topic-arrow" aria-hidden="true">' + ARROW_SVG + "</span>" +
+              "</a>"
+            );
+          })
+          .join("");
+        return (
+          '<section class="topic" id="topic-' + key + '" data-cat="' + key + '" aria-labelledby="topic-title-' + key + '">' +
+          '<div class="topic-head">' +
+          "<div>" +
+          '<h3 class="topic-title" id="topic-title-' + key + '">' + escapeHtml(cat) + "</h3>" +
+          '<p class="topic-desc">' + escapeHtml(catDesc(cat)) + "</p>" +
+          "</div>" +
+          '<span class="count-pill">' + list.length + (list.length === 1 ? " article" : " articles") + "</span>" +
+          "</div>" +
+          '<div class="topic-grid">' + cards + "</div>" +
+          "</section>"
+        );
+      })
+      .join("");
+  }
 
-    function renderRelated(current, posts) {
-      if (!relatedGrid) return;
-      var others = posts.filter(function (p) { return p.slug !== current.slug; });
-      var same = others.filter(function (p) { return p.category === current.category; });
-      var rest = others.filter(function (p) { return p.category !== current.category; });
-      var picks = same.concat(rest).slice(0, 3);
-      if (!picks.length) {
-        if (relatedSection) relatedSection.hidden = true;
-        return;
-      }
-      relatedGrid.innerHTML = picks.map(cardHtml).join('');
-    }
+  if (grid) {
+    var filtersBox = $("#category-filters");
+    var searchInput = $("#search-input");
+    var resultCount = $("#result-count");
+    var seeAll = $("#see-all");
+    var state = { category: "All", query: "" };
+    var allPosts = [];
 
-    if (!slug) {
-      showStatus('Post not found', 'No article was selected. Pick one from the home page.');
-      return;
-    }
-
-    fetchPosts().then(function (posts) {
-      var post = posts.find(function (p) { return p.slug === slug; });
-      if (!post) {
-        showStatus('Post not found', 'This article does not exist or has moved.');
-        return;
-      }
-      // Only plain file names inside posts/ are allowed.
-      if (!/^[a-z0-9-]+\.html$/.test(post.file || '')) {
-        showStatus('Article could not be loaded', 'The post entry in posts.json has an invalid file name.');
-        return;
-      }
-
-      document.title = post.title + ' | ApexDaily Blog';
-      setMeta('description', post.excerpt);
-      setMeta('og:title', post.title, 'property');
-      setMeta('og:description', post.excerpt, 'property');
-      setMeta('og:url', 'https://apexdaily.xyz/' + postUrl(post), 'property');
-      setMeta('twitter:title', post.title);
-      setMeta('twitter:description', post.excerpt);
-      var canonical = $('canonical-link');
-      if (canonical) canonical.setAttribute('href', 'https://apexdaily.xyz/' + postUrl(post));
-
-      $('post-category').textContent = post.category;
-      $('post-title').textContent = post.title;
-      $('post-date').textContent = formatDate(post.date);
-      $('post-date').setAttribute('datetime', post.date);
-      $('post-readtime').textContent = post.readTime;
-      $('post-author').textContent = post.author || 'ApexDaily Editors';
-
-      if (crumbCat) {
-        crumbCat.textContent = post.category;
-        crumbCat.setAttribute('href', 'index.html?category=' + encodeURIComponent(post.category));
-      }
-      if (crumbTitle) crumbTitle.textContent = post.title;
-
-      var tagsEl = $('post-tags');
-      if (tagsEl) {
-        tagsEl.innerHTML = (post.tags || []).map(function (t) {
-          return '<span class="tag">#' + esc(t) + '</span>';
-        }).join('');
-      }
-
-      renderSidebar(post, posts);
-      renderRelated(post, posts);
-
-      return fetch('posts/' + post.file, { cache: 'no-cache' }).then(function (res) {
-        if (!res.ok) throw new Error('Could not load article file (' + res.status + ')');
-        return res.text();
-      }).then(function (html) {
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        var body = doc.querySelector('.post-body');
-        if (!body) throw new Error('Article file has no .post-body section');
-        $('post-body').innerHTML = body.innerHTML;
-        if (statusEl) statusEl.hidden = true;
-        if (articleEl) articleEl.hidden = false;
+    var renderGrid = function () {
+      var query = state.query.trim().toLowerCase();
+      var visible = allPosts.filter(function (post) {
+        var matchCategory = state.category === "All" || post.category === state.category;
+        if (!matchCategory) return false;
+        if (!query) return true;
+        var haystack = [post.title, post.excerpt, post.category, (post.tags || []).join(" "), post.slug].join(" ").toLowerCase();
+        return haystack.indexOf(query) !== -1;
       });
-    }).catch(function (err) {
-      showStatus('Article could not be loaded', 'Open the site through a local web server or GitHub Pages. ' + (err && err.message ? err.message : ''));
-    });
-  }
 
-  /* ---------- Boot ---------- */
+      if (visible.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state"><strong>No articles found</strong>' +
+          "Try a different word, or clear the filters to see all posts." +
+          '<br><button type="button" id="clear-filters">Clear search and filters</button></div>';
+        var clearBtn = $("#clear-filters");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            resetFilters();
+          });
+        }
+      } else {
+        grid.innerHTML = visible.map(homeCard).join("");
+      }
 
-  function boot() {
-    initNav();
-    initHome();
-    initPost();
-  }
+      if (resultCount) {
+        resultCount.textContent =
+          visible.length === allPosts.length
+            ? "Showing all " + allPosts.length + " articles"
+            : "Showing " + visible.length + " of " + allPosts.length + " articles";
+      }
+    };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    var syncPills = function () {
+      if (!filtersBox) return;
+      $$(".filter-pill", filtersBox).forEach(function (pill) {
+        pill.setAttribute("aria-pressed", pill.getAttribute("data-category") === state.category ? "true" : "false");
+      });
+    };
+
+    var scrollToPosts = function () {
+      var target = $("#posts");
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    };
+
+    var applyCategory = function (name) {
+      if (allPosts.length === 0) return;
+      var known = name === "All" || allPosts.some(function (post) { return post.category === name; });
+      state.category = known ? name : "All";
+      syncPills();
+      renderGrid();
+      scrollToPosts();
+    };
+
+    var resetFilters = function () {
+      state.category = "All";
+      state.query = "";
+      if (searchInput) searchInput.value = "";
+      syncPills();
+      renderGrid();
+      if (window.history && window.history.replaceState && window.location.search) {
+        window.history.replaceState(null, "", window.location.pathname + "#posts");
+      }
+    };
+
+    var renderFilters = function () {
+      if (!filtersBox) return;
+      var categories = ["All"];
+      allPosts.forEach(function (post) {
+        if (categories.indexOf(post.category) === -1) categories.push(post.category);
+      });
+      filtersBox.innerHTML = categories
+        .map(function (name) {
+          return (
+            '<button type="button" class="filter-pill" data-category="' + escapeHtml(name) +
+            '" aria-pressed="' + (name === state.category ? "true" : "false") + '">' + escapeHtml(name) + "</button>"
+          );
+        })
+        .join("");
+      $$(".filter-pill", filtersBox).forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          state.category = pill.getAttribute("data-category") || "All";
+          syncPills();
+          renderGrid();
+        });
+      });
+    };
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value || "";
+        renderGrid();
+      });
+    }
+
+    if (seeAll) {
+      seeAll.addEventListener("click", function (event) {
+        event.preventDefault();
+        resetFilters();
+        scrollToPosts();
+      });
+    }
+
+    loadPosts()
+      .then(function (posts) {
+        var sorted = (Array.isArray(posts) ? posts : []).slice().sort(function (a, b) {
+          return String(b.date).localeCompare(String(a.date));
+        });
+        allPosts = sorted;
+        var categories = [];
+        sorted.forEach(function (post) {
+          if (categories.indexOf(post.category) === -1) categories.push(post.category);
+        });
+
+        fillCategoryMenu(sorted, categories);
+        fillSharedLists(sorted, categories);
+        fillHeroCats(categories);
+        fillStats(sorted, categories);
+        fillSpotlight(sorted, categories);
+        fillTopics(sorted, categories);
+
+        // Category chosen on another page (index.html?category=Money#posts).
+        var params = new URLSearchParams(window.location.search);
+        var wanted = params.get("category");
+        if (wanted && categories.indexOf(wanted) !== -1) state.category = wanted;
+
+        renderFilters();
+        renderGrid();
+
+        // Category links in the header menu filter the grid on the home page.
+        $$("#category-menu a[data-category]").forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+            setDropdown(false);
+            applyCategory(link.getAttribute("data-category") || "All");
+          });
+        });
+      })
+      .catch(function (error) {
+        grid.innerHTML =
+          '<div class="empty-state"><strong>Articles could not load</strong>' +
+          "Check your connection, then reload the page.<br>" +
+          '<span class="sr-only">' + escapeHtml(error.message) + "</span></div>";
+        if (resultCount) resultCount.textContent = "0 articles";
+      });
   } else {
-    boot();
+    // All other pages: fill the header Categories menu and the footer lists.
+    loadPosts()
+      .then(function (posts) {
+        var sorted = (Array.isArray(posts) ? posts : []).slice().sort(function (a, b) {
+          return String(b.date).localeCompare(String(a.date));
+        });
+        var categories = [];
+        sorted.forEach(function (post) {
+          if (categories.indexOf(post.category) === -1) categories.push(post.category);
+        });
+        fillCategoryMenu(sorted, categories);
+        fillSharedLists(sorted, categories);
+      })
+      .catch(function () { /* Lists keep their fallback links. */ });
+  }
+
+  /* ---------- post.html dynamic template ---------- */
+
+  var postView = $("#post-view");
+  if (postView) {
+    var params = new URLSearchParams(window.location.search);
+    var wantedSlug = params.get("slug");
+
+    var siteUrl = "https://apexdaily.xyz/";
+    var setMeta = function (selector, attr, value) {
+      var el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, selector.replace(/^meta\[(?:name|property)="([^"]+)"\]$/, "$1"));
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", value);
+    };
+
+    loadPosts()
+      .then(function (posts) {
+        if (!posts.length) throw new Error("No posts yet");
+        var post = posts.filter(function (p) { return p.slug === wantedSlug; })[0] || posts[0];
+        var file = post.file || ("posts/" + post.slug + ".html");
+        return fetch(file, { cache: "no-store" }).then(function (response) {
+          if (!response.ok) throw new Error("Could not load the article");
+          return response.text();
+        }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var body = doc.querySelector(".post-body");
+          if (!body) throw new Error("The article file has no content");
+
+          // Inside posts/, cross links point at sibling files (slug.html). On post.html
+          // (site root) those files live under posts/, so add the folder.
+          $$("a[href]", body).forEach(function (link) {
+            var href = link.getAttribute("href") || "";
+            if (/^[a-z0-9][a-z0-9-]*\.html$/.test(href)) link.setAttribute("href", "posts/" + href);
+          });
+
+          document.title = post.title + " | ApexDaily Blog";
+          var desc = doc.querySelector('meta[name="description"]');
+          var description = desc ? desc.getAttribute("content") : post.excerpt;
+          var canonical = siteUrl + "posts/" + (post.slug || "") + ".html";
+          var canonicalLink = document.getElementById("canonical-link");
+          if (canonicalLink) canonicalLink.setAttribute("href", canonical);
+          setMeta('meta[name="description"]', "name", description);
+          setMeta('meta[property="og:title"]', "property", post.title + " | ApexDaily Blog");
+          setMeta('meta[property="og:description"]', "property", description);
+          setMeta('meta[property="og:url"]', "property", canonical);
+          setMeta('meta[name="twitter:title"]', "name", post.title + " | ApexDaily Blog");
+          setMeta('meta[name="twitter:description"]', "name", description);
+
+          $("#template-category").textContent = post.category;
+          $("#template-category").setAttribute("data-cat", catKey(post.category));
+          $("#template-title").textContent = post.title;
+          $("#template-date").textContent = formatDate(post.date);
+          $("#template-date").setAttribute("datetime", post.date);
+          $("#template-readtime").textContent = post.readTime;
+          var crumbTitle = $("#crumb-title");
+          if (crumbTitle) crumbTitle.textContent = post.title;
+          var crumbCat = $("#crumb-cat");
+          if (crumbCat) crumbCat.textContent = post.category;
+          $("#template-body").innerHTML = body.innerHTML;
+          $("#template-tags").innerHTML = (post.tags || [])
+            .map(function (tag) { return '<span class="tag">#' + escapeHtml(tag) + "</span>"; })
+            .join("");
+
+          var related = posts.filter(function (p) { return p.slug !== post.slug; });
+          related.sort(function (a, b) {
+            var sameA = a.category === post.category ? 0 : 1;
+            var sameB = b.category === post.category ? 0 : 1;
+            if (sameA !== sameB) return sameA - sameB;
+            return String(b.date).localeCompare(String(a.date));
+          });
+          var relatedGrid = $("#template-related");
+          relatedGrid.innerHTML = related.slice(0, 3).map(cardMarkup).join("");
+          $("#template-sidebar").innerHTML = related
+            .slice(0, 4)
+            .map(function (p) {
+              var href = p.file || ("posts/" + p.slug + ".html");
+              return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(p.title) + "</a><span>" + escapeHtml(p.category) + " &middot; " + escapeHtml(p.readTime) + "</span></li>";
+            })
+            .join("");
+
+          $("#post-status").hidden = true;
+          postView.hidden = false;
+        });
+      })
+      .catch(function (error) {
+        var status = $("#post-status");
+        if (status) {
+          status.innerHTML =
+            "<strong>Could not load this article</strong>" + escapeHtml(error.message) +
+            '. <a href="index.html">Go back to all articles</a>.';
+        }
+      });
   }
 })();

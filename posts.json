@@ -8,7 +8,7 @@
     "excerpt": "Your phone holds years of photos, contacts and documents. Here is how to back them up with free tools and a simple monthly habit, without paying for extra storage.",
     "readTime": "5 min read",
     "tags": ["backup", "phone", "free tools", "photos"],
-    "file": "phone-backup-without-subscription.html"
+    "file": "posts/phone-backup-without-subscription.html"
   },
   {
     "slug": "grocery-budget-that-works",
@@ -19,7 +19,7 @@
     "excerpt": "A grocery budget only works if it fits your week. Set a weekly number, plan three dinners instead of seven, and use a few simple rules at the shop.",
     "readTime": "6 min read",
     "tags": ["groceries", "budgeting", "saving money", "meal planning"],
-    "file": "grocery-budget-that-works.html"
+    "file": "posts/grocery-budget-that-works.html"
   },
   {
     "slug": "bedtime-routine-sleep",
@@ -30,7 +30,7 @@
     "excerpt": "Good sleep starts an hour before bed. A few simple steps, done at the same time each night, help you fall asleep faster without screens.",
     "readTime": "5 min read",
     "tags": ["sleep", "evening routine", "habits", "health"],
-    "file": "bedtime-routine-sleep.html"
+    "file": "posts/bedtime-routine-sleep.html"
   },
   {
     "slug": "90-minute-focus-block",
@@ -41,7 +41,7 @@
     "excerpt": "Most to-do lists fail because they mix tiny tasks with deep work. A 90-minute block gives your hardest task a real home on the calendar.",
     "readTime": "6 min read",
     "tags": ["focus", "deep work", "time blocking", "planning"],
-    "file": "90-minute-focus-block.html"
+    "file": "posts/90-minute-focus-block.html"
   },
   {
     "slug": "cut-forgotten-subscriptions",
@@ -52,7 +52,7 @@
     "excerpt": "Small monthly charges add up fast. Here is a calm, step-by-step way to list every subscription, decide what stays, and cancel the rest without losing access you paid for.",
     "readTime": "5 min read",
     "tags": ["budgeting", "subscriptions", "saving money", "personal finance"],
-    "file": "cut-forgotten-subscriptions.html"
+    "file": "posts/cut-forgotten-subscriptions.html"
   },
   {
     "slug": "second-brain-free-tools",
@@ -63,7 +63,7 @@
     "excerpt": "You do not need an expensive notes app to keep track of what you learn. A plain folder, a clear naming rule, and a weekly review are enough to start.",
     "readTime": "5 min read",
     "tags": ["notes", "free tools", "knowledge management", "digital organization"],
-    "file": "second-brain-free-tools.html"
+    "file": "posts/second-brain-free-tools.html"
   },
   {
     "slug": "daily-walk-brain",
@@ -74,7 +74,7 @@
     "excerpt": "A walk is not just exercise for your legs. It changes how you think, helps you solve problems, and gives your attention a break from screens.",
     "readTime": "5 min read",
     "tags": ["walking", "brain health", "habits", "movement"],
-    "file": "daily-walk-brain.html"
+    "file": "posts/daily-walk-brain.html"
   },
   {
     "slug": "home-office-under-200",
@@ -85,6 +85,6 @@
     "excerpt": "You can build a desk you actually want to sit at without spending like a startup. Start with the three items that change how your body feels, then stop.",
     "readTime": "6 min read",
     "tags": ["home office", "budget", "workspace", "ergonomics"],
-    "file": "home-office-under-200.html"
+    "file": "posts/home-office-under-200.html"
   }
 ]

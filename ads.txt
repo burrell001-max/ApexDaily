@@ -1,2 +1,3 @@
 # ads.txt for ApexDaily Blog (apexdaily.xyz)
+# Google AdSense: replace the publisher ID below (pub-...) with yours if it is different.
 google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0
