@@ -132,4 +132,6 @@ The site also runs locally: open `index.html` directly in a browser, or serve th
 
 ## Logo pack files in this repository
 
-Root files `Logo.tsx`, `metadata-snippet.tsx`, `theme.css`, `logo-*.webp`, `logo-1024.png`, `icon.png`, `apple-touch-icon.png`, `opengraph-image.png`, `favicon.ico`, `favicon-source.png` and `tools.ts` are uploads for other projects. The blog pages do not use them.
+Root files `Logo.tsx`, `metadata-snippet.tsx`, `theme.css`, `logo-*.webp`, `logo-1024.png`, `icon.png`, `opengraph-image.png`, `favicon-source.png` and `tools.ts` are uploads for other projects. The blog pages do not use them.
+
+The icon files `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` are used by the HTML pages (`<link rel="icon">` and `<link rel="apple-touch-icon">`). Keep them in the root.
