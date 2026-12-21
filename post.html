@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="feed.xml">
-  <link rel="stylesheet" href="./styles.css?v=20261221f">
+  <link rel="stylesheet" href="./styles.css?v=20261221g">
 
   <!-- Open Graph. script.js updates title, description and url for the chosen post. -->
   <meta property="og:type" content="article">
@@ -43,30 +43,30 @@
         <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="community.html">Community</a>
+        <a href="community.html"><span data-i18n="nav.community"></a></span>
         <div class="nav-dropdown">
           <button type="button" class="nav-drop-toggle" id="tools-toggle" aria-expanded="false" aria-controls="tools-menu">
-            Tools
-            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="nav.tools">
+</span>            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="nav-drop-menu" id="tools-menu" hidden>
-            <li><a href="tools/index.html">All tools</a></li>
-            <li><a href="tools/subscription-cost-calculator.html">Subscription cost calculator</a></li>
-            <li><a href="tools/grocery-budget-planner.html">Grocery budget planner</a></li>
-            <li><a href="tools/focus-timer.html">Focus timer</a></li>
-            <li><a href="tools/sleep-calculator.html">Sleep calculator</a></li>
-            <li><a href="tools/emergency-fund-calculator.html">Emergency fund calculator</a></li>
+            <li><a href="tools/index.html"><span data-i18n="tools.all"></a></span></li>
+            <li><a href="tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription"></a></span></li>
+            <li><a href="tools/grocery-budget-planner.html"><span data-i18n="tools.grocery"></a></span></li>
+            <li><a href="tools/focus-timer.html"><span data-i18n="tools.focus"></a></span></li>
+            <li><a href="tools/sleep-calculator.html"><span data-i18n="tools.sleep"></a></span></li>
+            <li><a href="tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency"></a></span></li>
           </ul>
         </div>
-        <a href="index.html#posts">Guides</a>
-        <a href="index.html?category=All#posts">Blog</a>
-        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#posts"><span data-i18n="nav.guides"></a></span>
+        <a href="index.html?category=All#posts"><span data-i18n="nav.blog"></a></span>
+        <a href="index.html#faq"><span data-i18n="nav.faq"></a></span>
 
         <div class="nav-dropdown">
 
           <button type="button" class="nav-drop-toggle" id="site-toggle" aria-expanded="false" aria-controls="site-menu">
 
-            More
+            <span data-i18n="nav.more">More</span>
 
             <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 
@@ -74,13 +74,13 @@
 
           <ul class="nav-drop-menu" id="site-menu" hidden>
 
-            <li><a href="about.html">About</a></li>
+            <li><a href="about.html"><span data-i18n="nav.about"></a></span></li>
 
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html"><span data-i18n="nav.contact"></a></span></li>
 
-            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html"><span data-i18n="nav.privacy"></a></span></li>
 
-            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="terms.html"><span data-i18n="nav.terms"></a></span></li>
 
           </ul>
 
@@ -88,9 +88,17 @@
 
       </nav>
       <div class="header-actions">
-        <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
-        <a class="nav-subscribe" href="subscribe.html">Subscribe</a>
-        <a class="btn-start" href="index.html#posts">Start reading</a>
+        <div class="lang-switch" id="lang-switch">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
+            <span class="lang-code" id="lang-code">EN</span>
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden></ul>
+        </div>
+        <span class="badge-free"><span class="check-badge" aria-hidden="true"></span><span data-i18n="nav.free">Free</span></span>
+        <a class="nav-subscribe" href="subscribe.html"><span data-i18n="nav.subscribe"></a></span>
+        <a class="btn-start" href="index.html#posts"><span data-i18n="nav.start"></a></span>
         <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -101,38 +109,46 @@
       <div class="drawer-overlay" id="nav-overlay"></div>
   <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
     <div class="drawer-head">
-      <span class="drawer-title">Menu</span>
+      <span class="drawer-title" data-i18n="nav.menu">Menu</span>
       <button type="button" class="drawer-close" id="nav-close" aria-label="Close menu">&times;</button>
     </div>
+    <div class="drawer-lang">
+      <button type="button" class="drawer-lang-toggle" id="drawer-lang-toggle" aria-expanded="false" aria-controls="drawer-lang-list">
+        <span data-i18n="nav.language">Language</span>
+        <span class="drawer-lang-current" id="drawer-lang-current">English</span>
+        <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="drawer-lang-list" id="drawer-lang-list" role="group" aria-label="Language" hidden></div>
+    </div>
     <div class="drawer-nav">
-      <a href="index.html">Home</a>
-      <a href="community.html">Community</a>
+      <a href="index.html"><span data-i18n="nav.home"></a></span>
+      <a href="community.html"><span data-i18n="nav.community"></a></span>
       <div class="drawer-group">
         <button type="button" class="drawer-group-toggle" id="tools-drawer-toggle" aria-expanded="false" aria-controls="tools-drawer-list">
-          Tools
+          <span data-i18n="nav.tools">Tools</span>
           <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="drawer-group-list" id="tools-drawer-list" hidden>
-          <a href="tools/index.html">All tools</a>
-          <a href="tools/subscription-cost-calculator.html">Subscription cost calculator</a>
-          <a href="tools/grocery-budget-planner.html">Grocery budget planner</a>
-          <a href="tools/focus-timer.html">Focus timer</a>
-          <a href="tools/sleep-calculator.html">Sleep calculator</a>
-          <a href="tools/emergency-fund-calculator.html">Emergency fund calculator</a>
+          <a href="tools/index.html"><span data-i18n="tools.all"></a></span>
+          <a href="tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription"></a></span>
+          <a href="tools/grocery-budget-planner.html"><span data-i18n="tools.grocery"></a></span>
+          <a href="tools/focus-timer.html"><span data-i18n="tools.focus"></a></span>
+          <a href="tools/sleep-calculator.html"><span data-i18n="tools.sleep"></a></span>
+          <a href="tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency"></a></span>
         </div>
       </div>
-      <a href="index.html#posts">Guides</a>
-      <a href="index.html?category=All#posts">Blog</a>
-      <a href="index.html#faq">FAQ</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
+      <a href="index.html#posts"><span data-i18n="nav.guides"></a></span>
+      <a href="index.html?category=All#posts"><span data-i18n="nav.blog"></a></span>
+      <a href="index.html#faq"><span data-i18n="nav.faq"></a></span>
+      <a href="about.html"><span data-i18n="nav.about"></a></span>
+      <a href="contact.html"><span data-i18n="nav.contact"></a></span>
+      <a href="privacy.html"><span data-i18n="nav.privacy"></a></span>
+      <a href="terms.html"><span data-i18n="nav.terms"></a></span>
     </div>
     <div class="drawer-actions">
-      <span class="badge-free"><span class="check-badge" aria-hidden="true"></span>Free</span>
-      <a class="drawer-subscribe" href="subscribe.html">Subscribe</a>
-      <a class="btn-start" href="index.html#posts">Start reading</a>
+      <span class="badge-free"><span class="check-badge" aria-hidden="true"></span><span data-i18n="nav.free">Free</span></span>
+      <a class="drawer-subscribe" href="subscribe.html"><span data-i18n="nav.subscribe"></a></span>
+      <a class="btn-start" href="index.html#posts"><span data-i18n="nav.start"></a></span>
     </div>
     <p class="drawer-note">ApexDaily &middot; burrell001-max.github.io/ApexDaily<br>Short reads for a sharper day.</p>
   </nav>
@@ -157,7 +173,7 @@
 
     <div class="wrap post-shell">
       <nav class="breadcrumb" aria-label="Breadcrumb" id="template-breadcrumb">
-        <a href="index.html">Home</a>
+        <a href="index.html"><span data-i18n="nav.home"></a></span>
         <span class="sep" aria-hidden="true">/</span>
         <a href="index.html#posts" id="crumb-cat">Articles</a>
         <span class="sep" aria-hidden="true">/</span>
@@ -259,58 +275,58 @@
           </a>
           <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
           <div class="footer-cta">
-            <a class="btn btn-gold btn-sm" href="index.html#posts">Read the latest</a>
-            <a class="footer-text-link" href="about.html">About ApexDaily</a>
+            <a class="btn btn-gold btn-sm" href="index.html#posts"><span data-i18n="footer.readlatest"></a></span>
+            <a class="footer-text-link" href="about.html"><span data-i18n="footer.aboutlink"></a></span>
           </div>
         </div>
         <nav class="footer-col" aria-label="Topics">
-          <h2 class="footer-heading">Topics</h2>
+          <h2 class="footer-heading" data-i18n="footer.topics">Topics</h2>
           <ul class="footer-list" id="footer-topics">
-            <li><a href="index.html#topics">All topics</a></li>
+            <li><a href="index.html#topics"><span data-i18n="footer.alltopics"></a></span></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="Popular reads">
-          <h2 class="footer-heading">Popular reads</h2>
+          <h2 class="footer-heading" data-i18n="footer.popular">Popular reads</h2>
           <ul class="footer-list" id="footer-popular">
-            <li><a href="index.html#posts">Latest posts</a></li>
+            <li><a href="index.html#posts"><span data-i18n="footer.latest"></a></span></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="Free tools">
-          <h2 class="footer-heading">Free tools</h2>
+          <h2 class="footer-heading" data-i18n="footer.tools">Free tools</h2>
           <ul class="footer-list" id="footer-tools">
-            <li><a href="tools/index.html">All tools</a></li>
-            <li><a href="tools/subscription-cost-calculator.html">Subscription cost calculator</a></li>
-            <li><a href="tools/grocery-budget-planner.html">Grocery budget planner</a></li>
-            <li><a href="tools/focus-timer.html">Focus timer</a></li>
-            <li><a href="tools/sleep-calculator.html">Sleep calculator</a></li>
-            <li><a href="tools/emergency-fund-calculator.html">Emergency fund calculator</a></li>
+            <li><a href="tools/index.html"><span data-i18n="tools.all"></a></span></li>
+            <li><a href="tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription"></a></span></li>
+            <li><a href="tools/grocery-budget-planner.html"><span data-i18n="tools.grocery"></a></span></li>
+            <li><a href="tools/focus-timer.html"><span data-i18n="tools.focus"></a></span></li>
+            <li><a href="tools/sleep-calculator.html"><span data-i18n="tools.sleep"></a></span></li>
+            <li><a href="tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency"></a></span></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="ApexDaily">
-          <h2 class="footer-heading">ApexDaily</h2>
+          <h2 class="footer-heading" data-i18n="footer.apexdaily">ApexDaily</h2>
           <ul class="footer-list">
-            <li><a href="about.html">About</a></li>
-            <li><a href="community.html">Community</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html"><span data-i18n="nav.about"></a></span></li>
+            <li><a href="community.html"><span data-i18n="nav.community"></a></span></li>
+            <li><a href="contact.html"><span data-i18n="nav.contact"></a></span></li>
             <li><a href="subscribe.html">Subscribe</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Use</a></li>
-            <li><a href="index.html#posts">All articles</a></li>
+            <li><a href="privacy.html"><span data-i18n="nav.privacy"></a></span></li>
+            <li><a href="terms.html"><span data-i18n="nav.terms"></a></span></li>
+            <li><a href="index.html#posts"><span data-i18n="footer.allarticles"></a></span></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <p class="footer-copy">&copy; 2026 ApexDaily &middot; burrell001-max.github.io/ApexDaily</p>
         <nav class="footer-nav" aria-label="Legal">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Use</a>
-          <a href="contact.html">Contact</a>
+          <a href="privacy.html"><span data-i18n="nav.privacy"></a></span>
+          <a href="terms.html"><span data-i18n="nav.terms"></a></span>
+          <a href="contact.html"><span data-i18n="nav.contact"></a></span>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script src="./script.js?v=20261221f" defer></script>
+  <script src="./script.js?v=20261221g" defer></script>
   <script src="./ads.js" defer></script>
 </body>
 </html>

@@ -32,6 +32,20 @@
     lifestyle: "Home, workspace and daily life on a normal budget.",
   };
 
+  /* ---------- Languages ---------- */
+  /* To add a language: add one line here and create i18n/<code>.json. */
+  var LANGUAGES = [
+    { code: "en", name: "English", dir: "ltr" },
+    { code: "es", name: "Espa\u00f1ol", dir: "ltr" },
+    { code: "fr", name: "Fran\u00e7ais", dir: "ltr" },
+    { code: "pt", name: "Portugu\u00eas", dir: "ltr" },
+    { code: "de", name: "Deutsch", dir: "ltr" },
+    { code: "ar", name: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", dir: "rtl" },
+    { code: "hi", name: "\u0939\u093f\u0928\u094d\u0926\u0940", dir: "ltr" },
+    { code: "id", name: "Bahasa Indonesia", dir: "ltr" },
+  ];
+  var LANG_STORE = "apexdaily-lang";
+
   var ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   var BASE = document.body.getAttribute("data-base") || "";
@@ -171,6 +185,7 @@
     setBackgroundInert(open);
     if (open) {
       closeAllDropdowns(null);
+      closeLangMenu(false);
       if (closeBtn) closeBtn.focus();
     } else if (restoreFocus !== false) {
       toggle.focus();
@@ -221,6 +236,7 @@
 
     item.btn.addEventListener("click", function (event) {
       event.stopPropagation();
+      closeLangMenu(false);
       /* If hover already opened the menu, the first click keeps it open. */
       if (!item.menu.hidden && item.openedByHover) { item.openedByHover = false; return; }
       item.openedByHover = false;
@@ -289,7 +305,17 @@
       openDrop.btn.focus();
       return;
     }
-    if (drawer && drawer.classList.contains("is-open")) setMenu(false);
+    if (langMenu && !langMenu.hidden) {
+      closeLangMenu(true);
+      return;
+    }
+    if (drawer && drawer.classList.contains("is-open")) {
+      if (drawerLangList && !drawerLangList.hidden) {
+        closeDrawerLang(true);
+        return;
+      }
+      setMenu(false);
+    }
   });
 
   window.addEventListener("resize", function () {
@@ -305,6 +331,238 @@
       var isOpen = drawerToolsToggle.getAttribute("aria-expanded") === "true";
       drawerToolsToggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
       drawerToolsList.hidden = isOpen;
+    });
+  }
+
+  /* ---------- Language switcher ---------- */
+  /* The strings come from i18n/<code>.json and are applied to [data-i18n] nodes. */
+
+  var langToggle = $("#lang-toggle");
+  var langMenu = $("#lang-menu");
+  var langWrap = $("#lang-switch");
+  var langCodeEl = $("#lang-code");
+  var drawerLangToggle = $("#drawer-lang-toggle");
+  var drawerLangList = $("#drawer-lang-list");
+  var langCache = {};
+  var langState = { code: "en", strings: {}, en: {} };
+
+  function langInfo(code) {
+    for (var i = 0; i < LANGUAGES.length; i++) {
+      if (LANGUAGES[i].code === code) return LANGUAGES[i];
+    }
+    return LANGUAGES[0];
+  }
+
+  function readLang() {
+    try {
+      var saved = window.localStorage.getItem(LANG_STORE);
+      return LANGUAGES.some(function (l) { return l.code === saved; }) ? saved : "en";
+    } catch (error) {
+      return "en";
+    }
+  }
+
+  function saveLang(code) {
+    try { window.localStorage.setItem(LANG_STORE, code); } catch (error) { /* storage blocked */ }
+  }
+
+  function t(key, fallback) {
+    var value = langState.strings[key];
+    if (typeof value === "string") return value;
+    value = langState.en[key];
+    if (typeof value === "string") return value;
+    return fallback != null ? fallback : key;
+  }
+  window.apexT = t;
+
+  window.apexApplyI18n = function (root) {
+    $$("[data-i18n]", root || document).forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n"), "");
+      if (value !== "") el.textContent = value;
+    });
+  };
+
+  function loadLangStrings(code) {
+    if (langCache[code]) return Promise.resolve(langCache[code]);
+    return fetch(BASE + "i18n/" + code + ".json", { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Could not load " + code);
+        return response.json();
+      })
+      .then(function (data) {
+        langCache[code] = data && typeof data === "object" ? data : {};
+        return langCache[code];
+      });
+  }
+
+  function langOptionMarkup(lang, inMenu) {
+    var attrs = 'type="button" class="lang-option' + (inMenu ? "" : " drawer-lang-option") + '" data-lang="' + lang.code + '" lang="' + lang.code + '"';
+    attrs += inMenu ? ' role="menuitemradio" aria-checked="false"' : ' aria-pressed="false"';
+    return '<button ' + attrs + '><span class="lang-name">' + escapeHtml(lang.name) + '</span><span class="lang-check" aria-hidden="true" hidden>&#10003;</span></button>';
+  }
+
+  function buildLangLists() {
+    if (langMenu) {
+      langMenu.innerHTML = LANGUAGES.map(function (lang) {
+        return '<li role="none">' + langOptionMarkup(lang, true) + "</li>";
+      }).join("");
+    }
+    if (drawerLangList) {
+      drawerLangList.innerHTML = LANGUAGES.map(function (lang) {
+        return langOptionMarkup(lang, false);
+      }).join("");
+    }
+  }
+
+  function syncLangOptions() {
+    var info = langInfo(langState.code);
+    if (langCodeEl) langCodeEl.textContent = info.code.toUpperCase();
+    var current = $("#drawer-lang-current");
+    if (current) current.textContent = info.name;
+    if (langMenu) {
+      $$(".lang-option", langMenu).forEach(function (btn) {
+        var active = btn.getAttribute("data-lang") === info.code;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        var mark = $(".lang-check", btn);
+        if (mark) mark.hidden = !active;
+      });
+    }
+    if (drawerLangList) {
+      $$(".lang-option", drawerLangList).forEach(function (btn) {
+        var active = btn.getAttribute("data-lang") === info.code;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        var mark = $(".lang-check", btn);
+        if (mark) mark.hidden = !active;
+      });
+    }
+  }
+
+  function applyLanguage(code) {
+    var info = langInfo(code);
+    langState.code = info.code;
+    document.documentElement.setAttribute("lang", info.code);
+    document.documentElement.setAttribute("dir", info.dir);
+    syncLangOptions();
+    return Promise.all([
+      loadLangStrings("en").catch(function () { return {}; }),
+      info.code === "en" ? Promise.resolve({}) : loadLangStrings(info.code).catch(function () { return {}; }),
+    ]).then(function (loaded) {
+      langState.en = loaded[0] || {};
+      langState.strings = info.code === "en" ? langState.en : (loaded[1] && Object.keys(loaded[1]).length ? loaded[1] : langState.en);
+      window.apexApplyI18n(document);
+      document.dispatchEvent(new CustomEvent("apexdaily:lang", { detail: { code: info.code } }));
+    });
+  }
+
+  function closeLangMenu(restoreFocus) {
+    if (!langMenu || langMenu.hidden) return;
+    langMenu.hidden = true;
+    if (langToggle) {
+      langToggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus) langToggle.focus();
+    }
+  }
+
+  function openLangMenu() {
+    if (!langMenu || !langToggle) return;
+    closeAllDropdowns(null);
+    langMenu.hidden = false;
+    langToggle.setAttribute("aria-expanded", "true");
+  }
+
+  function closeDrawerLang(restoreFocus) {
+    if (!drawerLangList || drawerLangList.hidden) return;
+    drawerLangList.hidden = true;
+    if (drawerLangToggle) {
+      drawerLangToggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus) drawerLangToggle.focus();
+    }
+  }
+
+  function setLanguage(code, save) {
+    var active = document.activeElement;
+    var fromHeader = !!(langMenu && active && langMenu.contains(active));
+    var fromDrawer = !!(drawerLangList && active && drawerLangList.contains(active));
+    if (save) saveLang(code);
+    closeLangMenu(false);
+    closeDrawerLang(false);
+    if (fromHeader && langToggle) langToggle.focus();
+    else if (fromDrawer && drawerLangToggle) drawerLangToggle.focus();
+    applyLanguage(code);
+  }
+
+  buildLangLists();
+  applyLanguage(readLang());
+
+  if (langToggle && langMenu) {
+    langToggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (langMenu.hidden) openLangMenu();
+      else closeLangMenu(false);
+    });
+    langToggle.addEventListener("keydown", function (event) {
+      var key = event.key;
+      if (key !== "ArrowDown" && key !== "ArrowUp" && key !== "Home" && key !== "End") return;
+      event.preventDefault();
+      openLangMenu();
+      var items = $$(".lang-option", langMenu);
+      if (!items.length) return;
+      if (key === "ArrowDown" || key === "Home") items[0].focus();
+      else items[items.length - 1].focus();
+    });
+    langMenu.addEventListener("click", function (event) {
+      var btn = event.target.closest(".lang-option");
+      if (btn) setLanguage(btn.getAttribute("data-lang"), true);
+    });
+    langMenu.addEventListener("keydown", function (event) {
+      var keys = ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"];
+      if (keys.indexOf(event.key) === -1) return;
+      var items = $$(".lang-option", langMenu);
+      var current = items.indexOf(document.activeElement);
+      if (current === -1) return;
+      var cols = 2;
+      try {
+        var colsText = window.getComputedStyle(langMenu).gridTemplateColumns;
+        if (colsText && colsText !== "none") cols = colsText.split(" ").filter(Boolean).length || 2;
+      } catch (error) { cols = 2; }
+      var count = items.length;
+      var next = current;
+      if (event.key === "ArrowDown") next = (current + cols) % count;
+      else if (event.key === "ArrowUp") next = (current - cols + count * 2) % count;
+      else if (event.key === "ArrowRight") next = (current + 1) % count;
+      else if (event.key === "ArrowLeft") next = (current - 1 + count) % count;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = count - 1;
+      event.preventDefault();
+      items[next].focus();
+    });
+    if (langWrap) {
+      langWrap.addEventListener("focusout", function (event) {
+        if (langMenu.hidden) return;
+        var next = event.relatedTarget;
+        if (next && langWrap.contains(next)) return;
+        closeLangMenu(false);
+      });
+    }
+    document.addEventListener("click", function (event) {
+      if (langMenu.hidden) return;
+      if (langWrap && langWrap.contains(event.target)) return;
+      closeLangMenu(false);
+    });
+  }
+
+  if (drawerLangToggle && drawerLangList) {
+    drawerLangToggle.addEventListener("click", function () {
+      var open = drawerLangList.hidden;
+      drawerLangList.hidden = !open;
+      drawerLangToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    drawerLangList.addEventListener("click", function (event) {
+      var btn = event.target.closest(".lang-option");
+      if (btn) setLanguage(btn.getAttribute("data-lang"), true);
     });
   }
 

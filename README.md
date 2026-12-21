@@ -11,7 +11,8 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a canonical URL of `post.html?slug=<slug>`. |
 | `posts.json` | The list of posts: `slug`, `title`, `date`, `category`, `author`, `excerpt`, `readTime`, `tags`, `file`. |
 | `styles.css` | The only stylesheet. Mobile-first, cream and gold theme, Nunito from Google Fonts. |
-| `script.js` | Header menu (hover and keyboard Tools dropdown), mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
+| `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
+| `i18n/` | One JSON file per language (`en`, `es`, `fr`, `pt`, `de`, `ar`, `hi`, `id`) with the UI strings used by `[data-i18n]` elements. |
 | `assets/logo.png` | Apex Warrior gold emblem. Used in the header, featured card, favicon and `og:image`. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
@@ -82,6 +83,18 @@ Setup notes:
 - **Newsletter and follow (`subscribe.html`).** There is no email newsletter and no email form. The page explains how to follow new guides with the RSS feed `feed.xml` or the Community page. If you add a newsletter provider later, update `subscribe.html`, `privacy.html` and the FAQ answer on `index.html` together so they stay accurate.
 - **Contact.** The site has no email inbox. Contact happens through GitHub Discussions (`https://github.com/burrell001-max/ApexDaily/discussions`), linked from `contact.html`, `about.html`, `privacy.html`, `terms.html` and the home page FAQ. If you own a mailbox and want to list it, update those pages together.
 - **Older duplicate guides.** The URLs `posts/plan-your-week-15-minutes.html`, `posts/declutter-one-room-weekend.html` and `posts/desk-stretches.html` are now small redirect pages (`noindex`) that send readers to the newer guides. They are not in `posts.json` or `sitemap.xml`.
+
+## Languages
+
+The header has a language pill (globe + code + chevron) that opens a 2-column menu. On mobile the same choice sits in the hamburger drawer as a "Language" row. The choice is saved in the browser (`localStorage` key `apexdaily-lang`) and applied on every page: the script sets `<html lang>` and `<html dir>` (Arabic is right-to-left), loads the matching `i18n/<code>.json`, and fills every element with a `data-i18n` key. Missing keys fall back to English.
+
+To add a language:
+
+1. Copy `i18n/en.json` to `i18n/<code>.json` and translate the values. Keep the keys unchanged.
+2. Add one line to the `LANGUAGES` array at the top of `script.js`: `{ code: "xx", name: "Native name", dir: "ltr" }` (use `"rtl"` for right-to-left languages).
+3. No HTML changes are needed. The menu and drawer list are built from the array.
+
+UI strings live in the translation files. Article text and longer page copy stay in English. The cookie notice (`ads.js`) uses the same `data-i18n` keys, so it translates too.
 
 ## Deploy to GitHub Pages
 

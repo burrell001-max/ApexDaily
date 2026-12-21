@@ -90,13 +90,13 @@
     banner.hidden = true;
     banner.innerHTML =
       '<div class="consent-inner">' +
-      '<p class="consent-title">Cookies for ads</p>' +
-      '<p class="consent-text">ApexDaily Blog is free because of ads. If you accept, Google AdSense and our ad partners may set cookies to show and measure ads. If you decline, no ad script loads. Read our <a href="' +
+      '<p class="consent-title" data-i18n="consent.title">Cookies for ads</p>' +
+      '<p class="consent-text"><span data-i18n="consent.text">ApexDaily Blog is free because of ads. If you accept, Google AdSense and our ad partners may set cookies to show and measure ads. If you decline, no ad script loads. Read our </span><a href="' +
       privacyUrl +
-      '">Privacy Policy</a>.</p>' +
+      '" data-i18n="consent.link">Privacy Policy</a>.</p>' +
       '<div class="consent-actions">' +
-      '<button type="button" class="consent-btn consent-btn--primary" data-consent="accepted">Accept ads</button>' +
-      '<button type="button" class="consent-btn" data-consent="rejected">Decline, necessary only</button>' +
+      '<button type="button" class="consent-btn consent-btn--primary" data-consent="accepted" data-i18n="consent.accept">Accept ads</button>' +
+      '<button type="button" class="consent-btn" data-consent="rejected" data-i18n="consent.decline">Decline, necessary only</button>' +
       "</div>" +
       "</div>";
 
@@ -106,6 +106,7 @@
       choose(button.getAttribute("data-consent"));
     });
     document.body.appendChild(banner);
+    if (window.apexApplyI18n) window.apexApplyI18n(banner);
   }
 
   function showBanner() {
@@ -308,7 +309,8 @@
     button.type = "button";
     button.id = "ad-settings-button";
     button.className = "footer-link-button";
-    button.textContent = "Ad settings";
+    button.setAttribute("data-i18n", "ad.settings");
+    button.textContent = window.apexT ? window.apexT("ad.settings", "Ad settings") : "Ad settings";
     button.addEventListener("click", showBanner);
     footerNav.appendChild(button);
   }
