@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /posts/
+Allow: /assets/
+Allow: /*.css
+Allow: /*.js
 
 Sitemap: https://burrell001-max.github.io/ApexDaily/sitemap.xml

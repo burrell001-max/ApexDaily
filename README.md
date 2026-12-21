@@ -8,7 +8,7 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | --- | --- |
 | `index.html` | Homepage. Loads `posts.json` and fills the stats bar, feature spotlight, latest grid (search + category filter), topic groups, FAQ and footer lists. Category deep links: `index.html?category=Money` or `index.html#category=Money`. |
 | `post.html` | Reusable article template (`post.html?slug=<slug>`). Every article card links here. Loads `posts.json` and the matching file in `posts/`. |
-| `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a canonical URL of `post.html?slug=<slug>`. |
+| `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a self-referencing canonical URL of `posts/<slug>.html`. |
 | `posts.json` | The list of posts: `slug`, `title`, `date`, `category`, `author`, `excerpt`, `readTime`, `tags`, `file`. |
 | `styles.css` | The only stylesheet. Mobile-first, cream and gold theme, Nunito from Google Fonts. |
 | `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
@@ -19,7 +19,9 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form, and the site collects no email addresses. |
 | `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
-| `robots.txt`, `sitemap.xml` | SEO files that point to `https://burrell001-max.github.io/ApexDaily/`. |
+| `robots.txt`, `sitemap.xml` | SEO files that point to `https://burrell001-max.github.io/ApexDaily/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
+| `sitemap.html` | Human-readable sitemap page. The article list is read live from `posts.json`. Linked from the footer of every page. |
+| `scripts/generate-sitemap.mjs` | Small Node script with no dependencies. Rebuilds `sitemap.xml` from the static page list and `posts.json`. |
 | `feed.xml` | RSS 2.0 feed of all posts, built from `posts.json`. Linked from every page with `<link rel="alternate">` and from `subscribe.html`. Rebuild it when you add a post (or regenerate with a small script). |
 | `404.html` | Not-found page used by GitHub Pages. Links back to the home page, tools, community and contact. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it. |
@@ -51,11 +53,25 @@ All internal links and asset paths are relative. The site is served from the pro
    }
    ```
 
-4. Add the new URL to `sitemap.xml`.
+4. Run `node scripts/generate-sitemap.mjs` to rebuild `sitemap.xml` from `posts.json`. The new article then appears in the sitemap. `sitemap.html` reads `posts.json` directly, so it updates on its own.
 5. Add the new post to `feed.xml` (or rebuild the feed from `posts.json`).
 6. Commit and push (see below).
 
 The homepage featured card always shows the first post in `posts.json`, so put the latest post first. Categories are free text: a new category name creates a new filter pill and a new badge colour. To give it its own colour, add `data-cat` rules in `styles.css` and an entry in `CATEGORY_COLORS` / `CATEGORY_ICONS` in `script.js`.
+
+## Sitemap
+
+`sitemap.xml` lists every live page: the home page, tools, legal pages, `sitemap.html` and one URL per entry in `posts.json` (as `posts/<slug>.html`). It skips `404.html`, the `post.html` template and the three redirect pages in `posts/`.
+
+Whenever you add, rename or remove an article in `posts.json`, run this from the repository root:
+
+```bash
+node scripts/generate-sitemap.mjs
+```
+
+The script uses the `date` in `posts.json` for each article and the last git commit date for the other pages. `robots.txt`, the footer "Sitemap" link and `sitemap.html` need no change.
+
+**Custom domain later:** the base URL is stored in one place in the script, `BASE` at the top of `scripts/generate-sitemap.mjs`. Change it to the new address (for example `https://apexdaily.xyz/`), run the script again, and also update the canonical, Open Graph, JSON-LD and footer URLs in the HTML files, `robots.txt`, `feed.xml` and `script.js` (the `siteUrl` line). See the note in "Deploy to GitHub Pages".
 
 ## Ads (Google AdSense)
 
@@ -109,6 +125,7 @@ git push origin main
 In the GitHub repository, open **Settings > Pages** and set **Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
 
 - The site uses the default GitHub Pages address `https://burrell001-max.github.io/ApexDaily/`. Do not add a `CNAME` file unless you connect a custom domain later.
+- When you connect a custom domain, replace the base URL `https://burrell001-max.github.io/ApexDaily/` in all HTML files, `robots.txt`, `sitemap.xml`, `feed.xml`, `script.js` and `BASE` in `scripts/generate-sitemap.mjs`, then run `node scripts/generate-sitemap.mjs` again.
 - In **Settings > Pages > Custom domain**, leave the field empty. Tick **Enforce HTTPS** once it is available.
 
 The site also runs locally: open `index.html` directly in a browser, or serve the folder with `python -m http.server 8080` (use a local server so `fetch("posts.json")` works in every browser).

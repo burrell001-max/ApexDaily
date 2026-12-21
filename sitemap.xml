@@ -7,42 +7,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/about.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/contact.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/privacy.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/community.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/subscribe.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://burrell001-max.github.io/ApexDaily/tools/index.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -79,145 +43,187 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=password-manager-basics</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/about.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/community.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/subscribe.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/contact.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/terms.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/sitemap.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/password-manager-basics.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=starter-emergency-fund</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/starter-emergency-fund.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=desk-stretches-for-office-workers</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/desk-stretches-for-office-workers.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=plan-your-week-in-15-minutes</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/plan-your-week-in-15-minutes.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=declutter-one-room-in-a-weekend</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/declutter-one-room-in-a-weekend.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=phone-backup-without-subscription</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/phone-backup-without-subscription.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=emergency-fund-500</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/emergency-fund-500.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=grocery-budget-that-works</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/grocery-budget-that-works.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=bedtime-routine-sleep</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/bedtime-routine-sleep.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=two-minute-rule</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/two-minute-rule.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=90-minute-focus-block</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/90-minute-focus-block.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=speed-up-old-laptop</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/speed-up-old-laptop.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=understand-credit-score</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/understand-credit-score.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=drink-more-water</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/drink-more-water.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=cut-forgotten-subscriptions</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/cut-forgotten-subscriptions.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=20-minute-morning-routine</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/20-minute-morning-routine.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=spot-phishing-emails</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/spot-phishing-emails.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=24-hour-rule-impulse-buys</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/24-hour-rule-impulse-buys.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=weekly-meal-prep-routine</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/weekly-meal-prep-routine.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=stop-multitasking</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/stop-multitasking.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=second-brain-free-tools</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/second-brain-free-tools.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=small-space-garden-savings</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/small-space-garden-savings.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=daily-walk-brain</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/daily-walk-brain.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://burrell001-max.github.io/ApexDaily/post.html?slug=home-office-under-200</loc>
+    <loc>https://burrell001-max.github.io/ApexDaily/posts/home-office-under-200.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

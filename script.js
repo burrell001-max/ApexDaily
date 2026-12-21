@@ -1073,7 +1073,7 @@
           document.title = post.title + " | ApexDaily Blog";
           var desc = doc.querySelector('meta[name="description"]');
           var description = desc ? desc.getAttribute("content") : post.excerpt;
-          var canonical = siteUrl + "post.html?slug=" + encodeURIComponent(post.slug || "");
+          var canonical = siteUrl + (post.file || ("posts/" + post.slug + ".html"));
           var canonicalLink = document.getElementById("canonical-link");
           if (canonicalLink) canonicalLink.setAttribute("href", canonical);
           setMeta('meta[name="description"]', "name", description);
