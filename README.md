@@ -7,7 +7,7 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | Path | What it does |
 | --- | --- |
 | `index.html` | Homepage. Loads `posts.json` and fills the stats bar, feature spotlight, latest grid (search + category filter), topic groups, FAQ and footer lists. Category deep links: `index.html?category=Money` or `index.html#category=Money`. |
-| `post.html` | Reusable article template (`post.html?slug=<slug>`). Every article card links here. Loads `posts.json` and the matching file in `posts/`. |
+| `post.html` | Reusable article template (`post.html?slug=<slug>`), kept for old bookmarks. Article cards link to `posts/<slug>.html`. Loads `posts.json` and the matching file in `posts/`. |
 | `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a self-referencing canonical URL of `posts/<slug>.html`. |
 | `posts.json` | The list of posts: `slug`, `title`, `date`, `category`, `author`, `excerpt`, `readTime`, `tags`, `file`. |
 | `styles.css` | The only stylesheet. Mobile-first, cream and gold theme, Nunito from Google Fonts. |

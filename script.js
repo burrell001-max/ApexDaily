@@ -80,7 +80,7 @@
   }
 
   function postHref(post) {
-    return BASE + "post.html?slug=" + encodeURIComponent(post.slug || "");
+    return BASE + "posts/" + encodeURIComponent(post.slug || "") + ".html";
   }
 
   function formatDate(iso) {
