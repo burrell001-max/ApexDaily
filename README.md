@@ -16,7 +16,7 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `assets/logo.png` | Apex Warrior gold emblem. Used in the header, featured card, favicon and `og:image`. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
-| `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form, and the site collects no email addresses. |
+| `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form or newsletter. The contact email is `info@apexdaily.work`. |
 | `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
 | `robots.txt`, `sitemap.xml` | SEO files that point to `https://apexdaily.work/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
@@ -97,7 +97,7 @@ Setup notes:
 
 - **Comments (`community.html`).** Enabled through giscus for `burrell001-max/ApexDaily`, category `Announcements`. GitHub Discussions must stay on and the giscus app must stay installed on the repository, or the comment box stops loading.
 - **Newsletter and follow (`subscribe.html`).** There is no email newsletter and no email form. The page explains how to follow new guides with the RSS feed `feed.xml` or the Community page. If you add a newsletter provider later, update `subscribe.html`, `privacy.html` and the FAQ answer on `index.html` together so they stay accurate.
-- **Contact.** The site has no email inbox. Contact happens through GitHub Discussions (`https://github.com/burrell001-max/ApexDaily/discussions`), linked from `contact.html`, `about.html`, `privacy.html`, `terms.html` and the home page FAQ. If you own a mailbox and want to list it, update those pages together.
+- **Contact.** The main contact is `info@apexdaily.work` (mailto link), listed in `contact.html`, `about.html`, `privacy.html`, `terms.html`, the home page FAQ and the Organization JSON-LD on `index.html`. GitHub Discussions (`https://github.com/burrell001-max/ApexDaily/discussions`) stays as a second option. If you change the address, update those places together.
 - **Older duplicate guides.** The URLs `posts/plan-your-week-15-minutes.html`, `posts/declutter-one-room-weekend.html` and `posts/desk-stretches.html` are now small redirect pages (`noindex`) that send readers to the newer guides. They are not in `posts.json` or `sitemap.xml`.
 
 ## Languages
