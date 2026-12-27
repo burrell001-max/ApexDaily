@@ -5,4 +5,4 @@ Allow: /assets/
 Allow: /*.css
 Allow: /*.js
 
-Sitemap: https://burrell001-max.github.io/ApexDaily/sitemap.xml
+Sitemap: https://apexdaily.work/sitemap.xml

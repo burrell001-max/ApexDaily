@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BASE = "https://burrell001-max.github.io/ApexDaily/";
+const BASE = "https://apexdaily.work/";
 
 // Static pages. "url" is the path after BASE. "file" is the file used for the lastmod date.
 const STATIC = [

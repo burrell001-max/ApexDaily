@@ -1,6 +1,6 @@
 # ApexDaily Blog
 
-Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. No backend, no build step, no dependencies. Every page is plain HTML, CSS and JavaScript.
+Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build step, no dependencies. Every page is plain HTML, CSS and JavaScript.
 
 ## Files
 
@@ -19,7 +19,7 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 | `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form, and the site collects no email addresses. |
 | `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
-| `robots.txt`, `sitemap.xml` | SEO files that point to `https://burrell001-max.github.io/ApexDaily/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
+| `robots.txt`, `sitemap.xml` | SEO files that point to `https://apexdaily.work/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
 | `sitemap.html` | Human-readable sitemap page. The article list is read live from `posts.json`. Linked from the footer of every page. |
 | `scripts/generate-sitemap.mjs` | Small Node script with no dependencies. Rebuilds `sitemap.xml` from the static page list and `posts.json`. |
 | `feed.xml` | RSS 2.0 feed of all posts, built from `posts.json`. Linked from every page with `<link rel="alternate">` and from `subscribe.html`. Rebuild it when you add a post (or regenerate with a small script). |
@@ -28,7 +28,7 @@ Static blog for **burrell001-max.github.io/ApexDaily**, built for GitHub Pages. 
 
 All counts on the site (the stats bar, the "N articles" pills in Browse by topic, "Showing all N articles", and the footer lists) are read from `posts.json`. To change a count, add or remove a post entry there. No page hardcodes a count.
 
-All internal links and asset paths are relative. The site is served from the project path `https://burrell001-max.github.io/ApexDaily/`.
+All internal links and asset paths are relative. The site is served from `https://apexdaily.work/`.
 
 ## Add a new post
 
@@ -71,13 +71,13 @@ node scripts/generate-sitemap.mjs
 
 The script uses the `date` in `posts.json` for each article and the last git commit date for the other pages. `robots.txt`, the footer "Sitemap" link and `sitemap.html` need no change.
 
-**Custom domain later:** the base URL is stored in one place in the script, `BASE` at the top of `scripts/generate-sitemap.mjs`. Change it to the new address (for example `https://apexdaily.xyz/`), run the script again, and also update the canonical, Open Graph, JSON-LD and footer URLs in the HTML files, `robots.txt`, `feed.xml` and `script.js` (the `siteUrl` line). See the note in "Deploy to GitHub Pages".
+Base URL: the site uses https://apexdaily.work/. It is set as BASE at the top of scripts/generate-sitemap.mjs.
 
 ## Ads (Google AdSense)
 
 `post.html` and every file in `posts/` are wired to your AdSense publisher ID `pub-5783852883880667` through `ads.js`.
 
-- **`ads.txt`** (site root) holds the matching record: `google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0`. Google checks this file at `https://burrell001-max.github.io/ApexDaily/ads.txt`.
+- **`ads.txt`** (site root) holds the matching record: `google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0`. Google checks this file at `https://apexdaily.work/ads.txt`.
 - **`ads.js`** asks for consent first. On a first visit, a notice at the bottom of the page offers **Accept ads** or **Decline, necessary only**. The AdSense script (`adsbygoogle.js?client=ca-pub-5783852883880667`) loads only after **Accept ads**. The choice is saved in the browser (`localStorage` key `apexdaily-ads-consent`). Visitors can change it any time with the **Ad settings** button in the footer.
 - **Ad unit code.** Every ad box (`top-banner`, `in-content`, `sidebar`, `bottom` on `post.html` and `posts/*.html`, plus `home-bottom` on `index.html`) already holds the AdSense unit code with your publisher ID: `<ins class="adsbygoogle" data-ad-client="ca-pub-5783852883880667" data-ad-format="auto" data-full-width-responsive="true">`. `ads.js` loads the AdSense script after consent and pushes each unit.
 - **Numeric unit IDs.** An AdSense ad unit also needs its numeric `data-ad-slot` from your account. In AdSense, open **Ads > By ad unit > Display ads**, create a responsive unit, and copy the number into the matching entry in `AD_UNITS` at the top of `ads.js` (or set `data-ad-slot="..."` on the `<ins>` in the HTML). A slot with no numeric ID stays hidden and sends no invalid request to Google.
@@ -124,9 +124,9 @@ git push origin main
 
 In the GitHub repository, open **Settings > Pages** and set **Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
 
-- The site uses the default GitHub Pages address `https://burrell001-max.github.io/ApexDaily/`. Do not add a `CNAME` file unless you connect a custom domain later.
-- When you connect a custom domain, replace the base URL `https://burrell001-max.github.io/ApexDaily/` in all HTML files, `robots.txt`, `sitemap.xml`, `feed.xml`, `script.js` and `BASE` in `scripts/generate-sitemap.mjs`, then run `node scripts/generate-sitemap.mjs` again.
-- In **Settings > Pages > Custom domain**, leave the field empty. Tick **Enforce HTTPS** once it is available.
+- The site is served from the custom domain https://apexdaily.work/.
+- Keep a CNAME file containing apexdaily.work in the root of the published branch.
+- In **Settings > Pages > Custom domain**, the field should read apexdaily.work. Tick **Enforce HTTPS** once it is available.
 
 The site also runs locally: open `index.html` directly in a browser, or serve the folder with `python -m http.server 8080` (use a local server so `fetch("posts.json")` works in every browser).
 
