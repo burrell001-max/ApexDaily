@@ -87,6 +87,16 @@ Base URL: the site uses https://apexdaily.work/. It is set as BASE at the top of
 
 Google requires a certified consent management platform (CMP) for ads shown to visitors in the EEA and UK. The built-in notice stops ad scripts until consent is given; for EEA/UK traffic, also turn on a Google-certified consent message in AdSense (**Privacy & messaging**).
 
+## Analytics (Google Tag Manager)
+
+Every page loads Google Tag Manager container `GTM-WRWJLS34` through `consent.js` in the `<head>`. The container holds Google Analytics 4 (`G-6V4MSKTC44`).
+
+- `consent.js` uses advanced Consent Mode. It sets the Consent Mode defaults in the data layer before GTM loads: denied for visitors in the EEA, the UK and Switzerland (region list in the file), granted for everyone else. GTM then loads on every page. For EEA/UK/CH visitors the Google tags set no cookies until the visitor accepts in Google's consent message, and send only cookieless pings.
+- `consent.js` reads the visitor's choice from the consent message through the IAB TCF API (`__tcfapi`) and sends the consent update itself: TCF purpose 1 covers `analytics_storage` and `ad_storage`; purposes 1, 3 and 4 together cover `ad_user_data` and `ad_personalization`. If the consent message is blocked, the denied region defaults stay in place.
+- Do not paste the standard inline GTM snippet or the GTM `<noscript>` iframe into a page. `consent.js` loads GTM itself, after the defaults; the `<noscript>` iframe would skip them. Put `<script src="./consent.js"></script>` in the head instead (use `../consent.js` in `posts/` and `tools/`).
+- The site does not depend on the optional Consent Mode switches in AdSense (Privacy & messaging > European regulations > Settings). `consent.js` sends the analytics consent update from the consent message itself.
+- When you add a tag to the GTM container, check that it is a Google tag that respects Consent Mode, or add a consent check in the tag's Advanced > Consent Settings.
+
 ## Header, tools, community and subscribe
 
 The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog, FAQ and a More dropdown (About, Contact, Privacy Policy, Terms of Use) on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group. The footer links About, Community, Contact, Subscribe, Privacy Policy and Terms of Use on every page. All dropdowns share one script (`.nav-dropdown`), with hover, click and keyboard support.
