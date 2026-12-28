@@ -3908,3 +3908,144 @@ body.menu-open {
   font-size: 0.88rem;
   color: var(--muted);
 }
+/* ---------- Dark mode (follows prefers-color-scheme) ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0b1724;
+    --bg-soft: #0f2031;
+    --bg-warm: #261c19;
+    --cream: #12263a;
+    --ink: #f2f7f9;
+    --ink-2: #cbd8e2;
+    --muted: #a9bccb;
+    --line: #24405a;
+    --line-strong: #33577a;
+
+    --primary: #0f766e;
+    --primary-hover: #0b5f58;
+    --primary-deep: #5eead4;
+    --highlight: #e8684a;
+
+    --gold-1: #0f766e;
+    --gold-2: #2dd4bf;
+    --gold-edge: #0a544e;
+    --gold-deep: #5eead4;
+    --gold-soft: #123638;
+    --gold-border: #24565a;
+    --gold-shadow: #081420;
+
+    --gold: #2dd4bf;
+    --amber: #f0886c;
+    --dark-1: #f2f7f9;
+
+    --cat: #0f766e;
+    --cat-soft: #0f3436;
+    --cat-ink: #7fe7da;
+    --cat-border: #1f5557;
+    --cat-edge: #0a3634;
+  }
+
+  [data-cat="productivity"] { --cat: #0f766e; --cat-soft: #0f3436; --cat-ink: #7fe7da; --cat-border: #1f5557; --cat-edge: #0a3634; }
+  [data-cat="money"] { --cat: #1f9d55; --cat-soft: #102c20; --cat-ink: #7fe0a4; --cat-border: #1c5136; --cat-edge: #0d3a22; }
+  [data-cat="technology"] { --cat: #3b7df0; --cat-soft: #11274a; --cat-ink: #9dc2ff; --cat-border: #23457f; --cat-edge: #16305c; }
+  [data-cat="health"] { --cat: #e0508a; --cat-soft: #34172a; --cat-ink: #ffa8c9; --cat-border: #5c2844; --cat-edge: #3d1a2e; }
+  [data-cat="lifestyle"] { --cat: #8455f0; --cat-soft: #241a44; --cat-ink: #c4adff; --cat-border: #3e2f6b; --cat-edge: #2a1f4c; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  html .skip-link { background: var(--primary); color: #ffffff; }
+  html .drawer-overlay,
+  html .consent { background: rgba(3, 8, 14, 0.68); }
+
+  /* Surfaces that were white in light mode. */
+  html .nav-drop-menu,
+  html .lang-menu,
+  html .drawer,
+  html .drawer-close,
+  html .drawer-subscribe,
+  html .drawer-lang-option,
+  html .search-box,
+  html .post-card,
+  html .topic-card,
+  html .step,
+  html .faq-item,
+  html .to-top,
+  html .card,
+  html .tool-card,
+  html .tool-field input,
+  html .tool-field select,
+  html .consent-inner,
+  html .consent-btn,
+  html .empty-state button,
+  html .hub-center {
+    background: var(--cream);
+  }
+
+  html .nav-drop-menu,
+  html .lang-menu,
+  html .drawer {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  html .btn-white { background: #17324a; color: #7fe7da; border-color: var(--gold-border); }
+  html .btn-white:hover { background: #1d3d59; }
+
+  html .check-row li { border-color: var(--gold-border); box-shadow: 0 3px 0 var(--gold-shadow); }
+  html .filter-pill { border-color: var(--line-strong); box-shadow: 0 3px 0 #081420; }
+  html .filter-pill:hover { border-color: var(--gold-2); }
+  html .empty-state button,
+  html .consent-btn { border-color: var(--line-strong); box-shadow: 0 3px 0 #081420; }
+
+  html .to-top { box-shadow: 0 3px 0 #081420, 0 12px 22px rgba(0, 0, 0, 0.45); }
+  html .to-top.is-visible:hover { box-shadow: 0 4px 0 #081420, 0 16px 24px rgba(0, 0, 0, 0.5); }
+  html .to-top.is-visible:active { box-shadow: 0 1px 0 #081420; }
+  html .post-card:hover,
+  html .card:hover { box-shadow: 0 9px 0 #081420, 0 22px 32px rgba(0, 0, 0, 0.5); }
+
+  html .hub-thumb { background: #0f2031; }
+  html .hub-line { background: #24405a; }
+  html .card-thumb {
+    background:
+      radial-gradient(90% 120% at 85% 10%, rgba(45, 212, 191, 0.14), transparent 55%),
+      linear-gradient(135deg, #12303a, #0f2031);
+  }
+  html .badge { background: #1a3348; }
+  html .post-body,
+  html .prose { color: #d7e3ec; }
+  html .post-body code,
+  html .prose code { background: #0f2031; }
+  html .sponsored-label { color: #7fe7da; }
+
+  html .form-msg { background: var(--gold-soft); }
+  html .form-msg--ok { background: #10301f; border-color: #1f6a41; color: #9ff0be; }
+  html .form-msg--err { background: #3a1726; border-color: #7a2c4d; color: #ffb3d0; }
+
+  html .share-facebook:hover { background: #17294a; border-color: #3b6fb8; }
+  html .share-x:hover { background: #1c2a38; border-color: #5a6b7f; }
+  html .share-linkedin:hover { background: #122c40; border-color: #3e7aa8; }
+  html .share-whatsapp:hover { background: #10301f; border-color: #2f7d4f; }
+
+  /* Tool pages with their own inline styles. */
+  html .sm-inline-msg,
+  html .fb-msg { background: var(--gold-soft); }
+  html .sm-inline-msg.ok,
+  html .fb-msg.ok { background: #10301f; border-color: #1f6a41; color: #9ff0be; }
+  html .sm-inline-msg.err,
+  html .fb-msg.err { background: #3a1726; border-color: #7a2c4d; color: #ffb3d0; }
+  html .fb-tab[aria-selected="true"] { background: var(--primary); border-color: var(--gold-edge); color: #ffffff; }
+  html .sm-steps li::before { background: var(--primary); color: #ffffff; }
+  html .sm-clip.is-active { box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3); }
+  html .fb-mini.danger { color: #ffb3d0; border-color: #7a2c4d; }
+  html .fb-warn { background: #2b1d16; border-color: #7a4530; color: #ffc4ad; }
+  html .fb-pill { background: var(--cream); }
+  html .fb-pill.published { background: #10301f; border-color: #1f6a41; color: #9ff0be; }
+  html .fb-pill.failed { background: #3a1726; border-color: #7a2c4d; color: #ffb3d0; }
+  html .fb-pill.scheduled { background: #2b1d16; border-color: #7a4530; color: #ffc4ad; }
+  html .fb-pill.draft { background: #1a2b3d; color: #cbd8e2; }
+  html .fb-post-err { color: #ffb3d0; }
+}
