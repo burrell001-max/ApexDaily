@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="feed.xml">
-  <link rel="stylesheet" href="./styles.css?v=20261222a">
+  <link rel="stylesheet" href="./styles.css?v=20261228a">
 
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
@@ -315,6 +315,30 @@
     </section>
 
     <!-- ===== 6. Browse by topic (groups built from posts.json) ===== -->
+
+    <!-- ===== Sponsored banner slot. Replace the text and link with one sponsor and keep the Sponsored label. ===== -->
+    <section class="section sponsored-section" aria-label="Sponsored">
+      <div class="wrap">
+        <aside class="sponsored-slot">
+          <span class="sponsored-label">Sponsored</span>
+          <p class="sponsored-text">This banner space is for one sponsor. <a href="contact.html">Contact us</a> to ask about placing your brand here.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Trending now: hand-picked list in trending.json. Edit that file to change the order. ===== -->
+    <section class="section trending" id="trending" aria-labelledby="trending-heading">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="trending-heading">Trending now</h2>
+          <p class="sec-sub">Hand-picked by the editors: the guides worth reading first this week.</p>
+        </header>
+        <ol class="trending-list" id="trending-list">
+          <li class="trending-empty">Loading hand-picked guides&hellip;</li>
+        </ol>
+      </div>
+    </section>
+
     <section class="section topics" id="topics" aria-labelledby="topics-heading">
       <div class="wrap">
         <header class="sec-head">
@@ -354,6 +378,8 @@
             <p>We publish a few new guides each week, so there is always a next step.</p>
           </li>
         </ol>
+
+        <p class="how-more"><a class="btn btn-white" href="how-it-works.html">See how all the tools work <span aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 
@@ -518,6 +544,7 @@
             <li><a href="community.html"><span data-i18n="nav.community">Community</span></a></li>
             <li><a href="contact.html"><span data-i18n="nav.contact">Contact</span></a></li>
             <li><a href="subscribe.html">Subscribe</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
             <li><a href="privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a></li>
             <li><a href="terms.html"><span data-i18n="nav.terms">Terms of Use</span></a></li>
             <li><a href="index.html#posts"><span data-i18n="footer.allarticles">All articles</span></a></li>
@@ -540,7 +567,7 @@
   </button>
 
 
-  <script src="./script.js?v=20261222a" defer></script>
+  <script src="./script.js?v=20261228a" defer></script>
   <script src="./ads.js" defer></script>
 </body>
 </html>

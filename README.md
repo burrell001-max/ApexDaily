@@ -24,11 +24,44 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `scripts/generate-sitemap.mjs` | Small Node script with no dependencies. Rebuilds `sitemap.xml` from the static page list and `posts.json`. |
 | `feed.xml` | RSS 2.0 feed of all posts, built from `posts.json`. Linked from every page with `<link rel="alternate">` and from `subscribe.html`. Rebuild it when you add a post (or regenerate with a small script). |
 | `404.html` | Not-found page used by GitHub Pages. Links back to the home page, tools, community and contact. |
+| `how-it-works.html` | How-it-works page for the free tools and the planned social media tools (not live yet). Linked from the footer of every page and from the home page and tools hub. |
+| `trending.json` | Hand-picked list of article slugs for the home page "Trending now" section and the article sidebar. Order in the file is the order shown. |
+| `assets/downloads/weekly-planning-checklist.txt` | The free file behind the "Free download" block on every article. Replace the file or the block to offer a different download. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it. |
 
 All counts on the site (the stats bar, the "N articles" pills in Browse by topic, "Showing all N articles", and the footer lists) are read from `posts.json`. To change a count, add or remove a post entry there. No page hardcodes a count.
 
 All internal links and asset paths are relative. The site is served from `https://apexdaily.work/`.
+
+## Phase 1 blocks (share, author, download, sponsored, trending)
+
+Every article in `posts/` and the `post.html` template carry these blocks after the tags row, inside `.post-main`:
+
+- **Share buttons** for Facebook, X, LinkedIn and WhatsApp, plus **Copy link**. The static posts have the share links written into the HTML, so they work even with JavaScript off. The Copy link button uses `script.js` (with a fallback that shows the link if the clipboard is blocked).
+- **Author box** for ApexDaily Editors.
+- **Free download block** pointing at `assets/downloads/weekly-planning-checklist.txt` (the `download` attribute saves the file instead of opening it).
+- **Sponsored banner slot**, clearly labelled `Sponsored`. The current text is a real placeholder asking for a sponsor. To fill it, replace the paragraph inside `<aside class="sponsored-slot">` with your sponsor text and link, and keep the `Sponsored` label. Do the same on `index.html` if you want it there too.
+- **Trending card** in the sidebar (filled from `trending.json`) and the **Trending now** section on the home page, also filled from `trending.json`.
+
+### Pick the Trending list by hand
+
+Edit `trending.json` and put the article slugs in the order you want, for example:
+
+```json
+["cut-forgotten-subscriptions", "90-minute-focus-block", "two-minute-rule"]
+```
+
+A slug is the file name in `posts/` without `.html`. Unknown slugs are skipped. The list shows no made-up view counts; it is simply your hand-picked order. The home page heading says "Hand-picked by the editors" so readers know.
+
+### New articles
+
+Copy any existing article as before. It already has the Phase 1 blocks, the footer link and the version numbers. Change the canonical URL, the Open Graph URLs, the share links and the `data-share-url` on the Copy link button to the new article address. `post.html` fills its share links from the canonical URL, so the template needs no change.
+
+### How it works page
+
+`how-it-works.html` explains the free tools and the new social media tools. Those social tools are not live yet; the page says so. Update it when a phase goes live. The footer of every page links to it.
+
+Privacy Policy and Terms of Use were updated for Phase 1: share buttons are plain links and only contact the platform after you click, Copy link stays in your browser, and the Sponsored slot is labelled.
 
 ## Add a new post
 
@@ -92,14 +125,14 @@ Google requires a certified consent management platform (CMP) for ads shown to v
 Every page loads Google Tag Manager container `GTM-WRWJLS34` through `consent.js` in the `<head>`. The container holds Google Analytics 4 (`G-6V4MSKTC44`).
 
 - `consent.js` uses advanced Consent Mode. It sets the Consent Mode defaults in the data layer before GTM loads: denied for visitors in the EEA, the UK and Switzerland (region list in the file), granted for everyone else. GTM then loads on every page. For EEA/UK/CH visitors the Google tags set no cookies until the visitor accepts in Google's consent message, and send only cookieless pings.
-- `consent.js` reads the visitor's choice from the consent message through the IAB TCF API (`__tcfapi`) and sends the consent update itself: TCF purpose 1 covers `analytics_storage` and `ad_storage`; purposes 1, 3 and 4 together cover `ad_user_data` and `ad_personalization`. If the consent message is blocked, the denied region defaults stay in place.
+- `consent.js` reads the visitor's choice from the consent message through the IAB TCF API (`__tcfapi`) and sends the consent update itself: TCF purpose 1 covers `analytics_storage` and `ad_storage`; purposes 1 and 7 (measure ad performance, legitimate interest by default) cover `ad_user_data`; purposes 3 and 4 (create and select personalized ads) cover `ad_personalization`. If the consent message is blocked, the denied region defaults stay in place.
 - Do not paste the standard inline GTM snippet or the GTM `<noscript>` iframe into a page. `consent.js` loads GTM itself, after the defaults; the `<noscript>` iframe would skip them. Put `<script src="./consent.js"></script>` in the head instead (use `../consent.js` in `posts/` and `tools/`).
 - The site does not depend on the optional Consent Mode switches in AdSense (Privacy & messaging > European regulations > Settings). `consent.js` sends the analytics consent update from the consent message itself.
 - When you add a tag to the GTM container, check that it is a Google tag that respects Consent Mode, or add a consent check in the tag's Advanced > Consent Settings.
 
 ## Header, tools, community and subscribe
 
-The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog, FAQ and a More dropdown (About, Contact, Privacy Policy, Terms of Use) on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group. The footer links About, Community, Contact, Subscribe, Privacy Policy and Terms of Use on every page. All dropdowns share one script (`.nav-dropdown`), with hover, click and keyboard support.
+The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog, FAQ and a More dropdown (About, Contact, Privacy Policy, Terms of Use) on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group. The footer links About, Community, Contact, Subscribe, How it works, Privacy Policy and Terms of Use on every page. All dropdowns share one script (`.nav-dropdown`), with hover, click and keyboard support.
 
 Free tools live in `tools/` and run fully in the browser with plain JavaScript. Results stay in memory and are not saved.
 

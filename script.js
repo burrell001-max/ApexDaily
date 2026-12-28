@@ -1118,6 +1118,7 @@
             })
             .join("");
 
+          initShareBlocks();
           $("#post-status").hidden = true;
           postView.hidden = false;
         });
@@ -1131,4 +1132,121 @@
         }
       });
   }
+
+  /* ---------- Phase 1: share buttons, copy link, hand-picked trending ---------- */
+
+  function shareTarget(network, url, title) {
+    var u = encodeURIComponent(url);
+    var t = encodeURIComponent(title);
+    if (network === "facebook") return "https://www.facebook.com/sharer/sharer.php?u=" + u;
+    if (network === "x") return "https://x.com/intent/post?url=" + u + "&text=" + t;
+    if (network === "linkedin") return "https://www.linkedin.com/sharing/share-offsite/?url=" + u;
+    if (network === "whatsapp") return "https://wa.me/?text=" + encodeURIComponent(title + " " + url);
+    return url;
+  }
+
+  function initShareBlocks() {
+    var links = $$("[data-share]");
+    if (!links.length) return;
+    var canonical = $('link[rel="canonical"]');
+    var url = (canonical && canonical.getAttribute("href")) || window.location.href;
+    var og = $('meta[property="og:title"]');
+    var title = (og && og.getAttribute("content")) || document.title;
+    links.forEach(function (link) {
+      link.setAttribute("href", shareTarget(link.getAttribute("data-share"), url, title));
+    });
+  }
+
+  function initCopyLinks() {
+    $$("[data-share-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".share-block");
+        var status = block ? block.querySelector("[data-share-status]") : null;
+        var canonical = $('link[rel="canonical"]');
+        var url = btn.getAttribute("data-share-url") || (canonical && canonical.getAttribute("href")) || window.location.href;
+        var report = function (ok) {
+          if (!status) return;
+          status.textContent = ok ? "Link copied to your clipboard." : "Copy this link: " + url;
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { report(true); }, function () { report(false); });
+          return;
+        }
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = url;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          report(document.execCommand("copy"));
+          document.body.removeChild(ta);
+        } catch (error) {
+          report(false);
+        }
+      });
+    });
+  }
+
+  function fillTrending() {
+    var boxes = $$("#trending-list, [data-trending-list]");
+    if (!boxes.length) return;
+    Promise.all([
+      fetch(BASE + "trending.json", { cache: "no-store" }).then(function (response) {
+        if (!response.ok) throw new Error("Could not load trending.json");
+        return response.json();
+      }),
+      loadPosts()
+    ]).then(function (results) {
+      var picks = Array.isArray(results[0]) ? results[0] : [];
+      var sorted = splitPosts(results[1]).sorted;
+      var bySlug = {};
+      sorted.forEach(function (post) { bySlug[post.slug] = post; });
+      var posts = picks
+        .map(function (slug) { return typeof slug === "string" ? bySlug[slug] : null; })
+        .filter(Boolean);
+      boxes.forEach(function (box) {
+        if (box.id === "trending-list") {
+          box.innerHTML = posts.length
+            ? posts
+                .map(function (post, index) {
+                  return (
+                    '<li class="trending-item">' +
+                    '<span class="trending-rank" aria-hidden="true">' + (index + 1) + "</span>" +
+                    '<div class="trending-body">' +
+                    '<a class="trending-title" href="' + escapeHtml(postHref(post)) + '">' + escapeHtml(post.title) + "</a>" +
+                    '<span class="trending-meta"><span class="badge" data-cat="' + escapeHtml(catKey(post.category)) + '">' + escapeHtml(post.category) + "</span> " + escapeHtml(post.readTime) + "</span>" +
+                    "</div>" +
+                    "</li>"
+                  );
+                })
+                .join("")
+            : '<li class="trending-empty">No trending guides picked yet.</li>';
+        } else {
+          box.innerHTML = posts
+            .map(function (post) {
+              return (
+                '<li><a href="' + escapeHtml(postHref(post)) + '">' + escapeHtml(post.title) + "</a><span>" +
+                escapeHtml(post.category) + " &middot; " + escapeHtml(post.readTime) + "</span></li>"
+              );
+            })
+            .join("");
+        }
+      });
+    }).catch(function () {
+      boxes.forEach(function (box) {
+        if (box.id === "trending-list") {
+          box.innerHTML = '<li class="trending-empty">Trending guides could not load. Open the latest guides instead.</li>';
+        } else {
+          var card = box.closest(".side-card");
+          if (card) card.hidden = true;
+        }
+      });
+    });
+  }
+
+  initShareBlocks();
+  initCopyLinks();
+  fillTrending();
 })();

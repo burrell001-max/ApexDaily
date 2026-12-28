@@ -16,8 +16,10 @@
  *      (__tcfapi) and sends a consent update when the visitor accepts,
  *      refuses, or later changes the choice with the "Ad settings" button:
  *      purpose 1 (store and/or access information on a device) covers
- *      analytics_storage and ad_storage; purposes 1, 3 and 4 together cover
- *      ad_user_data and ad_personalization.
+ *      analytics_storage and ad_storage; purposes 1 and 7 (measure ad
+ *      performance, legitimate interest by default) cover ad_user_data;
+ *      purposes 3 and 4 (create/select personalized ads) cover
+ *      ad_personalization.
  *   4. If the consent message never loads (for example, a blocker hides it),
  *      the denied region defaults stay in place and Google Analytics stays
  *      cookieless for EEA/UK/CH visitors.
@@ -30,7 +32,7 @@
   "use strict";
 
   var GTM_ID = "GTM-WRWJLS34";
-  var WAIT_MS = 5000;
+  var WAIT_MS = 10000;
   var POLL_MS = 200;
 
   // EEA (EU 27 + Iceland, Liechtenstein, Norway), UK and Switzerland.
@@ -80,14 +82,20 @@
     if (tcData.eventStatus !== "tcloaded" && tcData.eventStatus !== "useractioncomplete") return;
 
     var consents = (tcData.purpose && tcData.purpose.consents) || {};
+    var legitimate = (tcData.purpose && tcData.purpose.legitimateInterests) || {};
+    // Purpose 1 (store/access information) needs consent, not legitimate interest.
     var storage = consents[1] === true;
-    var ads = storage && consents[3] === true && consents[4] === true;
+    // Google's TCF mapping: ad_user_data follows purposes 1 and 7 (measure ad
+    // performance), where purpose 7 is established by legitimate interest by
+    // default. ad_personalization follows purposes 3 and 4 (consent).
+    var adUserData = storage && (consents[7] === true || legitimate[7] === true);
+    var adPersonalization = storage && consents[3] === true && consents[4] === true;
 
     window.gtag("consent", "update", {
       analytics_storage: storage ? "granted" : "denied",
       ad_storage: storage ? "granted" : "denied",
-      ad_user_data: ads ? "granted" : "denied",
-      ad_personalization: ads ? "granted" : "denied"
+      ad_user_data: adUserData ? "granted" : "denied",
+      ad_personalization: adPersonalization ? "granted" : "denied"
     });
   }
 

@@ -20,6 +20,7 @@ const STATIC = [
   { url: "tools/focus-timer.html", file: "tools/focus-timer.html", changefreq: "monthly", priority: "0.7" },
   { url: "tools/sleep-calculator.html", file: "tools/sleep-calculator.html", changefreq: "monthly", priority: "0.7" },
   { url: "tools/emergency-fund-calculator.html", file: "tools/emergency-fund-calculator.html", changefreq: "monthly", priority: "0.7" },
+  { url: "how-it-works.html", file: "how-it-works.html", changefreq: "monthly", priority: "0.5" },
   { url: "about.html", file: "about.html", changefreq: "monthly", priority: "0.5" },
   { url: "community.html", file: "community.html", changefreq: "monthly", priority: "0.5" },
   { url: "subscribe.html", file: "subscribe.html", changefreq: "monthly", priority: "0.4" },
