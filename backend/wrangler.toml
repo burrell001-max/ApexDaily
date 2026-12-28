@@ -6,7 +6,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "apexdaily-facebook"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "9705b3b3-8c6c-422c-a75a-08e697ed7311"
 
 [[r2_buckets]]
 binding = "MEDIA"
@@ -20,10 +20,11 @@ crons = ["* * * * *"]
 FRONTEND_ORIGIN = "https://apexdaily.work"
 GRAPH_VERSION = "v23.0"
 # Public origin of this Worker (used to build media links for scheduled posts):
-# WORKER_URL = "https://apexdaily-facebook-auto-post.<your-subdomain>.workers.dev"
+WORKER_URL = "https://apexdaily-facebook-auto-post.saverbites.workers.dev"
 GEMINI_MODEL = "gemini-2.5-flash"
-# Set FACEBOOK_REDIRECT_URI in the dashboard or here, for example:
-# FACEBOOK_REDIRECT_URI = "https://apexdaily-facebook-auto-post.<your-subdomain>.workers.dev/api/facebook/callback"
+# Facebook Login callback. Add the same URL to the Meta app under
+# Facebook Login > Settings > Valid OAuth Redirect URIs.
+FACEBOOK_REDIRECT_URI = "https://apexdaily-facebook-auto-post.saverbites.workers.dev/api/facebook/callback"
 # Secrets (set with `npx wrangler secret put NAME`):
 #   ENCRYPTION_KEY         32 random bytes, base64 (encrypts Facebook tokens)
 #   SESSION_SECRET         32 random bytes, base64 (signs sessions and media links)
