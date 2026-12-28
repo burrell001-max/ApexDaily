@@ -201,12 +201,7 @@
       if (box) setSlotVisible(box, true);
     });
 
-    var script = document.createElement("script");
-    script.id = "adsense-script";
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
-    script.onload = function () {
+    function pushUnits() {
       liveUnits.forEach(function () {
         try {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -214,7 +209,22 @@
           // AdSense throws if a unit is already filled; ignore and keep the page working.
         }
       });
-    };
+    }
+
+    // Every page already loads adsbygoogle.js in the head. Use that script
+    // instead of adding a second copy; the queue push works once it loads.
+    var existingScript = document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+    if (existingScript) {
+      pushUnits();
+      return;
+    }
+
+    var script = document.createElement("script");
+    script.id = "adsense-script";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
+    script.onload = pushUnits;
     script.onerror = function () {
       adBoxes.forEach(function (box) {
         setSlotVisible(box, false);
