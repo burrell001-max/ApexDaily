@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Facebook Page Auto Post: Schedule Posts and Let AI Write Daily | ApexDaily Blog</title>
   <meta name="description" content="Write a Facebook Page post once and publish it now or schedule it up to 6 months ahead. Let AI draft daily posts for your Page. Free account, official Facebook Login.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0F766E">
   <meta name="google-adsense-account" content="ca-pub-5783852883880667">
   <link rel="canonical" href="https://apexdaily.work/tools/facebook-auto-post.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="../feed.xml">
-  <link rel="stylesheet" href="../styles.css?v=20261228b">
+  <link rel="stylesheet" href="../styles.css?v=20261228c">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
@@ -27,7 +27,7 @@
   <meta property="og:image" content="https://apexdaily.work/assets/logo.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="ApexDaily Blog gold Apex Warrior emblem">
+  <meta property="og:image:alt" content="ApexDaily Blog Apex Warrior emblem">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Facebook Page Auto Post: schedule posts and let AI write daily | ApexDaily Blog">
@@ -46,7 +46,7 @@
   .fb-badges li.sent::before{background:#2f9d63;}
   .fb-hero-cta{display:flex; flex-wrap:wrap; align-items:center; gap:12px;}
   .fb-note{font-size:.84rem; font-weight:700; color:var(--muted); margin:10px 0 0;}
-  .fb-msg{margin:14px 0 0; padding:12px 14px; border:2px solid var(--gold-border); border-radius:14px; background:#fff8dc; font-weight:800; color:var(--ink);}
+  .fb-msg{margin:14px 0 0; padding:12px 14px; border:2px solid var(--gold-border); border-radius:14px; background:#e3f2ef; font-weight:800; color:var(--ink);}
   .fb-msg[hidden]{display:none;}
   .fb-msg.err{background:#ffe2ee; border-color:#f7bbd5; color:#9c1f53;}
   .fb-msg.ok{background:#def5e6; border-color:#a9dfbe; color:#125c34;}
@@ -56,7 +56,7 @@
   .fb-card h3:first-child{margin-top:0;}
   .fb-hidden{display:none !important;}
   .fb-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
-  .fb-tab{padding:9px 16px; border:2px solid var(--gold-border); border-radius:999px; background:#fffdf6; font-weight:800; font-size:.86rem; cursor:pointer; color:var(--ink);}
+  .fb-tab{padding:9px 16px; border:2px solid var(--gold-border); border-radius:999px; background:#ffffff; font-weight:800; font-size:.86rem; cursor:pointer; color:var(--ink);}
   .fb-tab[aria-selected="true"]{background:var(--gold-2); border-color:var(--gold-edge);}
   .fb-grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;}
   .fb-grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px;}
@@ -64,8 +64,8 @@
   .fb-actions .btn{padding:11px 18px; font-size:.88rem; min-width:0;}
   .fb-actions .btn-danger{background:#e0304a; color:#fff;}
   .fb-pages{display:flex; flex-direction:column; gap:10px;}
-  .fb-page{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:#fffdf6; border:2px solid var(--line); border-radius:16px;}
-  .fb-page.is-active{border-color:var(--gold-2); background:#fff7d6;}
+  .fb-page{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:#ffffff; border:2px solid var(--line); border-radius:16px;}
+  .fb-page.is-active{border-color:var(--gold-2); background:#e3f2ef;}
   .fb-page-info{display:flex; flex-direction:column; gap:2px; min-width:0;}
   .fb-page-name{font-weight:900; font-size:.96rem; overflow-wrap:anywhere;}
   .fb-page-meta{font-size:.78rem; font-weight:700; color:var(--muted);}
@@ -73,13 +73,13 @@
   .fb-mini{padding:7px 12px; border:2px solid var(--gold-border); border-radius:10px; background:#fff; color:var(--ink); font-size:.8rem; font-weight:800; cursor:pointer;}
   .fb-mini:hover{border-color:var(--gold-2);}
   .fb-mini.danger{color:#9c1f53; border-color:#f7bbd5;}
-  .fb-warn{padding:12px 14px; border:2px solid #f0c36d; background:#fff3d6; border-radius:14px; font-weight:800; color:#7a4b00; margin:10px 0;}
-  .fb-post{border:2px solid var(--line); background:#fffdf6; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;}
+  .fb-warn{padding:12px 14px; border:2px solid #f3b5a4; background:#fff0ea; border-radius:14px; font-weight:800; color:#8a3420; margin:10px 0;}
+  .fb-post{border:2px solid var(--line); background:#ffffff; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;}
   .fb-post-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:.78rem; font-weight:800; color:var(--muted);}
   .fb-pill{padding:3px 9px; border-radius:999px; background:#fff; border:1px solid var(--line-strong); font-size:.72rem; font-weight:900; text-transform:uppercase; letter-spacing:.06em;}
   .fb-pill.published{background:#def5e6; border-color:#a9dfbe; color:#125c34;}
   .fb-pill.failed{background:#ffe2ee; border-color:#f7bbd5; color:#9c1f53;}
-  .fb-pill.scheduled{background:#fff3d6; border-color:#f0c36d; color:#7a4b00;}
+  .fb-pill.scheduled{background:#fff0ea; border-color:#f3b5a4; color:#8a3420;}
   .fb-pill.draft{background:#eef1f5; color:#3b3527;}
   .fb-post-text{font-size:.92rem; font-weight:600; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere;}
   .fb-post-err{font-size:.84rem; font-weight:800; color:#9c1f53;}
