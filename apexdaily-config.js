@@ -7,4 +7,4 @@
    Facebook Page Auto Post uses its own Cloudflare Worker (see backend/README.md).
    Paste the Worker URL below, with no trailing slash, to turn the tool on. */
 window.APEX_BACKEND_URL = "";
-window.APEX_FB_API_URL = "";
+window.APEX_FB_API_URL = "https://apexdaily-facebook-auto-post.saverbites.workers.dev";
