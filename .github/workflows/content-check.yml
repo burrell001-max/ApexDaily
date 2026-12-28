@@ -1,0 +1,27 @@
+name: Article publish check
+
+# Runs the article checks on every pull request and on every push to main.
+# It only reads files: no writes, no deploys, no secrets, no cost.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check articles (posts.json, pages, sitemap)
+        run: node scripts/check-posts.mjs
