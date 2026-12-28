@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager: loaded by consent.js only when the visitor's consent allows it. -->
+<script src="../consent.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shorts Maker: Turn One Long Video into 5 Free Shorts | ApexDaily Blog</title>
+  <meta name="description" content="Turn one long video into up to 5 vertical shorts with word-by-word captions. Free, runs in your browser, no upload, no account, no watermark.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <link rel="canonical" href="https://apexdaily.work/tools/shorts-maker.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261228b">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ApexDaily Blog">
+  <meta property="og:title" content="Shorts Maker: turn one long video into 5 free shorts | ApexDaily Blog">
+  <meta property="og:description" content="Turn one long video into up to 5 vertical shorts with word-by-word captions. Free, runs in your browser, no upload, no account, no watermark.">
+  <meta property="og:url" content="https://apexdaily.work/tools/shorts-maker.html">
+  <meta property="og:image" content="https://apexdaily.work/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ApexDaily Blog gold Apex Warrior emblem">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shorts Maker: turn one long video into 5 free shorts | ApexDaily Blog">
+  <meta name="twitter:description" content="Turn one long video into up to 5 vertical shorts with word-by-word captions. Free, runs in your browser, no upload, no account, no watermark.">
+  <meta name="twitter:image" content="https://apexdaily.work/assets/logo.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667"
+     crossorigin="anonymous"></script>
+<style>
+  /* Shorts Maker — page-only styles. Colours come from the site tokens. */
+  .sm-hero{background:var(--bg-soft); border:2px solid var(--gold-border); border-radius:26px; box-shadow:0 6px 0 var(--gold-shadow); padding:clamp(20px,3vw,34px); margin:8px 0 22px;}
+  .sm-hero h1{margin:8px 0 10px; font-size:clamp(2rem,4.6vw,3rem); font-weight:900; letter-spacing:-.03em; line-height:1.06;}
+  .sm-hero p{margin:0 0 16px; color:var(--muted); font-size:1.04rem; max-width:62ch;}
+  .sm-badges{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding:0; list-style:none;}
+  .sm-badges li{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border:2px solid var(--gold-border); border-radius:999px; background:#fff; font-size:.84rem; font-weight:800;}
+  .sm-badges li::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold-2);}
+  .sm-badges li.zero::before{background:#2f9d63;}
+  .sm-steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:18px 0 0; padding:0; list-style:none; counter-reset:sm;}
+  .sm-steps li{counter-increment:sm; position:relative; padding:12px 14px 12px 44px; background:#fff; border:2px solid var(--line); border-radius:14px; font-size:.9rem; font-weight:700; color:var(--ink-2);}
+  .sm-steps li::before{content:counter(sm); position:absolute; left:12px; top:11px; width:24px; height:24px; border-radius:50%; background:var(--gold-2); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:.82rem; font-weight:900;}
+  .sm-inline-msg{margin:14px 0 0; padding:12px 14px; border:2px solid var(--gold-border); border-radius:14px; background:#fff8dc; font-weight:800; color:var(--ink);}
+  .sm-inline-msg[hidden]{display:none;}
+  .sm-inline-msg.err{background:#ffe2ee; border-color:#f7bbd5; color:#9c1f53;}
+  .sm-inline-msg.ok{background:#def5e6; border-color:#a9dfbe; color:#125c34;}
+  .sm-progress{margin-top:16px;}
+  .sm-progress[hidden]{display:none;}
+  .sm-bar{height:16px; border:2px solid var(--gold-border); border-radius:999px; background:#fffdf6; overflow:hidden;}
+  .sm-bar span{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--gold-1),var(--gold-2)); transition:width .2s ease;}
+  .sm-progress-text{margin:8px 0 0; font-size:.86rem; font-weight:800; color:var(--ink-2);}
+  .sm-clips{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-top:16px;}
+  .sm-clip{display:flex; flex-direction:column; gap:8px; padding:14px; background:#fffdf6; border:2px solid var(--line); border-radius:18px; text-align:left;}
+  .sm-clip.is-active{border-color:var(--gold-2); box-shadow:0 0 0 3px rgba(255,199,0,.25);}
+  .sm-clip-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .sm-clip-num{font-size:.72rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep);}
+  .sm-clip-dur{font-size:.8rem; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .sm-clip-title{font-size:.92rem; font-weight:800; color:var(--ink); line-height:1.35; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+  .sm-clip-why{font-size:.78rem; font-weight:700; color:var(--muted);}
+  .sm-clip canvas{width:100%; aspect-ratio:9/16; border-radius:10px; background:#14110c;}
+  .sm-clip-actions{display:flex; gap:8px; margin-top:auto;}
+  .sm-clip-actions .btn{flex:1; padding:9px 10px; font-size:.82rem; min-width:0; text-align:center;}
+  .sm-editor{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:20px; align-items:start; margin-top:16px;}
+  .sm-stage{position:relative; border-radius:18px; overflow:hidden; background:#14110c; border:2px solid var(--gold-border);}
+  .sm-stage canvas{display:block; width:100%; aspect-ratio:9/16;}
+  .sm-stage video{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:-9999px;}
+  .sm-playbar{display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap;}
+  .sm-playbar .btn{padding:9px 16px; font-size:.85rem; min-width:0;}
+  .sm-clock{font-size:.84rem; font-weight:900; font-variant-numeric:tabular-nums; color:var(--ink-2);}
+  .sm-panel{display:flex; flex-direction:column; gap:14px; min-width:0;}
+  .sm-group{background:#fffdf6; border:2px solid var(--line); border-radius:16px; padding:12px 14px;}
+  .sm-group h3{margin:0 0 8px; font-size:.8rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep);}
+  .sm-range-row{display:flex; flex-direction:column; gap:4px; margin-bottom:10px; font-size:.86rem; font-weight:800;}
+  .sm-range-row:last-child{margin-bottom:0;}
+  .sm-range-row input[type=range]{width:100%; accent-color:var(--gold-deep);}
+  .sm-range-row b{font-variant-numeric:tabular-nums; color:var(--ink);}
+  .sm-row-2{display:flex; flex-wrap:wrap; gap:12px;}
+  .sm-row-2 > *{flex:1 1 160px; min-width:0;}
+  .sm-word-list{max-height:230px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px;}
+  .sm-word-row{display:grid; grid-template-columns:58px minmax(0,1fr); gap:8px; align-items:center;}
+  .sm-word-row span{font-size:.74rem; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .sm-word-row input{width:100%; padding:7px 10px; border:2px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:.86rem; font-weight:700;}
+  .sm-word-row.active input{border-color:var(--gold-2); background:#fff7d6;}
+  .sm-export-log{margin:10px 0 0; padding:10px 12px; background:#fffdf6; border:2px solid var(--line); border-radius:12px; font-size:.78rem; font-weight:700; color:var(--muted); max-height:110px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;}
+  .sm-export-log[hidden]{display:none;}
+  .sm-note{font-size:.82rem; font-weight:700; color:var(--muted); margin:0;}
+  .sm-hidden{display:none !important;}
+  @media (max-width:760px){
+    .sm-editor{grid-template-columns:minmax(0,1fr);}
+    .sm-stage{max-width:300px; margin:0 auto;}
+  }
+</style>
+</head>
+<body data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-pill">
+      <a class="brand" href="../index.html" aria-label="ApexDaily home">
+        <img class="brand-logo" src="../assets/logo.png" width="40" height="40" alt="">
+        <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../community.html"><span data-i18n="nav.community">Community</span></a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-toggle" id="tools-toggle" aria-expanded="false" aria-controls="tools-menu" aria-current="page">
+            <span data-i18n="nav.tools">
+</span>            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-drop-menu" id="tools-menu" hidden>
+            <li><a href="../tools/index.html"><span data-i18n="tools.all">All tools</span></a></li>
+            <li><a href="../tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription">Subscription cost calculator</span></a></li>
+            <li><a href="../tools/grocery-budget-planner.html"><span data-i18n="tools.grocery">Grocery budget planner</span></a></li>
+            <li><a href="../tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a></li>
+            <li><a href="../tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a></li>
+            <li><a href="../tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a></li>
+            <li><a href="../tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a></li>
+            <li><a href="../tools/facebook-auto-post.html"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a></li>
+          </ul>
+        </div>
+        <a href="../index.html#posts"><span data-i18n="nav.guides">Guides</span></a>
+        <a href="../index.html?category=All#posts"><span data-i18n="nav.blog">Blog</span></a>
+        <a href="../index.html#faq"><span data-i18n="nav.faq">FAQ</span></a>
+
+        <div class="nav-dropdown">
+
+          <button type="button" class="nav-drop-toggle" id="site-toggle" aria-expanded="false" aria-controls="site-menu">
+
+            <span data-i18n="nav.more">More</span>
+
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </button>
+
+          <ul class="nav-drop-menu" id="site-menu" hidden>
+
+            <li><a href="../about.html"><span data-i18n="nav.about">About</span></a></li>
+
+            <li><a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a></li>
+
+            <li><a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a></li>
+
+            <li><a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a></li>
+
+          </ul>
+
+        </div>
+
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" id="lang-switch">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
+            <span class="lang-code" id="lang-code">EN</span>
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden></ul>
+        </div>
+        <span class="badge-free"><span class="check-badge" aria-hidden="true"></span><span data-i18n="nav.free">Free</span></span>
+        <a class="nav-subscribe" href="../subscribe.html"><span data-i18n="nav.subscribe">Subscribe</span></a>
+        <a class="btn-start" href="../index.html#posts"><span data-i18n="nav.start">Start reading</span></a>
+        <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="nav-overlay"></div>
+  <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title" data-i18n="nav.menu">Menu</span>
+      <button type="button" class="drawer-close" id="nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-lang">
+      <button type="button" class="drawer-lang-toggle" id="drawer-lang-toggle" aria-expanded="false" aria-controls="drawer-lang-list">
+        <span data-i18n="nav.language">Language</span>
+        <span class="drawer-lang-current" id="drawer-lang-current">English</span>
+        <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="drawer-lang-list" id="drawer-lang-list" role="group" aria-label="Language" hidden></div>
+    </div>
+    <div class="drawer-nav">
+      <a href="../index.html"><span data-i18n="nav.home">Home</span></a>
+      <a href="../community.html"><span data-i18n="nav.community">Community</span></a>
+      <div class="drawer-group">
+        <button type="button" class="drawer-group-toggle" id="tools-drawer-toggle" aria-expanded="true" aria-controls="tools-drawer-list" aria-current="page">
+          <span data-i18n="nav.tools">Tools</span>
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="drawer-group-list" id="tools-drawer-list">
+          <a href="../tools/index.html"><span data-i18n="tools.all">All tools</span></a>
+          <a href="../tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription">Subscription cost calculator</span></a>
+          <a href="../tools/grocery-budget-planner.html"><span data-i18n="tools.grocery">Grocery budget planner</span></a>
+          <a href="../tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a>
+          <a href="../tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a>
+          <a href="../tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a>
+        </div>
+      </div>
+      <a href="../index.html#posts"><span data-i18n="nav.guides">Guides</span></a>
+      <a href="../index.html?category=All#posts"><span data-i18n="nav.blog">Blog</span></a>
+      <a href="../index.html#faq"><span data-i18n="nav.faq">FAQ</span></a>
+      <a href="../about.html"><span data-i18n="nav.about">About</span></a>
+      <a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a>
+      <a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a>
+      <a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a>
+    </div>
+    <div class="drawer-actions">
+      <span class="badge-free"><span class="check-badge" aria-hidden="true"></span><span data-i18n="nav.free">Free</span></span>
+      <a class="drawer-subscribe" href="../subscribe.html"><span data-i18n="nav.subscribe">Subscribe</span></a>
+      <a class="btn-start" href="../index.html#posts"><span data-i18n="nav.start">Start reading</span></a>
+    </div>
+    <p class="drawer-note">ApexDaily &middot; apexdaily.work<br>Short reads for a sharper day.</p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-shell">
+      <section class="sm-hero" aria-labelledby="sm-title">
+        <p class="eyebrow">Free tool</p>
+        <h1 id="sm-title">Turn one long video into shorts</h1>
+        <p>Pick one long video and get up to 5 vertical shorts with word-by-word captions. Everything runs in your browser: your video is never uploaded, and you need no account and no payment card.</p>
+        <ul class="sm-badges">
+          <li>5 shorts at once</li>
+          <li class="zero">0 videos uploaded</li>
+          <li>Word-by-word captions</li>
+        </ul>
+        <a class="btn btn-gold" id="open-maker" href="#maker">Open Shorts Maker</a>
+        <ol class="sm-steps">
+          <li>Choose a video and the spoken language.</li>
+          <li>Wait while it transcribes with word timings.</li>
+          <li>Open a suggested 20 to 60 second clip.</li>
+          <li>Fix words, style and crop.</li>
+          <li>Download the short as an MP4.</li>
+        </ol>
+      </section>
+
+      <section id="maker" aria-labelledby="maker-title">
+        <h2 id="maker-title" class="sm-hidden">Shorts Maker</h2>
+
+        <div id="dev-warn" class="sm-inline-msg" hidden></div>
+
+        <div class="tool-card">
+          <h3 style="margin:0 0 12px;font-size:1.05rem;font-weight:900">1. Choose a video and language</h3>
+          <div class="tool-grid">
+            <label class="tool-field" for="file-input">Video file (MP4, WebM or MOV)
+              <input type="file" id="file-input" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv">
+            </label>
+            <div class="sm-row-2">
+              <label class="tool-field" for="lang-select">Spoken language
+                <select id="lang-select">
+                  <option value="">Detect automatically</option>
+                  <option value="en">English</option>
+                  <option value="es">Spanish</option>
+                  <option value="fr">French</option>
+                  <option value="de">German</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="it">Italian</option>
+                  <option value="nl">Dutch</option>
+                  <option value="ru">Russian</option>
+                  <option value="ar">Arabic</option>
+                  <option value="hi">Hindi</option>
+                  <option value="id">Indonesian</option>
+                  <option value="ja">Japanese</option>
+                  <option value="ko">Korean</option>
+                  <option value="zh">Chinese</option>
+                  <option value="tr">Turkish</option>
+                  <option value="vi">Vietnamese</option>
+                  <option value="pl">Polish</option>
+                  <option value="uk">Ukrainian</option>
+                </select>
+              </label>
+              <label class="tool-field" for="model-select">Speech model
+                <select id="model-select">
+                  <option value="tiny">Fast and small (about 80 MB download)</option>
+                  <option value="base">Better accuracy (about 150 MB download)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p class="tool-hint" id="file-info" style="margin-top:10px">No video chosen yet. Best results: a video from 1 to 30 minutes with clear speech.</p>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-gold" id="btn-transcribe" disabled>Transcribe and find clips</button>
+            <button type="button" class="btn btn-white" id="btn-reset" hidden>Start over</button>
+          </div>
+          <div class="sm-inline-msg err" id="err-box" role="alert" hidden></div>
+          <div class="sm-progress" id="progress-wrap" hidden>
+            <div class="sm-bar" role="progressbar" aria-label="Transcription progress" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap"><span id="progress-bar"></span></div>
+            <p class="sm-progress-text" id="progress-text" role="status" aria-live="polite">Starting...</p>
+          </div>
+        </div>
+
+        <div class="tool-card sm-hidden" id="clips-section">
+          <h3 style="margin:0 0 4px;font-size:1.05rem;font-weight:900">2. Suggested clips</h3>
+          <p class="sm-note">Each clip starts and ends on full sentences, is 20 to 60 seconds long, and scores well on strong openings, questions, clear points and few long pauses.</p>
+          <div class="sm-clips" id="clips-grid"></div>
+        </div>
+
+        <div class="tool-card sm-hidden" id="editor-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <h3 style="margin:0;font-size:1.05rem;font-weight:900" id="editor-title">3. Edit and preview your short</h3>
+            <button type="button" class="btn btn-white" id="btn-close-editor" style="padding:8px 14px;font-size:.82rem;min-width:0">Back to clips</button>
+          </div>
+          <div class="sm-editor">
+            <div>
+              <div class="sm-stage">
+                <canvas id="preview-canvas" width="540" height="960" aria-label="Short preview"></canvas>
+                <video id="src-video" playsinline preload="auto" crossorigin="anonymous"></video>
+              </div>
+              <div class="sm-playbar">
+                <button type="button" class="btn btn-gold" id="btn-play">Play preview</button>
+                <span class="sm-clock" id="clock-text">0:00.0 / 0:00.0</span>
+              </div>
+              <p class="sm-note" style="margin-top:8px">The preview shows the 9:16 crop and the captions exactly as they are exported.</p>
+            </div>
+            <div class="sm-panel">
+              <div class="sm-group">
+                <h3>Clip start and end</h3>
+                <label class="sm-range-row" for="start-range">Start: <b id="start-val">0:00.0</b>
+                  <input type="range" id="start-range" min="0" max="10" step="0.1" value="0">
+                </label>
+                <label class="sm-range-row" for="end-range">End: <b id="end-val">0:00.0</b>
+                  <input type="range" id="end-range" min="0" max="10" step="0.1" value="10">
+                </label>
+                <p class="sm-note" id="len-note">Length: 0 s</p>
+              </div>
+              <div class="sm-group">
+                <h3>Caption style</h3>
+                <div class="sm-row-2">
+                  <label class="tool-field" for="style-select">Style
+                    <select id="style-select">
+                      <option value="pop">Bold pop (word lights up)</option>
+                      <option value="karaoke">Karaoke (spoken words fill)</option>
+                      <option value="boxed">Boxed (dark box behind words)</option>
+                    </select>
+                  </label>
+                  <label class="tool-field" for="crop-x">Horizontal position
+                    <input type="range" id="crop-x" min="0" max="100" value="50" step="1">
+                  </label>
+                </div>
+                <label class="tool-field" for="crop-y" id="crop-y-wrap" style="margin-top:10px" hidden>Vertical position
+                  <input type="range" id="crop-y" min="0" max="100" value="50" step="1">
+                </label>
+              </div>
+              <div class="sm-group">
+                <h3>Fix caption words</h3>
+                <div class="sm-word-list" id="word-editor"></div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-gold" id="btn-download">Download short (MP4)</button>
+                <div class="sm-export-log" id="export-log" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose" aria-labelledby="sm-faq-title" style="margin-top:26px">
+        <h2 id="sm-faq-title">How Shorts Maker works</h2>
+        <p>Shorts Maker runs fully inside your browser. The speech model (OpenAI Whisper, through Transformers.js) and the video cutter (ffmpeg.wasm) are downloaded as code and run on your device. Your video and its audio never leave your device. The first run downloads the speech model, which is why you need an internet connection for the first use.</p>
+        <p>Caption words come from the transcription with word timings. You can change any word before you export. The tool picks clips by scoring each sentence: questions, strong openings, numbers and clear points score higher, and long pauses score lower.</p>
+        <h3>Limits</h3>
+        <ul>
+          <li>Video size up to 600 MB and length up to 30 minutes.</li>
+          <li>The export uses the single-threaded ffmpeg engine, so a 60 second short can take a few minutes on a slow device.</li>
+          <li>On a low-memory phone, use the fast speech model and shorter clips.</li>
+        </ul>
+        <div class="tool-cta">
+          <a class="btn btn-white" href="index.html">All free tools</a>
+          <a class="btn btn-white" href="../privacy.html">Privacy Policy</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="../index.html" aria-label="ApexDaily home">
+            <img src="../assets/logo.png" width="44" height="44" alt="">
+            <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+          </a>
+          <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
+          <div class="footer-cta">
+            <a class="btn btn-gold btn-sm" href="../index.html#posts"><span data-i18n="footer.readlatest">Read the latest</span></a>
+            <a class="footer-text-link" href="../about.html"><span data-i18n="footer.aboutlink">About ApexDaily</span></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Topics">
+          <h2 class="footer-heading" data-i18n="footer.topics">Topics</h2>
+          <ul class="footer-list" id="footer-topics">
+            <li><a href="../index.html#topics"><span data-i18n="footer.alltopics">All topics</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular reads">
+          <h2 class="footer-heading" data-i18n="footer.popular">Popular reads</h2>
+          <ul class="footer-list" id="footer-popular">
+            <li><a href="../index.html#posts"><span data-i18n="footer.latest">Latest posts</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Free tools">
+          <h2 class="footer-heading" data-i18n="footer.tools">Free tools</h2>
+          <ul class="footer-list" id="footer-tools">
+            <li><a href="../tools/index.html"><span data-i18n="tools.all">All tools</span></a></li>
+            <li><a href="../tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription">Subscription cost calculator</span></a></li>
+            <li><a href="../tools/grocery-budget-planner.html"><span data-i18n="tools.grocery">Grocery budget planner</span></a></li>
+            <li><a href="../tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a></li>
+            <li><a href="../tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a></li>
+            <li><a href="../tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a></li>
+            <li><a href="../tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a></li>
+            <li><a href="../tools/facebook-auto-post.html"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="ApexDaily">
+          <h2 class="footer-heading" data-i18n="footer.apexdaily">ApexDaily</h2>
+          <ul class="footer-list">
+            <li><a href="../about.html"><span data-i18n="nav.about">About</span></a></li>
+            <li><a href="../community.html"><span data-i18n="nav.community">Community</span></a></li>
+            <li><a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a></li>
+            <li><a href="../subscribe.html">Subscribe</a></li>
+            <li><a href="../how-it-works.html">How it works</a></li>
+            <li><a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a></li>
+            <li><a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a></li>
+            <li><a href="../index.html#posts"><span data-i18n="footer.allarticles">All articles</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ApexDaily &middot; apexdaily.work</p>
+        <nav class="footer-nav" aria-label="Legal">
+          <a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a>
+          <a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a>
+          <a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a>
+          <a href="../sitemap.html"><span data-i18n="footer.sitemap">Sitemap</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261228b" defer></script>
+  <script src="vendor/ffmpeg/ffmpeg.js"></script>
+  <script type="module">
+  const $ = (id) => document.getElementById(id);
+  const MAX_BYTES = 600 * 1024 * 1024;
+  const MAX_SECONDS = 30 * 60;
+  const TARGET_PREVIEW_W = 540, TARGET_PREVIEW_H = 960;
+  const EXPORT_W = 720, EXPORT_H = 1280;
+
+  const state = {
+    file: null, duration: 0, language: '',
+    words: [], sentences: [], clips: [],
+    activeClip: -1, srcUrl: '',
+    model: null, modelName: '',
+    playing: false, ffmpeg: null, exporting: false,
+    busy: false, cancel: false
+  };
+
+  /* ---------- helpers ---------- */
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    const m = Math.floor(t / 60), s = t - m * 60;
+    return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+  }
+  function fmtAss(t) {
+    t = Math.max(0, t);
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t - h * 3600 - m * 60;
+    return h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s.toFixed(2);
+  }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function showErr(msg) { const el = $('err-box'); el.textContent = msg; el.hidden = false; }
+  function clearErr() { const el = $('err-box'); el.hidden = true; el.textContent = ''; }
+  function setProgress(pct, text) {
+    $('progress-wrap').hidden = false;
+    $('progress-bar').style.width = clamp(pct, 0, 100).toFixed(1) + '%';
+    $('progress-bar-wrap').setAttribute('aria-valuenow', String(Math.round(clamp(pct, 0, 100))));
+    if (text != null) $('progress-text').textContent = text;
+  }
+
+  /* ---------- device check ---------- */
+  (function deviceCheck() {
+    const mem = navigator.deviceMemory || 0;
+    const cores = navigator.hardwareConcurrency || 0;
+    const low = (mem && mem <= 4) || (cores && cores <= 2);
+    if (low) {
+      $('dev-warn').textContent = 'This device looks low on memory or speed. The tool still works, but transcription and export are slower. Use the fast speech model and clips under 30 seconds for the best result.';
+      $('dev-warn').hidden = false;
+      $('model-select').value = 'tiny';
+    } else if (mem && mem >= 8) {
+      $('model-select').value = 'base';
+    }
+  })();
+
+  /* ---------- file choice ---------- */
+  const VIDEO_EXT = /\.(mp4|webm|mov|m4v|mkv|avi)$/i;
+  $('file-input').addEventListener('change', async () => {
+    clearErr();
+    $('progress-wrap').hidden = true;
+    $('clips-section').classList.add('sm-hidden');
+    $('editor-section').classList.add('sm-hidden');
+    const f = $('file-input').files && $('file-input').files[0];
+    if (!f) { $('btn-transcribe').disabled = true; return; }
+    if (!(f.type && f.type.startsWith('video/')) && !VIDEO_EXT.test(f.name)) {
+      showErr('Unsupported format. Choose a video file: MP4, WebM or MOV.');
+      $('btn-transcribe').disabled = true;
+      $('file-info').textContent = 'No video chosen yet.';
+      return;
+    }
+    if (f.size > MAX_BYTES) {
+      showErr('File too large. This tool works with videos up to 600 MB. Cut the video into shorter parts and try again.');
+      $('btn-transcribe').disabled = true;
+      $('file-info').textContent = 'File is too large.';
+      return;
+    }
+    state.file = f;
+    $('file-info').textContent = f.name + ' — ' + (f.size / (1024 * 1024)).toFixed(1) + ' MB. Checking the video...';
+    $('btn-transcribe').disabled = true;
+    // Probe duration and decodability through a temporary video element.
+    const url = URL.createObjectURL(f);
+    const probe = document.createElement('video');
+    probe.preload = 'metadata';
+    probe.muted = true;
+    const done = (ok, msg) => {
+      URL.revokeObjectURL(url);
+      if (!ok) {
+        showErr(msg);
+        $('file-info').textContent = 'This file cannot be used.';
+        return;
+      }
+      $('file-info').textContent = f.name + ' — ' + (f.size / (1024 * 1024)).toFixed(1) + ' MB, ' + fmt(state.duration) + ' long. Ready to transcribe.';
+      $('btn-transcribe').disabled = false;
+    };
+    const timer = setTimeout(() => done(false, 'This video is taking too long to open. The format may be unsupported or the file may be broken. Try an MP4 (H.264).'), 12000);
+    probe.onloadedmetadata = () => {
+      clearTimeout(timer);
+      state.duration = isFinite(probe.duration) ? probe.duration : 0;
+      if (!state.duration || state.duration < 1) { done(false, 'Unsupported format or broken video. Try an MP4 (H.264).'); return; }
+      if (state.duration > MAX_SECONDS) { done(false, 'Video too long. This tool works with videos up to 30 minutes. (' + fmt(state.duration) + ' found.)'); return; }
+      if (state.duration < 20) { done(false, 'Video too short. Shorts need 20 to 60 seconds, so the video must be at least 20 seconds long.'); return; }
+      done(true);
+    };
+    probe.onerror = () => { clearTimeout(timer); done(false, 'Unsupported format. Your browser cannot open this video. Try an MP4 (H.264) or WebM.'); };
+    probe.src = url;
+  });
+
+  $('btn-reset').addEventListener('click', () => location.reload());
+
+  /* ---------- audio decode to 16 kHz mono ---------- */
+  async function decodeAudio(file) {
+    const buf = await file.arrayBuffer();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('NO_AUDIO');
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const rate = 16000;
+    const approxLen = Math.ceil((state.duration || 1) * rate);
+    let decoded = null;
+    // decodeAudioData works on an OfflineAudioContext in modern browsers and resamples to its rate.
+    try {
+      if (OAC) {
+        const oac = new OAC(1, approxLen, rate);
+        if (oac.decodeAudioData.length >= 2) {
+          decoded = await new Promise((res, rej) => oac.decodeAudioData(buf.slice(0), res, rej));
+        } else {
+          decoded = await oac.decodeAudioData(buf.slice(0));
+        }
+      }
+    } catch (e) { decoded = null; }
+    if (!decoded) {
+      // Fallback: decode at the device rate, then resample with an offline context.
+      const tmp = new AC();
+      decoded = await tmp.decodeAudioData(buf.slice(0));
+      tmp.close && tmp.close();
+      const frames = Math.ceil(decoded.duration * rate);
+      const oac2 = new OAC(1, frames, rate);
+      const src = oac2.createBufferSource();
+      src.buffer = decoded;
+      src.connect(oac2.destination);
+      src.start(0);
+      decoded = await oac2.startRendering();
+    }
+    let data = decoded.getChannelData(0);
+    if (decoded.numberOfChannels > 1) {
+      const l = decoded.getChannelData(0), r = decoded.getChannelData(1);
+      const out = new Float32Array(l.length);
+      for (let i = 0; i < l.length; i++) out[i] = (l[i] + r[i]) / 2;
+      data = out;
+    }
+    return { audio: new Float32Array(data), duration: data.length / rate };
+  }
+
+  /* ---------- transcription ---------- */
+  async function loadTranscriber(modelSize, onProgress) {
+    const mod = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/transformers.min.js');
+    const { pipeline, env } = mod;
+    env.allowLocalModels = false;
+    env.useBrowserCache = true;
+    const modelId = 'onnx-community/whisper-' + modelSize + '_timestamped';
+    const transcriber = await pipeline('automatic-speech-recognition', modelId, {
+      dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' },
+      progress_callback: (p) => {
+        if (p && p.status === 'progress' && p.total) onProgress(clamp((p.loaded / p.total) * 100, 0, 100), p.file || 'model');
+        else if (p && p.status === 'ready') onProgress(100, 'model');
+      }
+    });
+    return transcriber;
+  }
+
+  async function transcribe(file) {
+    clearErr();
+    $('btn-transcribe').disabled = true;
+    $('btn-reset').hidden = false;
+    state.busy = true; state.cancel = false;
+    try {
+      setProgress(2, 'Reading the audio track...');
+      let audio;
+      try {
+        const dec = await decodeAudio(file);
+        audio = dec.audio;
+        state.duration = dec.duration;
+      } catch (e) {
+        throw new Error('AUDIO');
+      }
+      setProgress(8, 'Downloading the speech model (first run only)...');
+      const modelSize = $('model-select').value;
+      let lastPct = -1;
+      let transcriber;
+      try {
+        transcriber = await loadTranscriber(modelSize, (p, fileName) => {
+          const overall = 8 + p * 0.17;
+          if (p >= 99) setProgress(overall, 'Speech model is ready.');
+          else if (p - lastPct > 4) { lastPct = p; setProgress(overall, 'Downloading the speech model: ' + Math.round(p) + '% (' + fileName + ')'); }
+        });
+      } catch (e) {
+        throw new Error('MODEL');
+      }
+      state.language = $('lang-select').value || null;
+      const chunkSec = 30, rate = 16000, chunkLen = chunkSec * rate;
+      const total = Math.max(1, Math.ceil(audio.length / chunkLen));
+      const words = [];
+      const started = performance.now();
+      for (let i = 0; i < total; i++) {
+        if (state.cancel) throw new Error('CANCELLED');
+        const start = i * chunkLen, end = Math.min(audio.length, start + chunkLen);
+        const slice = audio.subarray(start, end);
+        if (slice.length < rate * 0.3) continue;
+        setProgress(25 + (i / total) * 68, 'Transcribing part ' + (i + 1) + ' of ' + total + '... (' + Math.round(((i) / total) * 100) + '%)');
+        const opts = { return_timestamps: 'word', chunk_length_s: 30, task: 'transcribe' };
+        if (state.language) opts.language = state.language;
+        let out;
+        try {
+          out = await transcriber(slice, opts);
+        } catch (e) {
+          opts.return_timestamps = true;
+          out = await transcriber(slice, opts);
+        }
+        const offset = start / rate;
+        const chunks = (out && out.chunks) || [];
+        for (const ch of chunks) {
+          const text = (ch.text || '').trim();
+          if (!text) continue;
+          let ts = ch.timestamp || [0, 0];
+          // Chunks may hold several words; split on spaces when timestamps are missing.
+          if (typeof ts[0] !== 'number' || ts[1] == null) continue;
+          const parts = text.split(/\s+/);
+          if (parts.length === 1) {
+            words.push({ text, start: offset + ts[0], end: offset + ts[1], edited: false });
+          } else {
+            const span = Math.max(0.05, ts[1] - ts[0]);
+            const per = span / parts.length;
+            parts.forEach((p, k) => words.push({ text: p, start: offset + ts[0] + per * k, end: offset + ts[0] + per * (k + 1), edited: false }));
+          }
+        }
+        await new Promise(r => setTimeout(r, 0));
+      }
+      if (!words.length) throw new Error('EMPTY');
+      // sort and remove overlaps
+      words.sort((a, b) => a.start - b.start);
+      for (let i = 0; i < words.length; i++) {
+        words[i].end = Math.max(words[i].start + 0.05, words[i].end);
+        if (i + 1 < words.length && words[i].end > words[i + 1].start) words[i].end = words[i + 1].start;
+      }
+      state.words = words;
+      setProgress(95, 'Finding the best 20 to 60 second clips...');
+      await new Promise(r => setTimeout(r, 30));
+      buildSentences();
+      state.clips = pickClips(5);
+      setProgress(100, 'Done: ' + words.length + ' words, ' + state.clips.length + ' suggested clips.');
+      renderClips();
+      $('clips-section').classList.remove('sm-hidden');
+      $('clips-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (performance.now() - started < 0) console.log('fast');
+    } catch (e) {
+      const code = String(e && e.message || e);
+      if (code === 'AUDIO') showErr('Could not read the audio track from this video. The format may be unsupported or the video may have no sound. Try an MP4 (H.264) with AAC audio.');
+      else if (code === 'MODEL') showErr('Could not download the speech model. Check your internet connection and reload the page. If the device is low on memory, choose the fast speech model.');
+      else if (code === 'EMPTY') showErr('No speech was found in this video. Check that the video has clear speech and choose the right spoken language.');
+      else if (code === 'CANCELLED') showErr('Cancelled.');
+      else showErr('Something went wrong: ' + code);
+      $('progress-wrap').hidden = true;
+    } finally {
+      $('btn-transcribe').disabled = false;
+      state.busy = false;
+    }
+  }
+
+  $('btn-transcribe').addEventListener('click', () => { if (state.file && !state.busy) transcribe(state.file); });
+
+  /* ---------- sentence building and scoring ---------- */
+  const OPENERS = /\b(here'?s|here is|the key|the biggest|the best|the worst|the secret|the problem|the truth|most people|everyone|nobody|never|always|stop|start|first|second|third|finally|listen|imagine|what if|why|how|you need|you should|if you)\b/i;
+  const STRONG = /\b(because|so that|the rule|rule|secret|mistake|tip|step|result|reason|proof|example|number|percent|actually|really|never|always|must|should|best|worst|biggest|fastest|easiest)\b/i;
+
+  function buildSentences() {
+    const w = state.words;
+    const sents = [];
+    let cur = [];
+    const endSentence = () => {
+      if (!cur.length) return;
+      const text = cur.map(x => x.text).join(' ');
+      sents.push({ start: cur[0].start, end: cur[cur.length - 1].end, words: cur.slice(), text, complete: true });
+      cur = [];
+    };
+    for (let i = 0; i < w.length; i++) {
+      cur.push(w[i]);
+      const t = w[i].text;
+      const next = w[i + 1];
+      const gap = next ? next.start - w[i].end : 99;
+      const endsPunct = /[.!?…]["')\]]*$/.test(t);
+      const endsPause = gap > 1.4;
+      const tooLong = cur.length >= 26;
+      if (endsPunct || endsPause || tooLong || !next) {
+        endSentence();
+      }
+    }
+    state.sentences = sents;
+  }
+
+  function scoreSentence(s, prev) {
+    let score = 1;
+    const text = s.text;
+    const words = s.words;
+    const dur = s.end - s.start;
+    if (/\?["')\]]*$/.test(text)) score += 4;                       // question
+    if (OPENERS.test(text)) score += 2.5;                            // strong opening
+    // clear point: numbers, signposts, list-like words
+    if (/\b\d+\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|percent|million|thousand)\b/i.test(text)) score += 1.5;
+    if (STRONG.test(text)) score += 1.2;
+    if ((text.match(/,/g) || []).length >= 2) score += 0.8;          // list
+    if (words.length >= 5 && words.length <= 22) score += 1;         // good length
+    if (dur > 12) score -= 0.4;
+    // long internal pauses
+    for (let i = 1; i < words.length; i++) {
+      const gap = words[i].start - words[i - 1].end;
+      if (gap > 1.5) score -= Math.min(2, (gap - 1.0) * 0.8);
+    }
+    // pause before this sentence
+    if (prev) {
+      const gap = s.start - prev.end;
+      if (gap > 2.0) score -= Math.min(2, (gap - 1.5) * 0.6);
+    }
+    // very short fragments are less useful
+    if (words.length <= 2) score -= 1.2;
+    return score;
+  }
+
+  function pickClips(maxClips) {
+    const sents = state.sentences;
+    if (!sents.length) return [];
+    const scores = sents.map((s, i) => scoreSentence(s, i ? sents[i - 1] : null));
+    const prefix = [0];
+    for (let i = 0; i < scores.length; i++) prefix.push(prefix[i] + scores[i]);
+    const cands = [];
+    for (let i = 0; i < sents.length; i++) {
+      for (let j = i; j < sents.length; j++) {
+        const rawStart = sents[i].start, rawEnd = sents[j].end;
+        const dur = rawEnd - rawStart;
+        if (dur < 20 && j < sents.length - 1) continue;
+        if (dur > 60) break;
+        const start = Math.max(0, rawStart - 0.15);
+        const end = Math.min(state.duration, rawEnd + 0.35);
+        const finalDur = end - start;
+        if (finalDur < 20 || finalDur > 61) continue;
+        let score = prefix[j + 1] - prefix[i];
+        // pause penalty between sentences inside the clip
+        for (let k = i + 1; k <= j; k++) {
+          const gap = sents[k].start - sents[k - 1].end;
+          if (gap > 1.5) score -= Math.min(3, (gap - 1.0) * 0.7);
+        }
+        // bonus: opener at the start, closing sentence in the end
+        if (OPENERS.test(sents[i].text) || /\?["')\]]*$/.test(sents[i].text)) score += 1.5;
+        if (/\?["')\]]*$/.test(sents[j].text)) score += 0.8;
+        // compact clips feel tighter than long ones with the same content
+        score = score / Math.pow(finalDur / 30, 0.35);
+        cands.push({ i, j, start, end, score });
+      }
+    }
+    cands.sort((a, b) => b.score - a.score);
+    const chosen = [];
+    for (const c of cands) {
+      if (chosen.length >= maxClips) break;
+      const clash = chosen.some(ch => !(c.end <= ch.start - 1 || c.start >= ch.end - 1));
+      if (clash) continue;
+      chosen.push(c);
+    }
+    chosen.sort((a, b) => a.start - b.start);
+    return chosen.map((c, idx) => ({
+      id: idx,
+      start: Math.round(c.start * 10) / 10,
+      end: Math.round(c.end * 10) / 10,
+      score: c.score,
+      sidx: c.i, eidx: c.j,
+      style: 'pop', cropX: 50, cropY: 50,
+      title: sents[c.i].text,
+      reasons: clipReasons(sents, scores, c.i, c.j)
+    }));
+  }
+
+  function clipReasons(sents, scores, i, j) {
+    const out = [];
+    if (/\?["')\]]*$/.test(sents[i].text)) out.push('Opens with a question');
+    else if (OPENERS.test(sents[i].text)) out.push('Strong opening');
+    let questions = 0, points = 0, longestPause = 0;
+    for (let k = i; k <= j; k++) {
+      if (/\?["')\]]*$/.test(sents[k].text)) questions++;
+      if (/\b\d+\b|\b(because|rule|secret|mistake|tip|step|reason|example|first|second|third)\b/i.test(sents[k].text)) points++;
+      if (k > i) longestPause = Math.max(longestPause, sents[k].start - sents[k - 1].end);
+    }
+    if (questions > 0) out.push(questions + (questions === 1 ? ' question' : ' questions'));
+    if (points > 0) out.push(points + ' clear ' + (points === 1 ? 'point' : 'points'));
+    out.push(longestPause < 1 ? 'No long pauses' : longestPause < 2 ? 'Short pauses' : 'Has a pause');
+    return out.slice(0, 3);
+  }
+
+  /* ---------- clip words, caption pages ---------- */
+  function clipWords(clip) {
+    return state.words.filter(w => w.end > clip.start + 0.02 && w.start < clip.end - 0.02 && w.start >= clip.start - 0.25);
+  }
+  function buildPages(words) {
+    const pages = [];
+    let cur = [];
+    const flush = () => {
+      if (!cur.length) return;
+      pages.push({ start: cur[0].start, end: cur[cur.length - 1].end + 0.18, words: cur });
+      cur = [];
+    };
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (cur.length) {
+        const first = cur[0];
+        const gap = w.start - cur[cur.length - 1].end;
+        const chars = cur.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length;
+        if (cur.length >= 4 || gap > 0.55 || w.end - first.start > 2.4 || chars > 26) flush();
+      }
+      cur.push(w);
+    }
+    flush();
+    return pages;
+  }
+
+  /* ---------- landing CTA ---------- */
+  $('open-maker').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('maker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('file-input').focus({ preventScroll: true }), 350);
+  });
+
+  /* ---------- render clip cards ---------- */
+  function renderClips() {
+    const grid = $('clips-grid');
+    grid.innerHTML = '';
+    if (!state.clips.length) {
+      grid.innerHTML = '<p class="sm-note">No 20 to 60 second clip with full sentences was found. Try a longer video with clear speech.</p>';
+      return;
+    }
+    state.clips.forEach((clip, idx) => {
+      const card = document.createElement('div');
+      card.className = 'sm-clip';
+      const top = document.createElement('div');
+      top.className = 'sm-clip-top';
+      top.innerHTML = '<span class="sm-clip-num">Short ' + (idx + 1) + '</span><span class="sm-clip-dur">' + fmt(clip.end - clip.start) + '</span>';
+      const canvas = document.createElement('canvas');
+      canvas.width = 270; canvas.height = 480;
+      const title = document.createElement('p');
+      title.className = 'sm-clip-title';
+      title.textContent = clip.title;
+      const why = document.createElement('p');
+      why.className = 'sm-clip-why';
+      why.textContent = clip.reasons.join(' · ');
+      const actions = document.createElement('div');
+      actions.className = 'sm-clip-actions';
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn btn-gold'; btn.textContent = 'Edit & preview';
+      btn.addEventListener('click', () => openEditor(idx));
+      actions.appendChild(btn);
+      card.append(top, canvas, title, why, actions);
+      grid.appendChild(card);
+      drawClipThumb(canvas, clip);
+    });
+  }
+
+  let thumbVideo = null;
+  function drawClipThumb(canvas, clip) {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#14110c'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (!thumbVideo) {
+      thumbVideo = document.createElement('video');
+      thumbVideo.muted = true; thumbVideo.playsInline = true; thumbVideo.preload = 'auto';
+      thumbVideo.src = URL.createObjectURL(state.file);
+    }
+    const paint = () => {
+      try {
+        if (!thumbVideo.videoWidth) return;
+        const words = clipWords(clip);
+        const mid = words[Math.floor(words.length / 2)];
+        const t = mid ? mid.start + 0.01 : clip.start + 0.01;
+        drawComposition(ctx, canvas.width, canvas.height, thumbVideo, clip, words, t, 'pop');
+      } catch (e) { /* frame not ready */ }
+    };
+    const words = clipWords(clip);
+    const mid = words[Math.floor(words.length / 2)];
+    const seekTo = mid ? Math.min(mid.start + 0.01, clip.end - 0.05) : clip.start + 0.01;
+    if (thumbVideo.readyState >= 2 && Math.abs(thumbVideo.currentTime - seekTo) < 0.05) { paint(); return; }
+    const onSeek = () => { thumbVideo.removeEventListener('seeked', onSeek); paint(); };
+    thumbVideo.addEventListener('seeked', onSeek);
+    try { thumbVideo.currentTime = seekTo; } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- composition drawing (preview + thumbs) ---------- */
+  let fontReady = false;
+  function ensureFont() {
+    if (fontReady || !window.FontFace) return;
+    fontReady = true;
+    try {
+      const ff = new FontFace('Lato Black', 'url(../assets/fonts/Lato-Black.ttf)', { weight: '900' });
+      ff.load().then(f => { document.fonts.add(f); redrawPreview(); }).catch(() => {});
+    } catch (e) { /* use fallback */ }
+  }
+  ensureFont();
+
+  function cropRect(vw, vh, cropX, cropY) {
+    // Returns the source rectangle that fills a 9:16 frame, using the crop position.
+    const target = 9 / 16;
+    let cw, ch, sx, sy;
+    if (vw / vh > target) {
+      ch = vh; cw = vh * target;
+      sx = (vw - cw) * (cropX / 100); sy = 0;
+    } else {
+      cw = vw; ch = vw / target;
+      sx = 0; sy = (vh - ch) * (cropY / 100);
+    }
+    return { sx, sy, sw: cw, sh: ch };
+  }
+
+  function activeWordInfo(words, t) {
+    let idx = -1;
+    for (let i = 0; i < words.length; i++) {
+      if (words[i].start <= t) idx = i; else break;
+    }
+    return idx;
+  }
+
+  function drawComposition(ctx, W, H, video, clip, words, t, style) {
+    const cw = video.videoWidth, ch = video.videoHeight;
+    ctx.fillStyle = '#14110c';
+    ctx.fillRect(0, 0, W, H);
+    if (cw && ch) {
+      const r = cropRect(cw, ch, clip.cropX, clip.cropY);
+      ctx.drawImage(video, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
+    }
+    // darker gradient at the bottom for readable captions
+    const grad = ctx.createLinearGradient(0, H * 0.5, 0, H);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.55)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, H * 0.5, W, H * 0.5);
+
+    const pages = buildPages(words);
+    const wIdx = activeWordInfo(words, t);
+    if (wIdx < 0 || !pages.length) return;
+    const activeWord = words[wIdx];
+    let page = null, activeInPage = -1;
+    for (const p of pages) {
+      const first = words.indexOf(p.words[0]), last = words.indexOf(p.words[p.words.length - 1]);
+      if (wIdx >= first && wIdx <= last) { page = p; activeInPage = wIdx - first; break; }
+    }
+    if (!page) return;
+
+    const scale = W / 540;
+    const fontSize = Math.round(44 * scale);
+    ctx.font = '900 ' + fontSize + 'px "Lato Black", Nunito, "Arial Black", Arial, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    const maxWidth = W * (W > 400 ? 0.86 : 0.92);
+    const space = ctx.measureText(' ').width;
+    // layout words into lines
+    const lines = [];
+    let line = [], lineW = 0;
+    page.words.forEach((w, k) => {
+      const ww = ctx.measureText(w.text).width;
+      if (line.length && lineW + space + ww > maxWidth) { lines.push({ items: line, width: lineW }); line = []; lineW = 0; }
+      lineW += (line.length ? space : 0) + ww;
+      line.push({ text: w.text, width: ww, k });
+    });
+    if (line.length) lines.push({ items: line, width: lineW });
+
+    const lineH = fontSize * 1.16;
+    const baseY = H * 0.66;
+    const startY = baseY - ((lines.length - 1) * lineH) / 2;
+
+    if (style === 'boxed') {
+      const padX = fontSize * 0.42, padY = fontSize * 0.26;
+      const blockW = Math.min(maxWidth, Math.max(...lines.map(l => l.width))) + padX * 2;
+      const blockH = lines.length * lineH + padY * 2 - (lineH - fontSize) * 0.6;
+      const bx = (W - blockW) / 2, by = startY - fontSize * 0.62 - padY;
+      const rad = 12 * scale;
+      ctx.fillStyle = 'rgba(12,10,8,0.78)';
+      roundRect(ctx, bx, by, blockW, blockH, rad);
+      ctx.fill();
+    }
+    ctx.lineJoin = 'round';
+    ctx.miterLimit = 2;
+    lines.forEach((ln, li) => {
+      const y = startY + li * lineH;
+      let x = (W - ln.width) / 2;
+      ln.items.forEach(item => {
+        const k = item.k;
+        const isActive = k === activeInPage;
+        const isSpoken = k <= activeInPage;
+        const yellow = (style === 'pop' || style === 'boxed') ? isActive : isSpoken;
+        if (style !== 'boxed') {
+          ctx.lineWidth = Math.max(4, fontSize * 0.17);
+          ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+          ctx.strokeText(item.text, x, y);
+        }
+        ctx.fillStyle = yellow ? '#ffd21e' : '#ffffff';
+        ctx.fillText(item.text, x, y);
+        x += item.width + space;
+      });
+    });
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ---------- editor ---------- */
+  const previewCanvas = $('preview-canvas');
+  const pctx = previewCanvas.getContext('2d');
+  const video = $('src-video');
+
+  function currentClip() { return state.clips[state.activeClip]; }
+
+  video.addEventListener('loadedmetadata', () => {
+    if (state.activeClip >= 0) redrawPreview();
+  });
+  video.addEventListener('timeupdate', () => { updateClock(); });
+  video.addEventListener('ended', () => { stopPreview(); });
+  video.addEventListener('seeked', () => { redrawPreview(); });
+
+  function openEditor(idx) {
+    state.activeClip = idx;
+    const clip = currentClip();
+    $('editor-section').classList.remove('sm-hidden');
+    $('editor-title').textContent = '3. Edit and preview short ' + (idx + 1);
+    document.querySelectorAll('.sm-clip').forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    if (!state.srcUrl) {
+      state.srcUrl = URL.createObjectURL(state.file);
+      video.src = state.srcUrl;
+      video.muted = false;
+      video.volume = 1;
+    }
+    $('style-select').value = clip.style;
+    $('crop-x').value = clip.cropX;
+    $('crop-y').value = clip.cropY;
+    const sr = $('start-range'), er = $('end-range');
+    sr.min = '0'; sr.max = Math.max(0, state.duration - 1).toFixed(1);
+    er.min = '1'; er.max = state.duration.toFixed(1);
+    syncClipControls(true);
+    renderWordEditor();
+    $('export-log').hidden = true;
+    $('editor-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (video.readyState >= 2) jumpTo(clip.start); else video.addEventListener('loadedmetadata', () => jumpTo(clip.start), { once: true });
+  }
+
+  function syncClipControls(jump) {
+    const clip = currentClip();
+    $('start-range').value = clip.start;
+    $('end-range').value = clip.end;
+    $('start-val').textContent = fmt(clip.start);
+    $('end-val').textContent = fmt(clip.end);
+    const len = clip.end - clip.start;
+    $('len-note').textContent = 'Length: ' + len.toFixed(1) + ' s' + (len < 20 || len > 60 ? ' (outside the 20 to 60 s range)' : '');
+    // vertical crop only matters when the source is taller than 9:16
+    const vertical = video.videoWidth && video.videoHeight && (video.videoWidth / video.videoHeight) < 9 / 16;
+    $('crop-y-wrap').hidden = !vertical;
+    if (jump) jumpTo(clip.start);
+    redrawPreview();
+  }
+
+  function jumpTo(t) {
+    try { video.currentTime = clamp(t, 0, Math.max(0, state.duration - 0.05)); } catch (e) {}
+    redrawPreview();
+  }
+
+  function redrawPreview() {
+    const clip = currentClip();
+    if (state.activeClip < 0 || !clip) return;
+    const words = clipWords(clip);
+    const t = video.readyState >= 2 ? video.currentTime : clip.start;
+    drawComposition(pctx, previewCanvas.width, previewCanvas.height, video, clip, words, t, clip.style);
+    updateClock();
+  }
+
+  function updateClock() {
+    const clip = currentClip();
+    if (!clip) return;
+    const t = clamp(video.currentTime || clip.start, clip.start, clip.end);
+    $('clock-text').textContent = fmt(t) + ' / ' + fmt(clip.end);
+    if (state.playing) updateWordHighlight(t);
+  }
+
+  function playPreview() {
+    const clip = currentClip();
+    if (!clip) return;
+    if (video.currentTime < clip.start - 0.05 || video.currentTime >= clip.end - 0.05) video.currentTime = clip.start;
+    video.play().then(() => {
+      state.playing = true;
+      $('btn-play').textContent = 'Pause preview';
+      requestAnimationFrame(loopPreview);
+    }).catch(() => {
+      showErr('The browser blocked video playback. Tap "Play preview" again.');
+    });
+  }
+  function stopPreview() {
+    state.playing = false;
+    video.pause();
+    $('btn-play').textContent = 'Play preview';
+    redrawPreview();
+  }
+  function loopPreview() {
+    if (!state.playing) return;
+    const clip = currentClip();
+    if (video.currentTime >= clip.end) { video.pause(); stopPreview(); return; }
+    redrawPreview();
+    requestAnimationFrame(loopPreview);
+  }
+  function updateWordHighlight(t) {
+    const clip = currentClip();
+    const words = clipWords(clip);
+    const idx = activeWordInfo(words, t);
+    const w = words[idx];
+    const rows = $('word-editor').querySelectorAll('.sm-word-row');
+    rows.forEach(r => {
+      const on = w && r.dataset.start === String(w.start);
+      r.classList.toggle('active', !!on);
+    });
+  }
+
+  $('btn-play').addEventListener('click', () => {
+    if (state.playing) stopPreview(); else playPreview();
+  });
+
+  $('btn-close-editor').addEventListener('click', () => {
+    stopPreview();
+    $('editor-section').classList.add('sm-hidden');
+    state.activeClip = -1;
+    document.querySelectorAll('.sm-clip').forEach(c => c.classList.remove('is-active'));
+  });
+
+  $('start-range').addEventListener('input', () => {
+    const clip = currentClip();
+    let v = parseFloat($('start-range').value);
+    if (v > clip.end - 3) { v = Math.max(0, clip.end - 3); $('start-range').value = v; }
+    clip.start = Math.round(v * 10) / 10;
+    if (clip.end - clip.start < 3) clip.end = Math.min(state.duration, clip.start + 3);
+    syncClipControls(true);
+    renderWordEditor();
+  });
+  $('end-range').addEventListener('input', () => {
+    const clip = currentClip();
+    let v = parseFloat($('end-range').value);
+    if (v < clip.start + 3) { v = Math.min(state.duration, clip.start + 3); $('end-range').value = v; }
+    clip.end = Math.round(v * 10) / 10;
+    syncClipControls(false);
+    renderWordEditor();
+  });
+  $('style-select').addEventListener('change', () => {
+    currentClip().style = $('style-select').value;
+    redrawPreview();
+  });
+  $('crop-x').addEventListener('input', () => {
+    currentClip().cropX = parseInt($('crop-x').value, 10);
+    redrawPreview();
+  });
+  $('crop-y').addEventListener('input', () => {
+    currentClip().cropY = parseInt($('crop-y').value, 10);
+    redrawPreview();
+  });
+
+  function renderWordEditor() {
+    const clip = currentClip();
+    const words = clipWords(clip);
+    const wrap = $('word-editor');
+    wrap.innerHTML = '';
+    if (!words.length) {
+      wrap.innerHTML = '<p class="sm-note">No caption words in this range. Move the start or end.</p>';
+      return;
+    }
+    words.forEach(w => {
+      const row = document.createElement('label');
+      row.className = 'sm-word-row';
+      row.dataset.start = String(w.start);
+      const time = document.createElement('span');
+      time.textContent = fmt(w.start);
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = w.text;
+      input.setAttribute('aria-label', 'Caption word at ' + fmt(w.start));
+      input.addEventListener('input', () => {
+        const v = input.value.trim();
+        if (v) { w.text = v; w.edited = true; redrawPreview(); }
+      });
+      row.append(time, input);
+      wrap.appendChild(row);
+    });
+  }
+
+  /* ---------- ASS subtitle generation ---------- */
+  function assEscape(s) {
+    return String(s).replace(/\\/g, '\\\\').replace(/\{/g, '(').replace(/\}/g, ')').replace(/\r?\n/g, ' ');
+  }
+  function buildAss(clip, words) {
+    const W = EXPORT_W, H = EXPORT_H;
+    const fontScale = W / 540;
+    const fontSize = Math.round(44 * fontScale);
+    const marginV = Math.round(H * 0.29);
+    const marginLR = Math.round(W * 0.09);
+    const boxed = clip.style === 'boxed';
+    const header =
+      '[Script Info]\nScriptType: v4.00+\nPlayResX: ' + W + '\nPlayResY: ' + H + '\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n' +
+      '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n' +
+      (boxed
+        ? 'Style: Default,Lato Black,' + fontSize + ',&H00FFFFFF,&H000000FF,&H80000000,&H00000000,-1,0,0,0,100,100,0,0,3,' + Math.round(fontSize * 0.24) + ',0,2,' + marginLR + ',' + marginLR + ',' + marginV + ',1\n'
+        : 'Style: Default,Lato Black,' + fontSize + ',&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,' + Math.round(fontSize * 0.11) + ',0,2,' + marginLR + ',' + marginLR + ',' + marginV + ',1\n') +
+      '\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n';
+    const YELLOW = '{\\c&H00D7FF&}', WHITE = '{\\c&H00FFFFFF&}';
+    const pages = buildPages(words);
+    const lines = [];
+    for (let pi = 0; pi < pages.length; pi++) {
+      const p = pages[pi];
+      const nextPage = pages[pi + 1];
+      const rel = p.words.map(w => ({ text: w.text, start: Math.max(0, w.start - clip.start), end: Math.max(0, w.end - clip.start) }));
+      const rawEnd = rel[rel.length - 1].end + 0.15;
+      const pageEnd = nextPage ? Math.min(rawEnd, Math.max(rel[rel.length - 1].end, nextPage.words[0].start - clip.start - 0.04)) : rawEnd;
+      for (let i = 0; i < rel.length; i++) {
+        const evStart = i === 0 ? Math.max(0, rel[0].start - 0.04) : rel[i].start;
+        const evEnd = i === rel.length - 1 ? pageEnd : Math.min(rel[i + 1].start, pageEnd);
+        if (evEnd <= evStart) continue;
+        const text = rel.map((w, k) => {
+          const lit = clip.style === 'karaoke' ? k <= i : k === i;
+          return (lit ? YELLOW : WHITE) + assEscape(w.text) + WHITE;
+        }).join(' ');
+        lines.push('Dialogue: 0,' + fmtAss(evStart) + ',' + fmtAss(evEnd) + ',Default,,0,0,0,,' + text);
+      }
+    }
+    return header + lines.join('\n') + '\n';
+  }
+
+  /* ---------- ffmpeg loading and export ---------- */
+  async function toBlobURLFor(url, mime) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('fetch ' + url + ' failed: ' + resp.status);
+    const buf = await resp.arrayBuffer();
+    return URL.createObjectURL(new Blob([buf], { type: mime }));
+  }
+  async function loadFFmpeg(onProgress) {
+    if (state.ffmpeg) return state.ffmpeg;
+    if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) throw new Error('FFMPEG_LIB');
+    const ffmpeg = new window.FFmpegWASM.FFmpeg();
+    const base = new URL('vendor/ffmpeg/', location.href).href;
+    onProgress && onProgress('Loading the video engine (about 32 MB, first run only)...');
+    const coreURL = await toBlobURLFor(base + 'ffmpeg-core.js', 'text/javascript');
+    const wasmURL = await toBlobURLFor(base + 'ffmpeg-core.wasm', 'application/wasm');
+    await ffmpeg.load({ coreURL, wasmURL });
+    state.ffmpeg = ffmpeg;
+    return ffmpeg;
+  }
+
+  async function exportClip() {
+    if (state.exporting) return;
+    const clip = currentClip();
+    if (!clip) return;
+    const dur = clip.end - clip.start;
+    if (dur < 1) { showErr('The clip is too short to export.'); return; }
+    if (dur > 62) { showErr('The clip is longer than 60 seconds. Shorten it before export.'); return; }
+    state.exporting = true;
+    stopPreview();
+    clearErr();
+    const btn = $('btn-download');
+    btn.disabled = true; btn.textContent = 'Exporting...';
+    const logEl = $('export-log');
+    logEl.hidden = false; logEl.textContent = '';
+    const log = (m) => { logEl.textContent += (logEl.textContent ? '\n' : '') + m; logEl.scrollTop = logEl.scrollHeight; };
+    try {
+      const ffmpeg = await loadFFmpeg(log);
+      const ext = (state.file.name.match(/\.[a-z0-9]+$/i) || ['.mp4'])[0].toLowerCase();
+      const inName = 'input' + (['.mp4', '.webm', '.mov', '.m4v', '.mkv'].includes(ext) ? ext : '.mp4');
+      log('Copying the video into the cutting engine (stays on this device)...');
+      await ffmpeg.writeFile(inName, new Uint8Array(await state.file.arrayBuffer()));
+      // font for captions
+      try {
+        const fontResp = await fetch('../assets/fonts/Lato-Black.ttf');
+        if (!fontResp.ok) throw new Error('font ' + fontResp.status);
+        try { await ffmpeg.createDir('tmp'); } catch (e) { /* folder may already exist */ }
+        await ffmpeg.writeFile('tmp/Lato-Black.ttf', new Uint8Array(await fontResp.arrayBuffer()));
+      } catch (e) { log('Font not loaded: ' + e.message); }
+      const words = clipWords(clip).map(w => ({ text: w.text, start: w.start, end: w.end }));
+      if (!words.length) throw new Error('NO_CAPTIONS');
+      await ffmpeg.writeFile('captions.ass', buildAss(clip, words));
+      // crop rectangle in source pixels
+      const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+      const target = 9 / 16;
+      let cw, ch, cx, cy;
+      if (vw / vh > target) {
+        ch = vh; cw = vh * target;
+        cx = (vw - cw) * (clip.cropX / 100); cy = 0;
+      } else {
+        cw = vw; ch = vw / target;
+        cx = 0; cy = (vh - ch) * (clip.cropY / 100);
+      }
+      cw = Math.max(2, Math.floor(cw / 2) * 2);
+      ch = Math.max(2, Math.floor(ch / 2) * 2);
+      cx = Math.max(0, Math.min(vw - cw, Math.floor(cx / 2) * 2));
+      cy = Math.max(0, Math.min(vh - ch, Math.floor(cy / 2) * 2));
+      const vf = 'crop=' + cw + ':' + ch + ':' + cx + ':' + cy + ',scale=' + EXPORT_W + ':' + EXPORT_H + ':flags=bicubic,ass=captions.ass:fontsdir=tmp';
+      const args = ['-ss', clip.start.toFixed(3), '-t', dur.toFixed(3), '-i', inName,
+        '-vf', vf, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-movflags', '+faststart', '-y', 'out.mp4'];
+      let lastMsg = '';
+      const onLog = (ev) => { lastMsg = ev && ev.message ? ev.message : ''; };
+      const onProg = (ev) => {
+        if (ev && typeof ev.progress === 'number' && ev.progress > 0) {
+          const p = Math.min(100, ev.progress * 100);
+          log('Exporting: ' + p.toFixed(0) + '% (the engine is single-threaded, so give it a moment)');
+        }
+      };
+      ffmpeg.on('log', onLog);
+      ffmpeg.on('progress', onProg);
+      log('Cutting, cropping to 9:16 and burning the captions...');
+      const code = await ffmpeg.exec(args);
+      ffmpeg.off('log', onLog);
+      ffmpeg.off('progress', onProg);
+      if (code !== 0) {
+        log(lastMsg);
+        throw new Error('FFMPEG_FAILED');
+      }
+      const data = await ffmpeg.readFile('out.mp4');
+      const blob = new Blob([data.buffer], { type: 'video/mp4' });
+      log('Done. Saving short ' + (state.activeClip + 1) + ' (' + (blob.size / (1024 * 1024)).toFixed(1) + ' MB)...');
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = 'apexdaily-short-' + (state.activeClip + 1) + '.mp4';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      // clean up files in the virtual filesystem
+      try { await ffmpeg.deleteFile(inName); await ffmpeg.deleteFile('out.mp4'); await ffmpeg.deleteFile('captions.ass'); } catch (e) {}
+      log('Short saved to your downloads.');
+    } catch (e) {
+      const code = String(e && e.message || e);
+      if (code === 'NO_CAPTIONS') showErr('This clip has no caption words. Move the start or end to include speech.');
+      else if (code === 'FFMPEG_FAILED') showErr('The export failed. The video may use a codec the browser engine cannot read. Try an MP4 (H.264).');
+      else showErr('Could not export: ' + code + '. Reload the page and try again.');
+      log('Export failed: ' + code);
+    } finally {
+      state.exporting = false;
+      btn.disabled = false; btn.textContent = 'Download short (MP4)';
+    }
+  }
+  $('btn-download').addEventListener('click', exportClip);
+  </script>
+</body>
+</html>

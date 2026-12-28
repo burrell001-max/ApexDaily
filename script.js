@@ -1189,23 +1189,67 @@
     });
   }
 
+  function trendingMeta(post) {
+    var meta =
+      '<span class="badge" data-cat="' + escapeHtml(catKey(post.category)) + '">' + escapeHtml(post.category) + "</span> " +
+      escapeHtml(post.readTime);
+    if (typeof post.views === "number") {
+      meta += " &middot; " + post.views.toLocaleString("en-US") + (post.views === 1 ? " read" : " reads");
+    }
+    return meta;
+  }
+
   function fillTrending() {
     var boxes = $$("#trending-list, [data-trending-list]");
     if (!boxes.length) return;
+    // Real most-read list from the ApexDaily backend (last 30 days) when a
+    // backend URL is configured and it has counted views. Otherwise fall back
+    // to the hand-picked list in trending.json.
+    var livePromise = BACKEND
+      ? fetch(BACKEND + "/api/trending?limit=6", { cache: "no-store" })
+          .then(function (response) { if (!response.ok) throw new Error("trending"); return response.json(); })
+          .catch(function () { return null; })
+      : Promise.resolve(null);
     Promise.all([
+      livePromise,
       fetch(BASE + "trending.json", { cache: "no-store" }).then(function (response) {
         if (!response.ok) throw new Error("Could not load trending.json");
         return response.json();
       }),
       loadPosts()
     ]).then(function (results) {
-      var picks = Array.isArray(results[0]) ? results[0] : [];
-      var sorted = splitPosts(results[1]).sorted;
+      var live = results[0];
+      var picks = Array.isArray(results[1]) ? results[1] : [];
+      var sorted = splitPosts(results[2]).sorted;
       var bySlug = {};
       sorted.forEach(function (post) { bySlug[post.slug] = post; });
-      var posts = picks
-        .map(function (slug) { return typeof slug === "string" ? bySlug[slug] : null; })
-        .filter(Boolean);
+      var liveItems = live && Array.isArray(live.items) ? live.items : [];
+      var posts;
+      if (liveItems.length > 0) {
+        posts = liveItems
+          .map(function (item) {
+            var post = bySlug[item.slug];
+            if (!post) return null;
+            return {
+              slug: post.slug,
+              title: post.title,
+              category: post.category,
+              readTime: post.readTime,
+              file: post.file,
+              views: typeof item.views === "number" ? item.views : undefined,
+            };
+          })
+          .filter(Boolean);
+      } else {
+        posts = picks
+          .map(function (slug) { return typeof slug === "string" ? bySlug[slug] : null; })
+          .filter(Boolean);
+      }
+      if (liveItems.length > 0) {
+        $$("[data-trending-sub]").forEach(function (el) {
+          el.textContent = "Most-read guides on ApexDaily in the last 30 days. Counted from real page reads.";
+        });
+      }
       boxes.forEach(function (box) {
         if (box.id === "trending-list") {
           box.innerHTML = posts.length
@@ -1216,7 +1260,7 @@
                     '<span class="trending-rank" aria-hidden="true">' + (index + 1) + "</span>" +
                     '<div class="trending-body">' +
                     '<a class="trending-title" href="' + escapeHtml(postHref(post)) + '">' + escapeHtml(post.title) + "</a>" +
-                    '<span class="trending-meta"><span class="badge" data-cat="' + escapeHtml(catKey(post.category)) + '">' + escapeHtml(post.category) + "</span> " + escapeHtml(post.readTime) + "</span>" +
+                    '<span class="trending-meta">' + trendingMeta(post) + "</span>" +
                     "</div>" +
                     "</li>"
                   );
@@ -1228,7 +1272,9 @@
             .map(function (post) {
               return (
                 '<li><a href="' + escapeHtml(postHref(post)) + '">' + escapeHtml(post.title) + "</a><span>" +
-                escapeHtml(post.category) + " &middot; " + escapeHtml(post.readTime) + "</span></li>"
+                escapeHtml(post.category) + " &middot; " + escapeHtml(post.readTime) +
+                (typeof post.views === "number" ? " &middot; " + post.views.toLocaleString("en-US") + (post.views === 1 ? " read" : " reads") : "") +
+                "</span></li>"
               );
             })
             .join("");
@@ -1246,7 +1292,68 @@
     });
   }
 
+  /* ---------- Phase 2: live counters, guide view beacon, community links ---------- */
+
+  var BACKEND = (typeof window !== "undefined" && typeof window.APEX_BACKEND_URL === "string" ? window.APEX_BACKEND_URL : "").replace(/\/+$/, "");
+
+  function initViewBeacon() {
+    if (!BACKEND) return;
+    var match = /^\/posts\/([a-z0-9-]+)\.html$/i.exec(window.location.pathname);
+    var slug = match ? match[1] : "";
+    if (!slug && /post\.html$/i.test(window.location.pathname)) {
+      slug = new URLSearchParams(window.location.search).get("slug") || "";
+    }
+    if (!slug) return;
+    try {
+      fetch(BACKEND + "/api/views", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ slug: slug }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (error) {
+      /* Counting must never break the page. */
+    }
+  }
+
+  function initLiveStats() {
+    if (!BACKEND) return;
+    var boxes = $$("[data-live-stats]");
+    if (!boxes.length) return;
+    fetch(BACKEND + "/api/stats/public", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("stats");
+        return response.json();
+      })
+      .then(function (data) {
+        $$("[data-live-counter]").forEach(function (el) {
+          var key = el.getAttribute("data-live-counter");
+          var value = data && typeof data[key] === "number" ? data[key] : null;
+          if (value === null) return;
+          el.textContent = value.toLocaleString("en-US");
+        });
+        boxes.forEach(function (box) { box.hidden = false; });
+      })
+      .catch(function () {
+        /* Keep the block hidden. Never show made-up numbers. */
+      });
+  }
+
+  function initCommunityLinks() {
+    if (!BACKEND) return;
+    $$("[data-community-link]").forEach(function (link) {
+      link.setAttribute("href", BACKEND + "/community");
+      link.hidden = false;
+    });
+    $$("[data-community-fallback]").forEach(function (el) { el.hidden = true; });
+    $$("[data-community-link-wrap]").forEach(function (el) { el.hidden = false; });
+  }
+
   initShareBlocks();
   initCopyLinks();
   fillTrending();
+  initViewBeacon();
+  initLiveStats();
+  initCommunityLinks();
 })();

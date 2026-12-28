@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager: loaded by consent.js only when the visitor's consent allows it. -->
+<script src="../consent.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facebook Page Auto Post: Schedule Posts and Let AI Write Daily | ApexDaily Blog</title>
+  <meta name="description" content="Write a Facebook Page post once and publish it now or schedule it up to 6 months ahead. Let AI draft daily posts for your Page. Free account, official Facebook Login.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <link rel="canonical" href="https://apexdaily.work/tools/facebook-auto-post.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261228b">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ApexDaily Blog">
+  <meta property="og:title" content="Facebook Page Auto Post: schedule posts and let AI write daily | ApexDaily Blog">
+  <meta property="og:description" content="Write a Facebook Page post once and publish it now or schedule it up to 6 months ahead. Let AI draft daily posts for your Page. Free account, official Facebook Login.">
+  <meta property="og:url" content="https://apexdaily.work/tools/facebook-auto-post.html">
+  <meta property="og:image" content="https://apexdaily.work/assets/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ApexDaily Blog gold Apex Warrior emblem">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Facebook Page Auto Post: schedule posts and let AI write daily | ApexDaily Blog">
+  <meta name="twitter:description" content="Write a Facebook Page post once and publish it now or schedule it up to 6 months ahead. Let AI draft daily posts for your Page. Free account, official Facebook Login.">
+  <meta name="twitter:image" content="https://apexdaily.work/assets/logo.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667"
+     crossorigin="anonymous"></script>
+<style>
+  /* Facebook Page Auto Post — page-only styles, built on the site tokens. */
+  .fb-hero{background:var(--bg-soft); border:2px solid var(--gold-border); border-radius:26px; box-shadow:0 6px 0 var(--gold-shadow); padding:clamp(20px,3vw,34px); margin:8px 0 22px;}
+  .fb-hero h1{margin:8px 0 10px; font-size:clamp(2rem,4.6vw,3rem); font-weight:900; letter-spacing:-.03em; line-height:1.06;}
+  .fb-hero p{margin:0 0 16px; color:var(--muted); font-size:1.04rem; max-width:64ch;}
+  .fb-badges{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0; list-style:none;}
+  .fb-badges li{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border:2px solid var(--gold-border); border-radius:999px; background:#fff; font-size:.84rem; font-weight:800;}
+  .fb-badges li::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold-2);}
+  .fb-badges li.sent::before{background:#2f9d63;}
+  .fb-hero-cta{display:flex; flex-wrap:wrap; align-items:center; gap:12px;}
+  .fb-note{font-size:.84rem; font-weight:700; color:var(--muted); margin:10px 0 0;}
+  .fb-msg{margin:14px 0 0; padding:12px 14px; border:2px solid var(--gold-border); border-radius:14px; background:#fff8dc; font-weight:800; color:var(--ink);}
+  .fb-msg[hidden]{display:none;}
+  .fb-msg.err{background:#ffe2ee; border-color:#f7bbd5; color:#9c1f53;}
+  .fb-msg.ok{background:#def5e6; border-color:#a9dfbe; color:#125c34;}
+  .fb-card{margin:18px 0; padding:clamp(16px,2.6vw,24px); background:#fff; border:2px solid var(--gold-border); border-radius:22px; box-shadow:0 5px 0 var(--gold-shadow);}
+  .fb-card h2{margin:0 0 10px; font-size:1.1rem; font-weight:900;}
+  .fb-card h3{margin:16px 0 8px; font-size:.82rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep);}
+  .fb-card h3:first-child{margin-top:0;}
+  .fb-hidden{display:none !important;}
+  .fb-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
+  .fb-tab{padding:9px 16px; border:2px solid var(--gold-border); border-radius:999px; background:#fffdf6; font-weight:800; font-size:.86rem; cursor:pointer; color:var(--ink);}
+  .fb-tab[aria-selected="true"]{background:var(--gold-2); border-color:var(--gold-edge);}
+  .fb-grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;}
+  .fb-grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px;}
+  .fb-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center;}
+  .fb-actions .btn{padding:11px 18px; font-size:.88rem; min-width:0;}
+  .fb-actions .btn-danger{background:#e0304a; color:#fff;}
+  .fb-pages{display:flex; flex-direction:column; gap:10px;}
+  .fb-page{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:#fffdf6; border:2px solid var(--line); border-radius:16px;}
+  .fb-page.is-active{border-color:var(--gold-2); background:#fff7d6;}
+  .fb-page-info{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .fb-page-name{font-weight:900; font-size:.96rem; overflow-wrap:anywhere;}
+  .fb-page-meta{font-size:.78rem; font-weight:700; color:var(--muted);}
+  .fb-page-actions{display:flex; gap:8px; flex-wrap:wrap;}
+  .fb-mini{padding:7px 12px; border:2px solid var(--gold-border); border-radius:10px; background:#fff; color:var(--ink); font-size:.8rem; font-weight:800; cursor:pointer;}
+  .fb-mini:hover{border-color:var(--gold-2);}
+  .fb-mini.danger{color:#9c1f53; border-color:#f7bbd5;}
+  .fb-warn{padding:12px 14px; border:2px solid #f0c36d; background:#fff3d6; border-radius:14px; font-weight:800; color:#7a4b00; margin:10px 0;}
+  .fb-post{border:2px solid var(--line); background:#fffdf6; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;}
+  .fb-post-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:.78rem; font-weight:800; color:var(--muted);}
+  .fb-pill{padding:3px 9px; border-radius:999px; background:#fff; border:1px solid var(--line-strong); font-size:.72rem; font-weight:900; text-transform:uppercase; letter-spacing:.06em;}
+  .fb-pill.published{background:#def5e6; border-color:#a9dfbe; color:#125c34;}
+  .fb-pill.failed{background:#ffe2ee; border-color:#f7bbd5; color:#9c1f53;}
+  .fb-pill.scheduled{background:#fff3d6; border-color:#f0c36d; color:#7a4b00;}
+  .fb-pill.draft{background:#eef1f5; color:#3b3527;}
+  .fb-post-text{font-size:.92rem; font-weight:600; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere;}
+  .fb-post-err{font-size:.84rem; font-weight:800; color:#9c1f53;}
+  .fb-post-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;}
+  .fb-list{display:flex; flex-direction:column; gap:10px; margin-top:10px;}
+  .fb-empty{font-size:.88rem; font-weight:700; color:var(--muted);}
+  .fb-counter{display:inline-flex; align-items:center; gap:6px;}
+  .fb-upload{font-size:.82rem; font-weight:700; color:var(--muted); margin:6px 0 0;}
+  .fb-steps{margin:8px 0 0; padding-left:1.2em; font-size:.88rem; font-weight:700; color:var(--ink-2); line-height:1.6;}
+  @media (max-width:600px){ .fb-card{ padding:14px; } }
+</style>
+</head>
+<body data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-pill">
+      <a class="brand" href="../index.html" aria-label="ApexDaily home">
+        <img class="brand-logo" src="../assets/logo.png" width="40" height="40" alt="">
+        <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../community.html"><span data-i18n="nav.community">Community</span></a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-toggle" id="tools-toggle" aria-expanded="false" aria-controls="tools-menu" aria-current="page">
+            <span data-i18n="nav.tools">
+</span>            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-drop-menu" id="tools-menu" hidden>
+            <li><a href="../tools/index.html"><span data-i18n="tools.all">All tools</span></a></li>
+            <li><a href="../tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription">Subscription cost calculator</span></a></li>
+            <li><a href="../tools/grocery-budget-planner.html"><span data-i18n="tools.grocery">Grocery budget planner</span></a></li>
+            <li><a href="../tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a></li>
+            <li><a href="../tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a></li>
+            <li><a href="../tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a></li>
+            <li><a href="../tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a></li>
+            <li><a href="../tools/facebook-auto-post.html" aria-current="page"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a></li>
+          </ul>
+        </div>
+        <a href="../index.html#posts"><span data-i18n="nav.guides">Guides</span></a>
+        <a href="../index.html?category=All#posts"><span data-i18n="nav.blog">Blog</span></a>
+        <a href="../index.html#faq"><span data-i18n="nav.faq">FAQ</span></a>
+
+        <div class="nav-dropdown">
+
+          <button type="button" class="nav-drop-toggle" id="site-toggle" aria-expanded="false" aria-controls="site-menu">
+
+            <span data-i18n="nav.more">More</span>
+
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </button>
+
+          <ul class="nav-drop-menu" id="site-menu" hidden>
+
+            <li><a href="../about.html"><span data-i18n="nav.about">About</span></a></li>
+
+            <li><a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a></li>
+
+            <li><a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a></li>
+
+            <li><a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a></li>
+
+          </ul>
+
+        </div>
+
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" id="lang-switch">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
+            <span class="lang-code" id="lang-code">EN</span>
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden></ul>
+        </div>
+        <span class="badge-free"><span class="check-badge" aria-hidden="true"></span><span data-i18n="nav.free">Free</span></span>
+        <a class="nav-subscribe" href="../subscribe.html"><span data-i18n="nav.subscribe">Subscribe</span></a>
+        <a class="btn-start" href="../index.html#posts"><span data-i18n="nav.start">Start reading</span></a>
+        <button type="button" class="hamburger" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="nav-overlay"></div>
+  <nav class="drawer" id="nav-drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title" data-i18n="nav.menu">Menu</span>
+      <button type="button" class="drawer-close" id="nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-lang">
+      <button type="button" class="drawer-lang-toggle" id="drawer-lang-toggle" aria-expanded="false" aria-controls="drawer-lang-list">
+        <span data-i18n="nav.language">Language</span>
+        <span class="drawer-lang-current" id="drawer-lang-current">English</span>
+        <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="drawer-lang-list" id="drawer-lang-list" role="group" aria-label="Language" hidden></div>
+    </div>
+    <div class="drawer-nav">
+      <a href="../index.html"><span data-i18n="nav.home">Home</span></a>
+      <a href="../community.html"><span data-i18n="nav.community">Community</span></a>
+      <div class="drawer-group">
+        <button type="button" class="drawer-group-toggle" id="tools-drawer-toggle" aria-expanded="true" aria-controls="tools-drawer-list" aria-current="page">
+          <span data-i18n="nav.tools">Tools</span>
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="drawer-group-list" id="tools-drawer-list">
+          <a href="../tools/index.html"><span data-i18n="tools.all">All tools</span></a>
+          <a href="../tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription">Subscription cost calculator</span></a>
+          <a href="../tools/grocery-budget-planner.html"><span data-i18n="tools.grocery">Grocery budget planner</span></a>
+          <a href="../tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a>
+          <a href="../tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a>
+          <a href="../tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a>
+          <a href="../tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a>
+          <a href="../tools/facebook-auto-post.html" aria-current="page"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a>
+        </div>
+      </div>
+      <a href="../index.html#posts"><span data-i18n="nav.guides">Guides</span></a>
+      <a href="../index.html?category=All#posts"><span data-i18n="nav.blog">Blog</span></a>
+      <a href="../index.html#faq"><span data-i18n="nav.faq">FAQ</span></a>
+      <a href="../about.html"><span data-i18n="nav.about">About</span></a>
+      <a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a>
+      <a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a>
+      <a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a>
+    </div>
+    <div class="drawer-actions">
+      <span class="badge-free"><span class="check-badge" aria-hidden="true"></span><span data-i18n="nav.free">Free</span></span>
+      <a class="drawer-subscribe" href="../subscribe.html"><span data-i18n="nav.subscribe">Subscribe</span></a>
+      <a class="btn-start" href="../index.html#posts"><span data-i18n="nav.start">Start reading</span></a>
+    </div>
+    <p class="drawer-note">ApexDaily &middot; apexdaily.work<br>Short reads for a sharper day.</p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-shell">
+      <section class="fb-hero" aria-labelledby="fb-title">
+        <p class="eyebrow">Free tool</p>
+        <h1 id="fb-title">Your Page posts on its own</h1>
+        <p>Write a post once and publish it now, or schedule it up to 6 months ahead. Turn on the AI writer and it drafts a daily post about your topic at the time you pick. Drafts wait for your approval unless you switch on auto-publish.</p>
+        <ul class="fb-badges">
+          <li>4 post types</li>
+          <li>6 months ahead</li>
+          <li class="sent fb-counter" id="fb-sent-wrap" hidden>Posts sent: <b id="fb-sent-count">0</b></li>
+        </ul>
+        <div class="fb-hero-cta">
+          <a class="btn btn-gold" id="fb-open" href="#auto-post">Open Auto Post</a>
+          <a class="btn btn-white" href="#fb-how">How it works</a>
+        </div>
+        <p class="fb-note">You connect your Page through official Facebook Login. We never ask for your Facebook password.</p>
+      </section>
+
+      <section id="auto-post" aria-labelledby="app-title">
+        <h2 id="app-title" class="fb-hidden">Facebook Page Auto Post</h2>
+
+        <div class="fb-card" id="fb-config-card" hidden>
+          <h2>Setup needed</h2>
+          <p class="fb-note">The backend for this tool is not connected yet. The site owner must deploy the Cloudflare Worker in <code>backend/</code> and paste its URL into <code>apexdaily-config.js</code> as <code>APEX_FB_API_URL</code>. See <code>backend/README.md</code> for the steps and costs.</p>
+        </div>
+
+        <div class="fb-card" id="fb-auth-card" hidden>
+          <div class="fb-tabs" role="tablist">
+            <button type="button" class="fb-tab" id="tab-login" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="fb-tab" id="tab-register" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <label class="tool-field" for="fb-email">Email
+            <input type="email" id="fb-email" autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="tool-field" for="fb-password" style="margin-top:10px">Password (8 characters or more)
+            <input type="password" id="fb-password" autocomplete="current-password" minlength="8">
+          </label>
+          <div class="fb-actions">
+            <button type="button" class="btn btn-gold" id="fb-auth-submit">Sign in</button>
+          </div>
+          <div class="fb-msg" id="fb-auth-msg" role="status" hidden></div>
+          <p class="fb-note">No payment card. Accounts exist only to store your Page connection, posts and schedule on our server. You can delete your account and data at any time.</p>
+        </div>
+
+        <div id="fb-dashboard" hidden>
+          <div class="fb-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+              <p class="fb-note" style="margin:0">Signed in as <b id="fb-user-email"></b></p>
+              <div class="fb-actions" style="margin:0">
+                <button type="button" class="fb-mini" id="fb-logout">Sign out</button>
+                <button type="button" class="fb-mini danger" id="fb-delete-account">Delete account and data</button>
+              </div>
+            </div>
+            <div class="fb-msg" id="fb-app-msg" role="status" hidden></div>
+            <div id="fb-reconnect-box" hidden></div>
+            <p class="fb-note" id="fb-usage"></p>
+          </div>
+
+          <div class="fb-card">
+            <h2>1. Connect your Facebook Page</h2>
+            <div class="fb-pages" id="fb-pages-list"></div>
+            <div class="fb-actions">
+              <button type="button" class="btn btn-gold" id="fb-connect-fb">Connect Facebook</button>
+              <button type="button" class="btn btn-white" id="fb-show-fb-pages" hidden>Choose a Page</button>
+            </div>
+            <div class="fb-list" id="fb-fb-pages"></div>
+            <p class="fb-note" id="fb-fb-status"></p>
+          </div>
+
+          <div class="fb-card">
+            <h2>2. Write a post</h2>
+            <div class="fb-grid-2">
+              <label class="tool-field" for="fb-page-select">Page
+                <select id="fb-page-select"></select>
+              </label>
+              <label class="tool-field" for="fb-type">Post type
+                <select id="fb-type">
+                  <option value="text">Text</option>
+                  <option value="photo">Photo</option>
+                  <option value="video">Video</option>
+                  <option value="link">Link</option>
+                </select>
+              </label>
+            </div>
+            <label class="tool-field" for="fb-text" style="margin-top:12px">Post text
+              <textarea id="fb-text" rows="5" maxlength="5000" placeholder="Write your post..."></textarea>
+            </label>
+            <label class="tool-field" id="fb-link-wrap" for="fb-link" style="margin-top:10px" hidden>Link (starts with https://)
+              <input type="url" id="fb-link" placeholder="https://apexdaily.work/">
+            </label>
+            <label class="tool-field" id="fb-file-wrap" for="fb-file" style="margin-top:10px" hidden>Photo or video file
+              <input type="file" id="fb-file">
+            </label>
+            <p class="fb-upload" id="fb-upload-status" hidden></p>
+            <label class="tool-field" for="fb-when" style="margin-top:10px">Schedule date and time (your local time)
+              <input type="datetime-local" id="fb-when">
+            </label>
+            <div class="fb-actions">
+              <button type="button" class="btn btn-gold" id="fb-post-now">Post now</button>
+              <button type="button" class="btn btn-gold" id="fb-schedule">Schedule</button>
+              <button type="button" class="btn btn-white" id="fb-save-draft">Save as draft</button>
+              <button type="button" class="btn btn-white" id="fb-save-edit" hidden>Save changes</button>
+              <button type="button" class="fb-mini" id="fb-cancel-edit" hidden>Cancel edit</button>
+            </div>
+            <p class="fb-note" id="fb-edit-note" hidden></p>
+          </div>
+
+          <div class="fb-card">
+            <h2>3. AI writer (Gemini)</h2>
+            <p class="fb-note" style="margin-top:0">Set a topic, tone, language and time. The AI writes one draft each day. Drafts wait for your approval unless auto-publish is on.</p>
+            <div class="fb-grid-2" style="margin-top:10px">
+              <label class="tool-field" for="ai-topic">Topic
+                <input type="text" id="ai-topic" maxlength="300" placeholder="Simple money tips for busy people">
+              </label>
+              <label class="tool-field" for="ai-tone">Tone
+                <select id="ai-tone">
+                  <option value="friendly">Friendly</option>
+                  <option value="professional">Professional</option>
+                  <option value="funny">Funny</option>
+                  <option value="inspiring">Inspiring</option>
+                  <option value="simple">Simple</option>
+                  <option value="bold">Bold</option>
+                </select>
+              </label>
+              <label class="tool-field" for="ai-language">Language
+                <input type="text" id="ai-language" maxlength="40" value="English">
+              </label>
+              <label class="tool-field" for="ai-time">Time of day
+                <input type="time" id="ai-time" value="09:00">
+              </label>
+            </div>
+            <div class="fb-actions" style="gap:16px">
+              <label class="tool-check" for="ai-enabled"><input type="checkbox" id="ai-enabled"> Write a daily draft</label>
+              <label class="tool-check" for="ai-auto"><input type="checkbox" id="ai-auto"> Auto-publish without approval</label>
+            </div>
+            <div class="fb-actions">
+              <button type="button" class="btn btn-gold" id="ai-save">Save AI settings</button>
+              <button type="button" class="btn btn-white" id="ai-draft-now">Write a draft now</button>
+            </div>
+            <div class="fb-msg" id="ai-msg" role="status" hidden></div>
+          </div>
+
+          <div class="fb-card">
+            <h2>4. Queue and history</h2>
+            <h3>Queue (drafts and scheduled)</h3>
+            <div class="fb-list" id="fb-queue"></div>
+            <h3>History (sent and failed)</h3>
+            <div class="fb-list" id="fb-history"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose" id="fb-how" aria-labelledby="fb-how-title" style="margin-top:26px">
+        <h2 id="fb-how-title">How Facebook Page Auto Post works</h2>
+        <p>You sign in with an email and password on ApexDaily. Then you press <strong>Connect Facebook</strong> and approve the official Facebook Login window. Facebook gives our app a Page token with three permissions: <code>pages_show_list</code>, <code>pages_read_engagement</code> and <code>pages_manage_posts</code>. We never see or store your Facebook password.</p>
+        <p>Access tokens are encrypted on our server with a secret key that never leaves the server. Your posts, schedule and AI settings are stored in a Cloudflare D1 database. Photos and videos are stored in Cloudflare R2 and deleted when you delete the post or your account.</p>
+        <h3>Limits</h3>
+        <ul>
+          <li>Up to 3 connected Pages per account.</li>
+          <li>Up to 10 posts per day and 150 posts per month per account.</li>
+          <li>Up to 5 AI drafts per day per account.</li>
+          <li>Photos up to 10 MB, videos up to 50 MB, post text up to 5,000 characters.</li>
+          <li>Schedule up to 183 days (about 6 months) ahead.</li>
+        </ul>
+        <h3>Your data</h3>
+        <p>You can disconnect a Page at any time. You can delete your account and all data from the dashboard, or read the <a href="../data-deletion.html">data deletion instructions</a>. Read the <a href="../privacy.html">Privacy Policy</a> and <a href="../terms.html">Terms of Use</a>.</p>
+        <div class="tool-cta">
+          <a class="btn btn-white" href="index.html">All free tools</a>
+          <a class="btn btn-white" href="../data-deletion.html">Data deletion</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="../index.html" aria-label="ApexDaily home">
+            <img src="../assets/logo.png" width="44" height="44" alt="">
+            <span class="brand-word"><span class="brand-apex">Apex</span><span class="brand-daily">Daily</span></span>
+          </a>
+          <p class="footer-desc">Short, practical guides on productivity, money, technology, health and everyday life. Real steps, plain words, no filler.</p>
+          <div class="footer-cta">
+            <a class="btn btn-gold btn-sm" href="../index.html#posts"><span data-i18n="footer.readlatest">Read the latest</span></a>
+            <a class="footer-text-link" href="../about.html"><span data-i18n="footer.aboutlink">About ApexDaily</span></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Topics">
+          <h2 class="footer-heading" data-i18n="footer.topics">Topics</h2>
+          <ul class="footer-list" id="footer-topics">
+            <li><a href="../index.html#topics"><span data-i18n="footer.alltopics">All topics</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular reads">
+          <h2 class="footer-heading" data-i18n="footer.popular">Popular reads</h2>
+          <ul class="footer-list" id="footer-popular">
+            <li><a href="../index.html#posts"><span data-i18n="footer.latest">Latest posts</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Free tools">
+          <h2 class="footer-heading" data-i18n="footer.tools">Free tools</h2>
+          <ul class="footer-list" id="footer-tools">
+            <li><a href="../tools/index.html"><span data-i18n="tools.all">All tools</span></a></li>
+            <li><a href="../tools/subscription-cost-calculator.html"><span data-i18n="tools.subscription">Subscription cost calculator</span></a></li>
+            <li><a href="../tools/grocery-budget-planner.html"><span data-i18n="tools.grocery">Grocery budget planner</span></a></li>
+            <li><a href="../tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a></li>
+            <li><a href="../tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a></li>
+            <li><a href="../tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a></li>
+            <li><a href="../tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a></li>
+            <li><a href="../tools/facebook-auto-post.html"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="ApexDaily">
+          <h2 class="footer-heading" data-i18n="footer.apexdaily">ApexDaily</h2>
+          <ul class="footer-list">
+            <li><a href="../about.html"><span data-i18n="nav.about">About</span></a></li>
+            <li><a href="../community.html"><span data-i18n="nav.community">Community</span></a></li>
+            <li><a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a></li>
+            <li><a href="../subscribe.html">Subscribe</a></li>
+            <li><a href="../how-it-works.html">How it works</a></li>
+            <li><a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a></li>
+            <li><a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a></li>
+            <li><a href="../data-deletion.html">Data deletion</a></li>
+            <li><a href="../index.html#posts"><span data-i18n="footer.allarticles">All articles</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ApexDaily &middot; apexdaily.work</p>
+        <nav class="footer-nav" aria-label="Legal">
+          <a href="../privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a>
+          <a href="../terms.html"><span data-i18n="nav.terms">Terms of Use</span></a>
+          <a href="../contact.html"><span data-i18n="nav.contact">Contact</span></a>
+          <a href="../sitemap.html"><span data-i18n="footer.sitemap">Sitemap</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261228b" defer></script>
+  <script src="../apexdaily-config.js"></script>
+  <script type="module">
+  const API = (window.APEX_FB_API_URL || '').replace(/\/+$/, '');
+  const TOKEN_KEY = 'apex-fb-token';
+  const $ = (id) => document.getElementById(id);
+  const state = { token: localStorage.getItem(TOKEN_KEY) || '', me: null, pages: [], fbPages: [], editing: null, media: null, authMode: 'login', poll: null };
+
+  function msg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'fb-msg' + (kind ? ' ' + kind : '');
+    el.hidden = !text;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function fmtDate(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString(); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function toLocalInput(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes()); }
+
+  async function api(path, opts = {}) {
+    const headers = Object.assign({}, opts.headers || {});
+    if (opts.body && !(opts.body instanceof Blob) && !(opts.body instanceof ArrayBuffer) && !(opts.body instanceof Uint8Array) && !(opts.body instanceof File)) {
+      headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(opts.body);
+    }
+    if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
+    const res = await fetch(API + path, { method: opts.method || 'GET', headers, body: opts.body });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      const err = new Error(data.error || ('Request failed (' + res.status + ')'));
+      err.code = data.code || '';
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  /* ---------- boot ---------- */
+  if (!API) {
+    $('fb-config-card').hidden = false;
+  } else {
+    const params = new URLSearchParams(location.search);
+    const fb = params.get('fb');
+    if (fb) {
+      history.replaceState(null, '', location.pathname);
+      setTimeout(() => {
+        if (fb === 'connected') msg($('fb-app-msg'), 'Facebook connected. Press "Choose a Page" to add your Page.', 'ok');
+        else if (fb === 'denied') msg($('fb-app-msg'), 'Facebook login was cancelled. Nothing changed.', 'err');
+        else msg($('fb-app-msg'), 'Facebook login did not finish. Try again.', 'err');
+      }, 0);
+    }
+    if (state.token) refresh(); else showAuth();
+  }
+
+  function showAuth() {
+    $('fb-auth-card').hidden = false;
+    $('fb-dashboard').hidden = true;
+    $('fb-sent-wrap').hidden = true;
+  }
+
+  async function refresh() {
+    try {
+      const data = await api('/api/me');
+      state.me = data;
+      state.pages = data.pages || [];
+      renderDashboard();
+    } catch (e) {
+      if (e.status === 401) { state.token = ''; localStorage.removeItem(TOKEN_KEY); showAuth(); }
+      else msg($('fb-app-msg'), e.message, 'err');
+    }
+  }
+
+  /* ---------- auth ---------- */
+  $('tab-login').addEventListener('click', () => setAuthMode('login'));
+  $('tab-register').addEventListener('click', () => setAuthMode('register'));
+  function setAuthMode(mode) {
+    state.authMode = mode;
+    $('tab-login').setAttribute('aria-selected', mode === 'login' ? 'true' : 'false');
+    $('tab-register').setAttribute('aria-selected', mode === 'register' ? 'true' : 'false');
+    $('fb-auth-submit').textContent = mode === 'login' ? 'Sign in' : 'Create account';
+    msg($('fb-auth-msg'), '');
+  }
+  $('fb-auth-submit').addEventListener('click', async () => {
+    const email = $('fb-email').value.trim();
+    const password = $('fb-password').value;
+    if (!email || !password) { msg($('fb-auth-msg'), 'Enter your email and password.', 'err'); return; }
+    $('fb-auth-submit').disabled = true;
+    try {
+      const data = await api(state.authMode === 'login' ? '/api/auth/login' : '/api/auth/register', { method: 'POST', body: { email, password } });
+      state.token = data.token;
+      localStorage.setItem(TOKEN_KEY, data.token);
+      $('fb-password').value = '';
+      msg($('fb-auth-msg'), '');
+      await refresh();
+      const pending = $('fb-app-msg').textContent;
+      if (pending && !pending.includes('cancelled')) msg($('fb-app-msg'), pending, 'ok');
+    } catch (e) {
+      msg($('fb-auth-msg'), e.message, 'err');
+    } finally { $('fb-auth-submit').disabled = false; }
+  });
+  $('fb-logout').addEventListener('click', async () => {
+    try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+    state.token = ''; localStorage.removeItem(TOKEN_KEY);
+    showAuth();
+  });
+
+  /* ---------- dashboard ---------- */
+  function renderDashboard() {
+    $('fb-auth-card').hidden = true;
+    $('fb-dashboard').hidden = false;
+    $('fb-user-email').textContent = state.me.user.email;
+    // "Posts sent" shows only a real number from the server.
+    const sent = state.me.stats && typeof state.me.stats.posts_sent === 'number' ? state.me.stats.posts_sent : null;
+    if (sent !== null) { $('fb-sent-count').textContent = String(sent); $('fb-sent-wrap').hidden = false; }
+    else $('fb-sent-wrap').hidden = true;
+    const lim = state.me.limits, use = state.me.usage;
+    $('fb-usage').textContent = 'Usage today: ' + use.posts_today + '/' + lim.posts_per_day + ' posts, ' + use.ai_drafts_today + '/' + lim.ai_drafts_per_day + ' AI drafts. This month: ' + use.posts_this_month + '/' + lim.posts_per_month + ' posts.';
+    renderPages();
+    renderReconnect();
+    syncComposer();
+    loadQueue();
+    loadAiSettings();
+    if (state.poll) clearInterval(state.poll);
+    state.poll = setInterval(() => { if (!document.hidden && state.token) { loadQueue(); refreshQuiet(); } }, 45000);
+  }
+  async function refreshQuiet() {
+    try {
+      const data = await api('/api/me');
+      state.me = data; state.pages = data.pages || [];
+      const sent = data.stats && typeof data.stats.posts_sent === 'number' ? data.stats.posts_sent : null;
+      if (sent !== null) { $('fb-sent-count').textContent = String(sent); $('fb-sent-wrap').hidden = false; }
+      renderPages(); renderReconnect(); syncComposer();
+    } catch (e) {}
+  }
+
+  function renderReconnect() {
+    const box = $('fb-reconnect-box');
+    const broken = state.pages.filter(p => p.needs_reconnect);
+    const expiring = state.pages.filter(p => p.expiring_soon && !p.needs_reconnect);
+    const fbExpired = state.me.user.facebook_connected && state.me.user.facebook_token_expires_at && new Date(state.me.user.facebook_token_expires_at).getTime() < Date.now();
+    let html = '';
+    if (broken.length) html += '<div class="fb-warn">Reconnect needed for: ' + broken.map(p => esc(p.name)).join(', ') + '. Press "Reconnect" on the Page, or connect Facebook again. Scheduled posts for this Page will fail until you do.</div>';
+    if (expiring.length) html += '<div class="fb-warn">The Facebook token for ' + expiring.map(p => esc(p.name)).join(', ') + ' expires within 7 days. Press "Reconnect" to renew it now.</div>';
+    if (fbExpired) html += '<div class="fb-warn">Your Facebook login expired. Press "Connect Facebook" to sign in again and refresh your Pages.</div>';
+    box.innerHTML = html;
+    box.hidden = !html;
+  }
+
+  function renderPages() {
+    const wrap = $('fb-pages-list');
+    if (!state.pages.length) {
+      wrap.innerHTML = '<p class="fb-empty">No Page connected yet. Press "Connect Facebook", then pick your Page.</p>';
+    } else {
+      const cur = $('fb-page-select').value;
+      wrap.innerHTML = state.pages.map(p => {
+        const status = p.needs_reconnect ? 'Needs reconnect' : (p.expiring_soon ? 'Token expires soon' : 'Connected · ' + fmtDate(p.connected_at));
+        return '<div class="fb-page' + (p.id === cur ? ' is-active' : '') + '" data-id="' + esc(p.id) + '">' +
+          '<div class="fb-page-info"><span class="fb-page-name">' + esc(p.name) + '</span><span class="fb-page-meta">' + esc(p.category || 'Facebook Page') + ' · ' + esc(status) + '</span></div>' +
+          '<div class="fb-page-actions">' +
+            '<button type="button" class="fb-mini" data-act="select" data-id="' + esc(p.id) + '">' + (p.id === cur ? 'Selected' : 'Use this Page') + '</button>' +
+            '<button type="button" class="fb-mini" data-act="refresh" data-id="' + esc(p.id) + '">' + (p.needs_reconnect ? 'Reconnect' : 'Refresh token') + '</button>' +
+            '<button type="button" class="fb-mini danger" data-act="disconnect" data-id="' + esc(p.id) + '">Disconnect</button>' +
+          '</div></div>';
+      }).join('');
+      wrap.querySelectorAll('button[data-act]').forEach(b => b.addEventListener('click', () => pageAction(b.dataset.act, b.dataset.id)));
+    }
+    const sel = $('fb-page-select');
+    sel.innerHTML = state.pages.length ? state.pages.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('') : '<option value="">Connect a Page first</option>';
+    if (state.pages.some(p => p.id === state.selectedPage)) sel.value = state.selectedPage;
+    state.selectedPage = sel.value;
+    $('fb-show-fb-pages').hidden = !state.me.user.facebook_connected;
+    $('fb-connect-fb').textContent = state.me.user.facebook_connected ? 'Reconnect Facebook' : 'Connect Facebook';
+  }
+  $('fb-page-select').addEventListener('change', () => {
+    state.selectedPage = $('fb-page-select').value;
+    state.media = null; $('fb-upload-status').hidden = true; $('fb-file').value = '';
+    renderPages();
+    loadAiSettings();
+  });
+
+  async function pageAction(act, id) {
+    try {
+      if (act === 'select') { state.selectedPage = id; renderPages(); loadAiSettings(); return; }
+      if (act === 'disconnect') {
+        if (!confirm('Disconnect this Page? Its scheduled posts, AI settings and media are deleted.')) return;
+        const data = await api('/api/pages/' + id, { method: 'DELETE' });
+        state.pages = data.pages || []; msg($('fb-app-msg'), 'Page disconnected and its data deleted.', 'ok');
+        renderPages(); renderReconnect(); syncComposer();
+        return;
+      }
+      if (act === 'refresh') {
+        const data = await api('/api/pages/' + id + '/refresh', { method: 'POST' });
+        state.pages = data.pages || []; msg($('fb-app-msg'), 'Page token refreshed.', 'ok');
+        renderPages(); renderReconnect(); syncComposer();
+      }
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  }
+
+  $('fb-connect-fb').addEventListener('click', async () => {
+    try {
+      const data = await api('/api/facebook/start', { method: 'POST' });
+      location.href = data.url;
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  });
+  $('fb-show-fb-pages').addEventListener('click', loadFbPages);
+  async function loadFbPages() {
+    msg($('fb-app-msg'), '');
+    $('fb-fb-status').textContent = 'Loading your Facebook Pages...';
+    try {
+      const data = await api('/api/facebook/pages');
+      state.fbPages = data.pages || [];
+      const box = $('fb-fb-pages');
+      box.innerHTML = state.fbPages.length ? state.fbPages.map(p =>
+        '<div class="fb-page"><div class="fb-page-info"><span class="fb-page-name">' + esc(p.name) + '</span><span class="fb-page-meta">' + esc(p.category || 'Facebook Page') + (p.connected ? ' · already connected' : '') + '</span></div>' +
+        '<div class="fb-page-actions"><button type="button" class="fb-mini" data-fb="' + esc(p.fb_page_id) + '"' + (p.connected ? ' disabled' : '') + '>' + (p.connected ? 'Connected' : 'Connect this Page') + '</button></div></div>'
+      ).join('') : '<p class="fb-empty">No Pages found. You must be an admin of the Page on Facebook.</p>';
+      box.querySelectorAll('button[data-fb]').forEach(b => b.addEventListener('click', () => connectPage(b.dataset.fb)));
+      $('fb-fb-status').textContent = 'You can connect up to ' + data.limit + ' Pages.';
+    } catch (e) {
+      $('fb-fb-status').textContent = '';
+      msg($('fb-app-msg'), e.message, 'err');
+      if (e.code === 'FB_RECONNECT') { $('fb-reconnect-box').hidden = false; }
+    }
+  }
+  async function connectPage(fbPageId) {
+    try {
+      const data = await api('/api/pages', { method: 'POST', body: { fb_page_id: fbPageId } });
+      state.pages = data.pages || [];
+      state.selectedPage = state.pages.length ? state.pages[state.pages.length - 1].id : '';
+      msg($('fb-app-msg'), 'Page connected. You can post now.', 'ok');
+      $('fb-fb-pages').innerHTML = '';
+      renderPages(); renderReconnect(); loadAiSettings();
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  }
+
+  /* ---------- account delete ---------- */
+  $('fb-delete-account').addEventListener('click', async () => {
+    if (!confirm('Delete your account, connected Pages, posts, AI settings and media? This cannot be undone.')) return;
+    const typed = prompt('Type DELETE to confirm.');
+    if (typed !== 'DELETE') return;
+    try {
+      await api('/api/account/delete', { method: 'POST', body: { confirm: 'DELETE' } });
+      state.token = ''; localStorage.removeItem(TOKEN_KEY);
+      showAuth();
+      msg($('fb-auth-msg'), 'Your account and all data were deleted.', 'ok');
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  });
+
+  /* ---------- composer ---------- */
+  function syncComposer() {
+    const type = $('fb-type').value;
+    $('fb-link-wrap').hidden = type !== 'link';
+    $('fb-file-wrap').hidden = !(type === 'photo' || type === 'video');
+    const fileInput = $('fb-file');
+    if (type === 'photo') fileInput.accept = 'image/jpeg,image/png,image/webp,image/gif';
+    else if (type === 'video') fileInput.accept = 'video/mp4,video/quicktime,video/webm';
+    else fileInput.removeAttribute('accept');
+    if (type !== 'photo' && type !== 'video') { state.media = null; $('fb-upload-status').hidden = true; }
+    $('fb-save-edit').hidden = !state.editing;
+    $('fb-cancel-edit').hidden = !state.editing;
+    $('fb-post-now').hidden = !!state.editing;
+    $('fb-schedule').hidden = !!state.editing;
+    $('fb-save-draft').hidden = !!state.editing;
+    $('fb-edit-note').hidden = !state.editing;
+    if (state.editing) $('fb-edit-note').textContent = 'Editing post from ' + fmtDate(state.editing.created_at) + '. Change the text, or set a new date and time, then press Save changes.';
+  }
+  $('fb-type').addEventListener('change', syncComposer);
+
+  $('fb-file').addEventListener('change', async () => {
+    const f = $('fb-file').files && $('fb-file').files[0];
+    if (!f) return;
+    const type = $('fb-type').value;
+    const pageId = $('fb-page-select').value;
+    if (!pageId) { msg($('fb-app-msg'), 'Connect and select a Page first.', 'err'); return; }
+    const lim = state.me.limits;
+    const maxMb = type === 'video' ? lim.video_mb : lim.photo_mb;
+    if (f.size > maxMb * 1024 * 1024) { msg($('fb-app-msg'), 'File is too large. Maximum is ' + maxMb + ' MB.', 'err'); $('fb-file').value = ''; return; }
+    const st = $('fb-upload-status');
+    st.hidden = false; st.textContent = 'Uploading ' + f.name + '...';
+    try {
+      const res = await fetch(API + '/api/media?kind=' + (type === 'video' ? 'video' : 'photo') + '&page_id=' + encodeURIComponent(pageId), {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + state.token, 'Content-Type': f.type || 'application/octet-stream' }, body: await f.arrayBuffer()
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Upload failed');
+      state.media = { key: data.key, media_type: data.media_type };
+      st.textContent = 'Uploaded ' + f.name + ' (' + (f.size / (1024 * 1024)).toFixed(1) + ' MB).';
+      msg($('fb-app-msg'), '');
+    } catch (e) {
+      state.media = null; st.textContent = 'Upload failed: ' + e.message;
+      msg($('fb-app-msg'), 'Upload failed: ' + e.message, 'err');
+    }
+  });
+
+  function composerPayload() {
+    const type = $('fb-type').value;
+    const body = {
+      page_id: $('fb-page-select').value,
+      type,
+      text: $('fb-text').value.trim(),
+      link: type === 'link' ? $('fb-link').value.trim() : null,
+    };
+    if (type === 'photo' || type === 'video') {
+      if (state.media) { body.media_key = state.media.key; body.media_type = state.media.media_type; }
+    }
+    return body;
+  }
+  function requirePage() {
+    if (!$('fb-page-select').value) { msg($('fb-app-msg'), 'Connect your Facebook Page first.', 'err'); return false; }
+    return true;
+  }
+  $('fb-post-now').addEventListener('click', async () => {
+    if (!requirePage()) return;
+    if (!confirm('Publish this post to your Facebook Page right now?')) return;
+    const btn = $('fb-post-now'); btn.disabled = true;
+    try {
+      const data = await api('/api/posts', { method: 'POST', body: Object.assign(composerPayload(), { mode: 'now' }) });
+      if (data.post.status === 'published') msg($('fb-app-msg'), 'Published to your Page.', 'ok');
+      else msg($('fb-app-msg'), 'Post failed: ' + (data.post.error || 'unknown error'), 'err');
+      resetComposer();
+      await refreshQuiet(); loadQueue();
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+    finally { btn.disabled = false; }
+  });
+  $('fb-schedule').addEventListener('click', async () => {
+    if (!requirePage()) return;
+    const when = $('fb-when').value;
+    if (!when) { msg($('fb-app-msg'), 'Pick the date and time for the post.', 'err'); return; }
+    const dt = new Date(when);
+    if (isNaN(dt.getTime())) { msg($('fb-app-msg'), 'Pick a valid date and time.', 'err'); return; }
+    try {
+      await api('/api/posts', { method: 'POST', body: Object.assign(composerPayload(), { mode: 'schedule', scheduled_at: dt.toISOString() }) });
+      msg($('fb-app-msg'), 'Scheduled for ' + dt.toLocaleString() + '.', 'ok');
+      resetComposer();
+      await refreshQuiet(); loadQueue();
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  });
+  // Drafts: create through the API with an explicit draft flag.
+  $('fb-save-draft').addEventListener('click', async () => {
+    if (!requirePage()) return;
+    try {
+      const data = await api('/api/posts', { method: 'POST', body: Object.assign(composerPayload(), { mode: 'draft' }) });
+      msg($('fb-app-msg'), 'Saved as a draft.', 'ok');
+      resetComposer(); await refreshQuiet(); loadQueue();
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  });
+  $('fb-save-edit').addEventListener('click', async () => {
+    if (!state.editing) return;
+    const body = composerPayload();
+    delete body.page_id;
+    const when = $('fb-when').value;
+    if (when) {
+      const dt = new Date(when);
+      if (!isNaN(dt.getTime())) body.scheduled_at = dt.toISOString();
+    }
+    try {
+      await api('/api/posts/' + state.editing.id, { method: 'PATCH', body });
+      msg($('fb-app-msg'), 'Post updated.', 'ok');
+      cancelEdit(); loadQueue(); refreshQuiet();
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  });
+  $('fb-cancel-edit').addEventListener('click', cancelEdit);
+  function cancelEdit() { state.editing = null; resetComposer(); }
+  function resetComposer() {
+    $('fb-text').value = ''; $('fb-link').value = ''; $('fb-file').value = '';
+    $('fb-when').value = ''; state.media = null; $('fb-upload-status').hidden = true;
+    $('fb-type').value = 'text'; state.editing = null;
+    syncComposer();
+  }
+
+  /* ---------- queue / history ---------- */
+  async function loadQueue() {
+    try {
+      const [queue, history] = await Promise.all([api('/api/posts?status=queue'), api('/api/posts?status=history')]);
+      renderPosts($('fb-queue'), queue.posts || [], 'queue');
+      renderPosts($('fb-history'), history.posts || [], 'history');
+    } catch (e) { if (e.status !== 401) msg($('fb-app-msg'), e.message, 'err'); }
+  }
+  function renderPosts(el, posts, where) {
+    if (!posts.length) { el.innerHTML = '<p class="fb-empty">' + (where === 'queue' ? 'Nothing waiting. Write a post or turn on the AI writer.' : 'No sent posts yet.') + '</p>'; return; }
+    el.innerHTML = posts.map(p => {
+      const when = p.scheduled_at ? 'Scheduled for ' + fmtDate(p.scheduled_at) : (p.status === 'published' ? 'Sent ' + fmtDate(p.published_at) : 'Created ' + fmtDate(p.created_at));
+      const statusLabel = p.status === 'draft' ? 'Draft' : p.status === 'scheduled' ? 'Scheduled' : p.status === 'publishing' ? 'Sending' : p.status === 'published' ? 'Sent' : 'Failed';
+      return '<div class="fb-post" data-id="' + esc(p.id) + '">' +
+        '<div class="fb-post-head"><span class="fb-pill ' + esc(p.status) + '">' + esc(statusLabel) + '</span><span>' + esc(p.page_name || '') + '</span><span>' + esc(p.type) + '</span>' + (p.source === 'ai' ? '<span>AI</span>' : '') + '<span>' + esc(when) + '</span></div>' +
+        '<div class="fb-post-text">' + esc(p.text || '(no text)') + '</div>' +
+        (p.link ? '<div class="fb-post-text" style="font-size:.82rem">Link: ' + esc(p.link) + '</div>' : '') +
+        (p.error ? '<div class="fb-post-err">Why it failed: ' + esc(p.error) + '</div>' : '') +
+        '<div class="fb-post-actions">' +
+          (p.status === 'draft' || p.status === 'scheduled' || p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' : '') +
+          (p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="retry" data-id="' + esc(p.id) + '">Retry</button>' : '') +
+          (p.status === 'draft' ? '<button type="button" class="fb-mini" data-act="approve" data-id="' + esc(p.id) + '">Approve and send now</button>' : '') +
+          '<button type="button" class="fb-mini danger" data-act="delete" data-id="' + esc(p.id) + '">Delete</button>' +
+        '</div></div>';
+    }).join('');
+    el.querySelectorAll('button[data-act]').forEach(b => b.addEventListener('click', () => postAction(b.dataset.act, b.dataset.id, posts.find(x => x.id === b.dataset.id), where)));
+  }
+  async function postAction(act, id, post) {
+    try {
+      if (act === 'delete') {
+        if (!confirm('Delete this post?')) return;
+        await api('/api/posts/' + id, { method: 'DELETE' });
+        loadQueue(); refreshQuiet();
+        return;
+      }
+      if (act === 'retry') {
+        const data = await api('/api/posts/' + id + '/retry', { method: 'POST' });
+        msg($('fb-app-msg'), data.message || 'Retry queued.', 'ok');
+        loadQueue();
+        return;
+      }
+      if (act === 'approve') {
+        if (!confirm('Send this draft to your Facebook Page now?')) return;
+        await api('/api/posts/' + id, { method: 'PATCH', body: { scheduled_at: new Date().toISOString(), status: 'scheduled' } });
+        msg($('fb-app-msg'), 'The draft will be sent within one minute.', 'ok');
+        loadQueue();
+        return;
+      }
+      if (act === 'edit') {
+        state.editing = post;
+        state.media = null;
+        state.selectedPage = post.page_id; state.pages.forEach(p => { if (p.id === post.page_id) state.selectedPage = p.id; });
+        $('fb-page-select').value = post.page_id;
+        $('fb-type').value = post.type;
+        $('fb-text').value = post.text || '';
+        $('fb-link').value = post.link || '';
+        $('fb-when').value = post.scheduled_at ? toLocalInput(new Date(post.scheduled_at)) : '';
+        $('fb-file').value = '';
+        $('fb-upload-status').hidden = !post.has_media;
+        if (post.has_media) $('fb-upload-status').textContent = 'The existing ' + post.media_type + ' is kept. Upload a new file only if you want to replace it.';
+        syncComposer();
+        $('fb-text').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('fb-text').focus();
+      }
+    } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
+  }
+
+  /* ---------- AI settings ---------- */
+  async function loadAiSettings() {
+    const pageId = $('fb-page-select').value;
+    if (!pageId) return;
+    try {
+      const data = await api('/api/ai?page_id=' + encodeURIComponent(pageId));
+      const s = data.settings;
+      $('ai-topic').value = s.topic || '';
+      $('ai-tone').value = s.tone || 'friendly';
+      $('ai-language').value = s.language || 'English';
+      $('ai-time').value = pad(s.slot_hour) + ':' + pad(s.slot_minute);
+      $('ai-enabled').checked = !!s.enabled;
+      $('ai-auto').checked = !!s.auto_publish;
+    } catch (e) { msg($('ai-msg'), e.message, 'err'); }
+  }
+  function aiPayload() {
+    const [h, m] = ($('ai-time').value || '09:00').split(':').map(Number);
+    return {
+      page_id: $('fb-page-select').value,
+      topic: $('ai-topic').value.trim(),
+      tone: $('ai-tone').value,
+      language: $('ai-language').value.trim() || 'English',
+      slot_hour: isFinite(h) ? h : 9,
+      slot_minute: isFinite(m) ? m : 0,
+      timezone_offset_min: -new Date().getTimezoneOffset(),
+      auto_publish: $('ai-auto').checked,
+      enabled: $('ai-enabled').checked,
+    };
+  }
+  $('ai-save').addEventListener('click', async () => {
+    if (!requirePage()) return;
+    try {
+      await api('/api/ai', { method: 'PUT', body: aiPayload() });
+      msg($('ai-msg'), $('ai-enabled').checked ? 'Saved. The AI will write one draft each day around ' + $('ai-time').value + ' local time.' + ($('ai-auto').checked ? ' Auto-publish is on.' : ' Drafts wait for your approval.') : 'Saved. Daily AI drafts are off.', 'ok');
+    } catch (e) { msg($('ai-msg'), e.message, 'err'); }
+  });
+  $('ai-draft-now').addEventListener('click', async () => {
+    if (!requirePage()) return;
+    const topic = $('ai-topic').value.trim();
+    if (!topic) { msg($('ai-msg'), 'Write the topic first.', 'err'); return; }
+    const btn = $('ai-draft-now'); btn.disabled = true;
+    msg($('ai-msg'), 'Writing a draft with Gemini...');
+    try {
+      const data = await api('/api/ai/draft', { method: 'POST', body: { page_id: $('fb-page-select').value, topic, tone: $('ai-tone').value, language: $('ai-language').value.trim() || 'English' } });
+      msg($('ai-msg'), 'Draft saved to the queue. Edit it, then send it.', 'ok');
+      loadQueue(); refreshQuiet();
+    } catch (e) { msg($('ai-msg'), e.message, 'err'); }
+    finally { btn.disabled = false; }
+  });
+
+  $('fb-open').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('auto-post').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  </script>
+</body>
+</html>

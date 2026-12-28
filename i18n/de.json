@@ -36,5 +36,7 @@
   "consent.link": "Datenschutzerklärung",
   "consent.accept": "Werbung akzeptieren",
   "consent.decline": "Ablehnen, nur nötig",
-  "ad.settings": "Werbe-Einstellungen"
+  "ad.settings": "Werbe-Einstellungen",
+  "tools.shorts": "Shorts-Maker",
+  "tools.autopost": "Automatische Facebook-Seitenbeiträge"
 }

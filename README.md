@@ -17,7 +17,10 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
 | `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form or newsletter. The contact email is `info@apexdaily.work`. |
-| `tools/` | Free browser tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator and emergency fund calculator. Everything runs in the browser; nothing is stored or sent. |
+| `tools/` | Free tools: `index.html` hub plus the subscription cost calculator, grocery budget planner, focus timer, sleep calculator, emergency fund calculator, **Shorts Maker** (`shorts-maker.html`) and **Facebook Page Auto Post** (`facebook-auto-post.html`). Most run fully in the browser with nothing stored or sent. Shorts Maker runs Whisper (Transformers.js) and ffmpeg.wasm (vendored in `tools/vendor/ffmpeg/`) in the browser, so videos are never uploaded. Facebook Page Auto Post uses the Cloudflare Worker in `backend/`. |
+| `data-deletion.html` | Data deletion instructions for Facebook Page Auto Post (linked from the Privacy Policy, Terms, the tool page and the Meta app settings). |
+| `assets/fonts/Lato-Black.ttf` | Caption font burned into exported shorts. |
+| `backend/` | Cloudflare Worker backend for Facebook Page Auto Post: `src/worker.js`, `schema.sql`, `wrangler.toml`, `README.md` (setup), `COSTS.md` (costs before building), `META_APP_REVIEW.md` (step-by-step Meta review help) and `scripts/smoke-test.mjs`. Set the deployed Worker URL in `apexdaily-config.js` as `window.APEX_FB_API_URL`. |
 | `ads.txt` | AdSense `ads.txt` line. Replace the `pub-...` ID with yours if it is different. |
 | `robots.txt`, `sitemap.xml` | SEO files that point to `https://apexdaily.work/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
 | `sitemap.html` | Human-readable sitemap page. The article list is read live from `posts.json`. Linked from the footer of every page. |
@@ -62,6 +65,10 @@ Copy any existing article as before. It already has the Phase 1 blocks, the foot
 `how-it-works.html` explains the free tools and the new social media tools. Those social tools are not live yet; the page says so. Update it when a phase goes live. The footer of every page links to it.
 
 Privacy Policy and Terms of Use were updated for Phase 1: share buttons are plain links and only contact the platform after you click, Copy link stays in your browser, and the Sponsored slot is labelled.
+
+## New tools and tools menu
+
+`scripts/add-new-tools.mjs` adds the Shorts Maker and Facebook Page Auto Post links to the Tools menu, the mobile drawer and the footer of every HTML page. It is safe to run again (existing links are skipped). After adding a tool page, add it to `STATIC` in `scripts/generate-sitemap.mjs`, add its `tools.*` keys to every `i18n/*.json`, then run `node scripts/generate-sitemap.mjs`.
 
 ## Add a new post
 

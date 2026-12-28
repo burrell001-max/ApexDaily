@@ -36,5 +36,7 @@
   "consent.link": "Politique de confidentialité",
   "consent.accept": "Accepter les annonces",
   "consent.decline": "Refuser, strictement nécessaire",
-  "ad.settings": "Paramètres des annonces"
+  "ad.settings": "Paramètres des annonces",
+  "tools.shorts": "Créateur de Shorts",
+  "tools.autopost": "Publication automatique sur page Facebook"
 }

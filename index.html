@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="feed.xml">
-  <link rel="stylesheet" href="./styles.css?v=20261228a">
+  <link rel="stylesheet" href="./styles.css?v=20261228b">
 
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
@@ -105,6 +105,8 @@
             <li><a href="tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a></li>
             <li><a href="tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a></li>
             <li><a href="tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a></li>
+            <li><a href="tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a></li>
+            <li><a href="tools/facebook-auto-post.html"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a></li>
           </ul>
         </div>
         <a href="index.html#posts"><span data-i18n="nav.guides">Guides</span></a>
@@ -249,6 +251,22 @@
       </div>
     </section>
 
+    <!-- ===== Live numbers from the ApexDaily backend (real counts only; hidden until apexdaily-config.js has a backend URL) ===== -->
+    <section class="section live-section" data-live-stats hidden aria-labelledby="live-heading">
+      <div class="wrap">
+        <div class="live-panel">
+          <p class="live-head" id="live-heading">Live on ApexDaily right now</p>
+          <dl class="live-grid">
+            <div class="live-stat"><dt>Guides</dt><dd data-live-counter="guides">&mdash;</dd></div>
+            <div class="live-stat"><dt>Members</dt><dd data-live-counter="members">&mdash;</dd></div>
+            <div class="live-stat"><dt>Community posts</dt><dd data-live-counter="posts">&mdash;</dd></div>
+            <div class="live-stat"><dt>Guide reads counted</dt><dd data-live-counter="pageViews">&mdash;</dd></div>
+          </dl>
+          <p class="live-note">Real counts from the ApexDaily community database. <a data-community-link href="#" hidden>Open the community board</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 4. Feature spotlight (latest article + topic hub) ===== -->
     <section class="section spotlight" aria-labelledby="featured-heading">
       <div class="wrap">
@@ -331,10 +349,10 @@
       <div class="wrap">
         <header class="sec-head">
           <h2 id="trending-heading">Trending now</h2>
-          <p class="sec-sub">Hand-picked by the editors: the guides worth reading first this week.</p>
+          <p class="sec-sub" data-trending-sub>Hand-picked by the editors: the guides worth reading first this week.</p>
         </header>
         <ol class="trending-list" id="trending-list">
-          <li class="trending-empty">Loading hand-picked guides&hellip;</li>
+          <li class="trending-empty">Loading trending guides&hellip;</li>
         </ol>
       </div>
     </section>
@@ -465,7 +483,33 @@
             </h3>
             <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
               <div class="faq-a-inner">
-                <p>ApexDaily is a static reading site. We do not offer site accounts or paid sign-ups. If you email us, we receive your email address and your message and use them only to reply. If you contact us on GitHub, we use your GitHub account name only to reply. Community comments are hosted by GitHub Discussions under GitHub&rsquo;s privacy policy. GitHub Pages, which hosts the site, may keep basic server logs. We use Google Analytics 4, loaded through Google Tag Manager, to count page views. For visitors in the EEA, the UK and Switzerland, Google Analytics uses cookies only after they accept the Google consent message. Ad partners may set cookies only after you accept that message too. Read the <a href="privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a> for details and your rights.</p>
+                <p>Reading ApexDaily needs no account. A free ApexDaily account is optional and opens the dashboard, the community board and the social posting tools. If you email us, we receive your email address and your message and use them only to reply. The community board runs on our own ApexDaily server; posts with links, email addresses or ads are blocked, and AI replies are labelled. Guide reads are counted without cookies by our own server (guide name, time and country code only; no IP address stored with the view). GitHub Pages, which hosts these pages, may keep basic server logs. We also use Google Analytics 4, loaded through Google Tag Manager, to count page views. For visitors in the EEA, the UK and Switzerland, Google Analytics uses cookies only after they accept the Google consent message. Ad partners may set cookies only after you accept that message too. Read the <a href="privacy.html"><span data-i18n="nav.privacy">Privacy Policy</span></a> for details and your rights.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+                <span>Can I turn a long video into shorts for free?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+              <div class="faq-a-inner">
+                <p>Yes. <a href="tools/shorts-maker.html">Shorts Maker</a> turns one long video into up to 5 vertical shorts of 20 to 60 seconds with word-by-word captions. It runs fully in your browser, so your video is never uploaded. You need no account and no payment card. The first run downloads a speech model, so you need an internet connection.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-toggle" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">
+                <span>Can I schedule Facebook Page posts and let AI write them?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8">
+              <div class="faq-a-inner">
+                <p>Yes. <a href="tools/facebook-auto-post.html">Facebook Page Auto Post</a> publishes text, photo, video and link posts now or up to 6 months ahead. The AI writer drafts one post each day for your topic, tone, language and time. Drafts wait for your approval unless you turn on auto-publish. You connect through official Facebook Login, never with your Facebook password. You can delete your account and data at any time. See the <a href="data-deletion.html">Data deletion instructions</a>.</p>
               </div>
             </div>
           </div>
@@ -535,6 +579,8 @@
             <li><a href="tools/focus-timer.html"><span data-i18n="tools.focus">Focus timer</span></a></li>
             <li><a href="tools/sleep-calculator.html"><span data-i18n="tools.sleep">Sleep calculator</span></a></li>
             <li><a href="tools/emergency-fund-calculator.html"><span data-i18n="tools.emergency">Emergency fund calculator</span></a></li>
+            <li><a href="tools/shorts-maker.html"><span data-i18n="tools.shorts">Shorts Maker</span></a></li>
+            <li><a href="tools/facebook-auto-post.html"><span data-i18n="tools.autopost">Facebook Page Auto Post</span></a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="ApexDaily">
@@ -567,7 +613,8 @@
   </button>
 
 
-  <script src="./script.js?v=20261228a" defer></script>
+  <script src="apexdaily-config.js"></script>
+  <script src="./script.js?v=20261228b" defer></script>
   <script src="./ads.js" defer></script>
 </body>
 </html>
