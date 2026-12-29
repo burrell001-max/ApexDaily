@@ -46,13 +46,13 @@ Make sure these are live and reachable:
    - **Use Strict Mode for Redirect URIs:** On
    - **Embedded Browser OAuth Login:** Off (we use a full redirect)
 3. The **JavaScript SDK** is not needed: the Worker builds the official login URL itself and redirects to `www.facebook.com/v23.0/dialog/oauth`.
-4. If you use **Facebook Login for Business**: create a configuration under **Facebook Login for Business > Configurations** with **User access token** and the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. Set the configuration ID as the Worker secret `FACEBOOK_CONFIG_ID`. The Worker then sends `config_id` in the login URL instead of `scope`.
+4. If you use **Facebook Login for Business**: create a configuration under **Facebook Login for Business > Configurations** with **User access token** and the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`. Set the configuration ID as the Worker secret `FACEBOOK_CONFIG_ID`. The Worker then sends `config_id` in the login URL instead of `scope`.
 
 ## 3. Test with your own Page (Development mode)
 
 1. In **App roles > Roles**, make sure your Facebook account has the **Administrator** role.
 2. Open `https://apexdaily.work/tools/facebook-auto-post.html`, create an account, press **Connect Facebook**.
-3. The Facebook login window asks for `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. Approve them only for the Pages you pick.
+3. The Facebook login window asks for `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`. Approve them only for the Pages you pick.
 4. Press **Choose a Page**, then **Connect this Page**.
 5. Run all four post types: text now, photo now, video now, link scheduled 2 minutes ahead. Confirm the posts show on your Page and the scheduled one is sent by the cron.
 6. Open the AI writer, set a topic, press **Write a draft now**, approve it, then test auto-publish for one post.
@@ -60,19 +60,20 @@ Make sure these are live and reachable:
 
 ## 4. Prepare the permission descriptions
 
-In **App Review > Permissions and Features**, request these three permissions:
+In **App Review > Permissions and Features**, request these four permissions:
 
 | Permission | Why the app needs it (paste and adjust) |
 | --- | --- |
 | `pages_show_list` | Shows the list of Facebook Pages the user manages so the user can choose which Page to connect to ApexDaily Page Auto Post. |
 | `pages_read_engagement` | Reads basic information about the connected Page (Page name, category and ID) so the dashboard shows the right Page. |
 | `pages_manage_posts` | Publishes the text, photo, video and link posts that the user writes, schedules or approves for their own connected Page. |
+| `business_management` | Reads the business portfolios the user manages so the Pages in them also appear in the Page picker. It does not change business settings. |
 
-Do not request extra permissions. Ask only for these three. In the "Data use" question, say the data is used only to publish user-approved posts and is not sold or used for advertising.
+Do not request extra permissions. Ask only for these four. In the "Data use" question, say the data is used only to publish user-approved posts and is not sold or used for advertising.
 
 ## 5. Submit for App Review
 
-1. Go to **App Review > Requests** and choose **Get advanced access** for each of the three permissions above.
+1. Go to **App Review > Requests** and choose **Get advanced access** for each of the four permissions above.
 2. For each permission, complete the form:
    - A short description of the use case (use the table above).
    - A screencast link (YouTube unlisted or Google Drive with link sharing). The screencast must show:
@@ -91,7 +92,7 @@ Do not request extra permissions. Ask only for these three. In the "Data use" qu
 - **Screencast does not show the permission being used.** Show each permission doing its job: the Page list, the Page info, and publishing a post.
 - **Privacy Policy or Data Deletion URL missing or unreachable.** Check both URLs open in a private browser window without login.
 - **App Secret in the frontend.** Not the case here: the App Secret is only in Worker secrets.
-- **Asking for more permissions than needed.** We ask only for three.
+- **Asking for more permissions than needed.** We ask only for four, and each one has a clear use in the table above.
 - **Login flow must be official.** The connect button redirects to `facebook.com/vN/dialog/oauth`; there is no password field anywhere.
 - **No clear use of the data.** Explain that posts are published only after the user creates, schedules or approves them.
 - **Business verification.** Some permissions need Business verification in **Business settings > Security center**. Start it early; it can take several days.
