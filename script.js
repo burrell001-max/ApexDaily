@@ -69,8 +69,18 @@
     return String(category || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
   }
 
+  function catLabel(category) {
+    var key = catKey(category);
+    var translated = t("cat." + key, "");
+    if (translated) return translated;
+    return ts(category);
+  }
+
   function catDesc(category) {
-    return CATEGORY_DESC[catKey(category)] || "Short, practical guides on " + category + ".";
+    var key = catKey(category);
+    var translated = t("catDesc." + key, "");
+    if (translated) return translated;
+    return CATEGORY_DESC[key] || "Short, practical guides on " + catLabel(category) + ".";
   }
 
   function iconSvg(category) {
@@ -83,16 +93,29 @@
     return BASE + "posts/" + encodeURIComponent(post.slug || "") + ".html";
   }
 
+  function dateLocale() {
+    var code = (langState && langState.code) || "en";
+    return code === "en" ? "en-US" : code + "-u-nu-latn";
+  }
+
   function formatDate(iso) {
     var date = new Date(String(iso) + "T00:00:00");
     if (isNaN(date.getTime())) return String(iso || "");
-    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    try {
+      return date.toLocaleDateString(dateLocale(), { month: "short", day: "numeric", year: "numeric" });
+    } catch (error) {
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
   }
 
   function shortDate(iso) {
     var date = new Date(String(iso) + "T00:00:00");
     if (isNaN(date.getTime())) return String(iso || "");
-    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    try {
+      return date.toLocaleDateString(dateLocale(), { month: "short", day: "numeric" });
+    } catch (error) {
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
   }
 
   function relativeDate(iso) {
@@ -101,11 +124,11 @@
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var days = Math.round((today - date) / 86400000);
-    if (days === 0) return "Today";
-    if (days === 1) return "Yesterday";
-    if (days > 1 && days < 7) return days + " days ago";
-    if (days >= 7 && days < 14) return "1 week ago";
-    if (days >= 14 && days < 31) return Math.round(days / 7) + " weeks ago";
+    if (days === 0) return t("ui.today", "Today");
+    if (days === 1) return t("ui.yesterday", "Yesterday");
+    if (days > 1 && days < 7) return tfmt("ui.daysAgo", { n: days });
+    if (days >= 7 && days < 14) return t("ui.weekAgo", "1 week ago");
+    if (days >= 14 && days < 31) return tfmt("ui.weeksAgo", { n: Math.round(days / 7) });
     return formatDate(iso);
   }
 
@@ -116,13 +139,40 @@
 
   function formatMinutes(value) {
     var rounded = Math.round(value * 10) / 10;
-    return (rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(1)) + " min";
+    var amount = rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(1);
+    return tfmt("ui.minutesShort", { n: amount });
+  }
+
+  function localizeReadTime(readTime) {
+    var raw = String(readTime || "");
+    var match = raw.match(/^(\d+)\s*min\s+read$/i);
+    if (match) {
+      var pattern = t("ui.minRead", "{n} min read");
+      if (pattern && pattern !== "{n} min read") return pattern.replace("\{n\}", match[1]);
+    }
+    return ts(raw);
+  }
+
+  function localizePost(post) {
+    if (!post || typeof post !== "object") return post;
+    var out = Object.assign({}, post);
+    out.title = ts(post.title);
+    out.excerpt = ts(post.excerpt);
+    out.categoryLabel = catLabel(post.category);
+    out.readTime = localizeReadTime(post.readTime);
+    out.author = ts(post.author || "ApexDaily Editors");
+    out.tags = (post.tags || []).map(function (tag) { return ts(tag); });
+    return out;
   }
 
   function loadPosts() {
     return fetch(BASE + "posts.json", { cache: "no-store" }).then(function (response) {
-      if (!response.ok) throw new Error("Could not load posts.json (" + response.status + ")");
+      if (!response.ok) throw new Error(tfmt("ui.couldNotLoadPosts", { status: response.status }));
       return response.json();
+    }).then(function (posts) {
+      return (window.apexLangReady || Promise.resolve()).then(function () {
+        return Array.isArray(posts) ? posts.map(localizePost) : posts;
+      });
     });
   }
 
@@ -344,7 +394,27 @@
   var drawerLangToggle = $("#drawer-lang-toggle");
   var drawerLangList = $("#drawer-lang-list");
   var langCache = {};
-  var langState = { code: "en", strings: {}, en: {} };
+  var pageDictCache = {};
+  var langState = { code: "en", strings: {}, en: {}, page: {}, articleSlug: "" };
+
+  function cleanKey(value) {
+    return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+  }
+
+  function detectPageId() {
+    var forced = document.body && document.body.getAttribute("data-page-id");
+    if (forced) return forced;
+    var p = "";
+    try { p = decodeURIComponent(window.location.pathname || ""); } catch (error) { p = window.location.pathname || ""; }
+    p = p.replace(/\\/g, "/").replace(/^\/+/, "");
+    if (!p || /\/$/.test(p)) p += "index.html";
+    if (!/\.html$/i.test(p)) return p;
+    if (p === "index.html") return "index";
+    if (p === "tools/index.html") return "tools/index";
+    return p.replace(/\.html$/i, "");
+  }
+
+  var PAGE_ID = detectPageId();
 
   function langInfo(code) {
     for (var i = 0; i < LANGUAGES.length; i++) {
@@ -352,6 +422,13 @@
     }
     return LANGUAGES[0];
   }
+
+  /* Set lang and dir as early as possible, before the dictionaries arrive. */
+  (function () {
+    var early = langInfo(readLang());
+    document.documentElement.setAttribute("lang", early.code);
+    document.documentElement.setAttribute("dir", early.dir);
+  })();
 
   function readLang() {
     try {
@@ -368,12 +445,56 @@
 
   function t(key, fallback) {
     var value = langState.strings[key];
-    if (typeof value === "string") return value;
+    if (typeof value === "string" && value !== "") return value;
     value = langState.en[key];
     if (typeof value === "string") return value;
     return fallback != null ? fallback : key;
   }
   window.apexT = t;
+  window.apexTs = function (value) { return ts(value); };
+
+  function tfmt(key, vars) {
+    var text = t(key, "");
+    if (!text) text = key;
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.split("{" + name + "}").join(String(vars[name]));
+      });
+    }
+    return text;
+  }
+
+  window.apexTf = function (key, vars) { return tfmt(key, vars); };
+
+  function stripHtml(value) {
+    var text = String(value == null ? "" : value);
+    if (text.indexOf("<") === -1) return text;
+    var box = document.createElement("div");
+    box.innerHTML = text;
+    return cleanKey(box.textContent || "");
+  }
+
+  function sourceValue(key) {
+    if (langState.code === "en") return null;
+    if (langState.page && Object.prototype.hasOwnProperty.call(langState.page, key)) return langState.page[key];
+    if (langState.strings && Object.prototype.hasOwnProperty.call(langState.strings, key)) return langState.strings[key];
+    return null;
+  }
+
+  /* Translate a plain English text from a dictionary. Missing keys fall back
+   * to the English text. Used for text built by script.js. */
+  function ts(value) {
+    var text = cleanKey(value);
+    if (!text || langState.code === "en") return value;
+    var translated = sourceValue(text);
+    return typeof translated === "string" ? stripHtml(translated) : value;
+  }
+  window.apexTranslate = function (value, fallback) {
+    var text = cleanKey(value);
+    var translated = sourceValue(text);
+    if (typeof translated === "string") return stripHtml(translated);
+    return fallback != null ? fallback : value;
+  };
 
   window.apexApplyI18n = function (root) {
     $$("[data-i18n]", root || document).forEach(function (el) {
@@ -392,6 +513,25 @@
       .then(function (data) {
         langCache[code] = data && typeof data === "object" ? data : {};
         return langCache[code];
+      });
+  }
+
+  function loadPageStrings(code, id) {
+    if (!id || code === "en") return Promise.resolve({});
+    var cacheKey = code + ":" + id;
+    if (pageDictCache[cacheKey]) return Promise.resolve(pageDictCache[cacheKey]);
+    return fetch(BASE + "i18n/pages/" + code + "/" + id + ".json", { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("missing page dictionary");
+        return response.json();
+      })
+      .then(function (data) {
+        pageDictCache[cacheKey] = data && typeof data === "object" ? data : {};
+        return pageDictCache[cacheKey];
+      })
+      .catch(function () {
+        pageDictCache[cacheKey] = {};
+        return {};
       });
   }
 
@@ -440,6 +580,347 @@
     }
   }
 
+  /* ---------- Page text translation (all pages, articles, tools) ---------- */
+
+  var I18N_TEXT_ATTRS = ["aria-label", "title", "placeholder", "alt"];
+  var I18N_SKIP_TAGS = { script: 1, style: 1, noscript: 1, pre: 1, svg: 1, template: 1, head: 1, code: 1, kbd: 1, samp: 1 };
+  var I18N_ATOM_TAGS = { code: 1, kbd: 1, samp: 1, svg: 1, img: 1, input: 1, select: 1, textarea: 1, br: 1, button: 1 };
+  var I18N_INLINE_TAGS = { a: 1, abbr: 1, b: 1, bdi: 1, bdo: 1, br: 1, button: 1, cite: 1, code: 1, data: 1, del: 1, dfn: 1, em: 1, i: 1, ins: 1, kbd: 1, label: 1, mark: 1, q: 1, rp: 1, rt: 1, ruby: 1, s: 1, samp: 1, small: 1, span: 1, strong: 1, sub: 1, sup: 1, time: 1, u: 1, var: 1, wbr: 1, img: 1, input: 1, select: 1, textarea: 1, option: 1, svg: 1 };
+  var I18N_BLOCK_TAGS = { address: 1, article: 1, aside: 1, blockquote: 1, details: 1, dialog: 1, dd: 1, div: 1, dl: 1, dt: 1, fieldset: 1, figcaption: 1, figure: 1, footer: 1, form: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, header: 1, hgroup: 1, hr: 1, li: 1, main: 1, nav: 1, ol: 1, p: 1, pre: 1, section: 1, summary: 1, table: 1, tbody: 1, td: 1, tfoot: 1, th: 1, thead: 1, tr: 1, ul: 1 };
+  var I18N_UNIT_TAGS = { p: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, li: 1, blockquote: 1, figcaption: 1, summary: 1, dt: 1, dd: 1, td: 1, th: 1, caption: 1, legend: 1, option: 1, button: 1, a: 1, label: 1, strong: 1, em: 1, b: 1, i: 1, small: 1, mark: 1, time: 1, span: 1, cite: 1, q: 1 };
+  var I18N_SKIP_CLASSES = { brand: 1, "brand-word": 1, "brand-apex": 1, "brand-daily": 1, "brand-logo": 1, "lang-switch": 1, "lang-menu": 1, "drawer-lang": 1, "drawer-lang-list": 1, "lang-name": 1, "lang-code": 1, "drawer-lang-current": 1, "footer-copy": 1, "footer-brand": 1, "no-translate": 1 };
+  var I18N_SKIP_SELECTOR = "script,style,noscript,pre,svg,template,[data-no-i18n],[data-no-translate],[data-i18n],.brand,.brand-word,.brand-apex,.brand-daily,.brand-logo,.lang-switch,.lang-menu,.drawer-lang,.drawer-lang-list,.lang-name,.lang-code,.drawer-lang-current,.footer-copy,.footer-brand,.no-translate";
+  var sourceObserver = null;
+  var suppressSourceObserver = false;
+
+  function isTranslatableKey(value) {
+    var text = cleanKey(value);
+    if (text.length < 2) return false;
+    if (!/[A-Za-z]/.test(text)) return false;
+    if (/^(https?:|mailto:|www\.)/i.test(text)) return false;
+    if (/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(text)) return false;
+    if (/^[a-z0-9-]+\.(html|json|css|js|xml|txt|webp|png|svg|jpe?g)$/i.test(text)) return false;
+    return true;
+  }
+
+  function isI18nSkipped(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var tag = el.tagName.toLowerCase();
+    if (I18N_SKIP_TAGS[tag]) return true;
+    if (el.hasAttribute("data-no-i18n") || el.hasAttribute("data-no-translate") || el.hasAttribute("data-i18n")) return true;
+    var cls = typeof el.className === "string" ? el.className.split(/\s+/) : [];
+    for (var i = 0; i < cls.length; i += 1) {
+      if (I18N_SKIP_CLASSES[cls[i]]) return true;
+    }
+    return false;
+  }
+
+  function hasI18nBlockDescendant(el) {
+    var kids = el.children || [];
+    for (var i = 0; i < kids.length; i += 1) {
+      var child = kids[i];
+      var tag = child.tagName.toLowerCase();
+      if (I18N_BLOCK_TAGS[tag] && !I18N_ATOM_TAGS[tag]) return true;
+      if (hasI18nBlockDescendant(child)) return true;
+    }
+    return false;
+  }
+
+  function hasI18nControlOrIdDescendant(el) {
+    var kids = el.children || [];
+    for (var i = 0; i < kids.length; i += 1) {
+      var child = kids[i];
+      var tag = child.tagName.toLowerCase();
+      if (tag === "input" || tag === "select" || tag === "textarea" || tag === "button") return true;
+      if (child.id) return true;
+      if (child.hasAttribute("data-i18n")) return true;
+      if (hasI18nControlOrIdDescendant(child)) return true;
+    }
+    return false;
+  }
+
+  function isI18nSingleWrapper(el) {
+    var elems = [];
+    for (var i = 0; i < el.children.length; i += 1) elems.push(el.children[i]);
+    if (elems.length !== 1) return false;
+    var only = elems[0];
+    var tag = only.tagName.toLowerCase();
+    if (I18N_ATOM_TAGS[tag]) return false;
+    if (!I18N_INLINE_TAGS[tag] && tag !== "p" && tag !== "li" && tag !== "div") return false;
+    return cleanKey(only.textContent) === cleanKey(el.textContent);
+  }
+
+  function isI18nElementGroup(el) {
+    if (!el.children || el.children.length < 2) return false;
+    for (var i = 0; i < el.childNodes.length; i += 1) {
+      var child = el.childNodes[i];
+      if (child.nodeType === 3 && cleanKey(child.nodeValue).length > 0) return false;
+    }
+    return true;
+  }
+
+  function canBeI18nUnit(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (isI18nSkipped(el)) return false;
+    var tag = el.tagName.toLowerCase();
+    if (!I18N_UNIT_TAGS[tag]) return false;
+    if (isI18nSingleWrapper(el)) return false;
+    if (isI18nElementGroup(el)) return false;
+    if (hasI18nBlockDescendant(el)) return false;
+    if (hasI18nControlOrIdDescendant(el)) return false;
+    return isTranslatableKey(el.textContent);
+  }
+
+  function translateI18nUnit(el) {
+    if (el.__apexEnHtml == null) {
+      el.__apexEnHtml = el.innerHTML;
+      el.__apexEnKey = cleanKey(el.textContent);
+    }
+    var key = el.__apexEnKey;
+    if (!isTranslatableKey(key)) return;
+    var enHtml = el.__apexEnHtml;
+    var translated = sourceValue(key);
+    if (langState.code === "en" || typeof translated !== "string") {
+      if (el.innerHTML !== enHtml) el.innerHTML = enHtml;
+      return;
+    }
+    var enHasTags = /<[a-zA-Z]/.test(enHtml);
+    var valHasTags = /<[a-zA-Z]/.test(translated);
+    if (enHasTags && !valHasTags) {
+      // Keep the original links and marks rather than drop them.
+      if (el.innerHTML !== enHtml) el.innerHTML = enHtml;
+      return;
+    }
+    if (!enHasTags && valHasTags) translated = stripHtml(translated);
+    if (el.innerHTML !== translated) el.innerHTML = translated;
+  }
+
+  function translateI18nTextNode(node) {
+    if (node.__apexEnRaw === undefined) node.__apexEnRaw = node.nodeValue;
+    var raw = node.__apexEnRaw;
+    var key = cleanKey(raw);
+    var next = raw;
+    if (isTranslatableKey(key) && langState.code !== "en") {
+      var translated = sourceValue(key);
+      if (typeof translated === "string") {
+        var lead = raw.match(/^\s*/)[0];
+        var tail = raw.match(/\s*$/)[0];
+        next = lead + stripHtml(translated) + tail;
+      }
+    }
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+
+  function translateI18nNode(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { translateI18nTextNode(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) {
+      if (isI18nSkipped(root)) return;
+      if (canBeI18nUnit(root)) { translateI18nUnit(root); return; }
+    }
+    var child = root.firstChild;
+    while (child) {
+      var next = child.nextSibling;
+      if (child.nodeType === 1) {
+        if (!isI18nSkipped(child)) {
+          if (canBeI18nUnit(child)) translateI18nUnit(child);
+          else translateI18nNode(child);
+        }
+      } else if (child.nodeType === 3) {
+        translateI18nTextNode(child);
+      }
+      child = next;
+    }
+  }
+
+  function translateI18nAttr(el, name) {
+    if (!el.hasAttribute || !el.hasAttribute(name)) return;
+    if (!el.__apexEnAttrs) el.__apexEnAttrs = {};
+    var orig = Object.prototype.hasOwnProperty.call(el.__apexEnAttrs, name) ? el.__apexEnAttrs[name] : el.getAttribute(name);
+    el.__apexEnAttrs[name] = orig;
+    var key = cleanKey(orig);
+    var next = orig;
+    if (isTranslatableKey(key) && langState.code !== "en") {
+      var translated = sourceValue(key);
+      if (typeof translated === "string") next = stripHtml(translated);
+    }
+    if (el.getAttribute(name) !== next) el.setAttribute(name, next);
+  }
+
+  function translateI18nAttributes(root) {
+    if (!root) return;
+    var scope = [];
+    if (root.nodeType === 1) scope.push(root);
+    if (root.querySelectorAll) {
+      var found = root.querySelectorAll("*");
+      for (var i = 0; i < found.length; i += 1) scope.push(found[i]);
+    }
+    for (var j = 0; j < scope.length; j += 1) {
+      var el = scope[j];
+      if (el.closest && el.closest(I18N_SKIP_SELECTOR)) continue;
+      for (var a = 0; a < I18N_TEXT_ATTRS.length; a += 1) {
+        var name = I18N_TEXT_ATTRS[a];
+        if (name === "alt" && !el.getAttribute("alt")) continue;
+        translateI18nAttr(el, name);
+      }
+      if (el.tagName === "INPUT" && /^(submit|button|reset)$/i.test(el.getAttribute("type") || "") && el.hasAttribute("value")) {
+        translateI18nAttr(el, "value");
+      }
+    }
+  }
+
+  function applySourceTranslations(root) {
+    var target = root || document;
+    suppressSourceObserver = true;
+    try {
+      translateI18nNode(target);
+      translateI18nAttributes(target);
+    } finally {
+      suppressSourceObserver = false;
+    }
+    if (sourceObserver) sourceObserver.takeRecords();
+  }
+  window.apexApplySourceI18n = function (root) { applySourceTranslations(root || document); };
+
+  var headOriginalsReady = false;
+  function refreshHeadTranslations(force) {
+    var titleEl = document.head ? document.head.querySelector("title") : null;
+    if (titleEl) {
+      if (force || titleEl.__apexEn === undefined) titleEl.__apexEn = cleanKey(titleEl.textContent);
+      var enTitle = titleEl.__apexEn;
+      var titleValue = langState.code !== "en" ? sourceValue(enTitle) : null;
+      var nextTitle = typeof titleValue === "string" ? stripHtml(titleValue) : enTitle;
+      if (titleEl.textContent !== nextTitle) titleEl.textContent = nextTitle;
+    }
+    var metas = [
+      ['meta[name="description"]', "name", "description"],
+      ['meta[property="og:title"]', "property", "og:title"],
+      ['meta[property="og:description"]', "property", "og:description"],
+      ['meta[name="twitter:title"]', "name", "twitter:title"],
+      ['meta[name="twitter:description"]', "name", "twitter:description"]
+    ];
+    metas.forEach(function (entry) {
+      var el = document.head ? document.head.querySelector(entry[0]) : null;
+      if (!el) return;
+      if (force || el.__apexEn === undefined) el.__apexEn = cleanKey(el.getAttribute("content") || "");
+      var enValue = el.__apexEn;
+      if (!isTranslatableKey(enValue)) return;
+      var value = langState.code !== "en" ? sourceValue(enValue) : null;
+      var next = typeof value === "string" ? stripHtml(value) : enValue;
+      if (el.getAttribute("content") !== next) el.setAttribute("content", next);
+    });
+    headOriginalsReady = true;
+  }
+  window.apexRefreshHead = refreshHeadTranslations;
+
+  function updateAutoNotice() {
+    var existing = document.querySelector(".auto-translate-note");
+    if (langState.code === "en") {
+      if (existing) existing.remove();
+      return;
+    }
+    var key = PAGE_ID === "privacy" ? "notice.officialPrivacy" : PAGE_ID === "terms" ? "notice.officialTerms" : "notice.auto";
+    var fallback = PAGE_ID === "privacy"
+      ? "This is an automatic translation. The English Privacy Policy is the official version."
+      : PAGE_ID === "terms"
+        ? "This is an automatic translation. The English Terms of Use are the official version."
+        : "This page was translated automatically. English is the original.";
+    var text = t(key, "");
+    if (!text) text = fallback;
+    if (!existing) {
+      existing = document.createElement("p");
+      existing.className = "auto-translate-note";
+      existing.setAttribute("data-auto-translation", "");
+      existing.setAttribute("data-no-i18n", "");
+      existing.setAttribute("role", "note");
+      var main = document.getElementById("main") || document.querySelector("main");
+      if (main) main.insertBefore(existing, main.firstChild);
+      else document.body.insertBefore(existing, document.body.firstChild);
+    }
+    existing.textContent = text;
+    existing.setAttribute("lang", langState.code);
+  }
+
+  function clearI18nMemo(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { delete root.__apexEnRaw; return; }
+    if (root.nodeType !== 1) return;
+    delete root.__apexEnHtml;
+    delete root.__apexEnKey;
+    delete root.__apexEnAttrs;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) delete node.__apexEnRaw;
+    var all = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    for (var i = 0; i < all.length; i += 1) {
+      delete all[i].__apexEnHtml;
+      delete all[i].__apexEnKey;
+      delete all[i].__apexEnAttrs;
+    }
+  }
+
+  function setupSourceObserver() {
+    if (sourceObserver || !window.MutationObserver || !document.body) return;
+    sourceObserver = new MutationObserver(function (mutations) {
+      if (suppressSourceObserver) return;
+      var roots = [];
+      mutations.forEach(function (m) {
+        if (m.type === "childList") {
+          var host = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+          if (m.addedNodes) {
+            for (var i = 0; i < m.addedNodes.length; i += 1) {
+              var added = m.addedNodes[i];
+              if (added.nodeType === 1) { clearI18nMemo(added); roots.push(added); }
+              else if (added.nodeType === 3) { delete added.__apexEnRaw; if (added.parentElement) roots.push(added.parentElement); }
+            }
+          }
+          if (host) { clearI18nMemo(host); roots.push(host); }
+        } else if (m.type === "characterData") {
+          delete m.target.__apexEnRaw;
+          var parent = m.target.parentElement;
+          if (parent) { clearI18nMemo(parent); roots.push(parent); } else roots.push(m.target);
+        } else if (m.type === "attributes") {
+          var el = m.target;
+          if (el.__apexEnAttrs) delete el.__apexEnAttrs[m.attributeName];
+          roots.push(el);
+        }
+      });
+      if (!roots.length) return;
+      suppressSourceObserver = true;
+      try {
+        var seen = [];
+        roots.forEach(function (root) {
+          if (!root || !root.isConnected) return;
+          if (seen.some(function (other) { return other === root || (other.contains && other.contains(root)); })) return;
+          seen.push(root);
+          translateI18nNode(root);
+          translateI18nAttributes(root);
+        });
+      } finally {
+        suppressSourceObserver = false;
+      }
+      if (sourceObserver) sourceObserver.takeRecords();
+    });
+    sourceObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["aria-label", "title", "placeholder", "alt", "value"]
+    });
+  }
+
+  window.apexLoadArticleDict = function (slug) {
+    if (!slug || langState.code === "en") return Promise.resolve({});
+    langState.articleSlug = slug;
+    return loadPageStrings(langState.code, "posts/" + slug).then(function (dict) {
+      langState.page = Object.assign({}, langState.page, dict);
+      applySourceTranslations(document);
+      return dict;
+    });
+  };
+
   function applyLanguage(code) {
     var info = langInfo(code);
     langState.code = info.code;
@@ -449,10 +930,17 @@
     return Promise.all([
       loadLangStrings("en").catch(function () { return {}; }),
       info.code === "en" ? Promise.resolve({}) : loadLangStrings(info.code).catch(function () { return {}; }),
+      info.code === "en" ? Promise.resolve({}) : loadPageStrings(info.code, PAGE_ID),
+      info.code !== "en" && langState.articleSlug ? loadPageStrings(info.code, "posts/" + langState.articleSlug) : Promise.resolve({})
     ]).then(function (loaded) {
       langState.en = loaded[0] || {};
-      langState.strings = info.code === "en" ? langState.en : (loaded[1] && Object.keys(loaded[1]).length ? loaded[1] : langState.en);
+      langState.page = Object.assign({}, loaded[2] || {}, loaded[3] || {});
+      langState.strings = info.code === "en" ? langState.en : (loaded[1] && Object.keys(loaded[1]).length ? loaded[1] : {});
       window.apexApplyI18n(document);
+      applySourceTranslations(document);
+      refreshHeadTranslations(false);
+      updateAutoNotice();
+      document.documentElement.setAttribute("data-lang-ready", info.code);
       document.dispatchEvent(new CustomEvent("apexdaily:lang", { detail: { code: info.code } }));
     });
   }
@@ -486,16 +974,44 @@
     var active = document.activeElement;
     var fromHeader = !!(langMenu && active && langMenu.contains(active));
     var fromDrawer = !!(drawerLangList && active && drawerLangList.contains(active));
-    if (save) saveLang(code);
     closeLangMenu(false);
     closeDrawerLang(false);
+    if (save) {
+      var previous = readLang();
+      saveLang(langInfo(code).code);
+      if (langInfo(code).code !== previous) {
+        // Reload so every generated list, tool and article starts in the new
+        // language. Drop the one-time ?lang= override first, so the saved
+        // choice is the one read again on load.
+        try {
+          var nextUrl = new URL(window.location.href);
+          if (nextUrl.searchParams.has("lang")) {
+            nextUrl.searchParams.delete("lang");
+            window.history.replaceState(null, "", nextUrl.pathname + (nextUrl.search || "") + nextUrl.hash);
+          }
+        } catch (error) { /* old browser: reload still keeps the saved language */ }
+        window.location.reload();
+        return;
+      }
+    }
     if (fromHeader && langToggle) langToggle.focus();
     else if (fromDrawer && drawerLangToggle) drawerLangToggle.focus();
     applyLanguage(code);
   }
 
+  function initialLanguage() {
+    var query = "";
+    try { query = new URLSearchParams(window.location.search).get("lang") || ""; } catch (error) { query = ""; }
+    if (query && LANGUAGES.some(function (lang) { return lang.code === query; })) {
+      saveLang(query);
+      return query;
+    }
+    return readLang();
+  }
+
   buildLangLists();
-  applyLanguage(readLang());
+  setupSourceObserver();
+  window.apexLangReady = applyLanguage(initialLanguage());
 
   if (langToggle && langMenu) {
     langToggle.addEventListener("click", function (event) {
@@ -619,9 +1135,9 @@
     var key = catKey(category);
     var colors = CATEGORY_COLORS[key] || ["#e8f1ef", "#0f766e"];
     var icon = CATEGORY_ICONS[key] || CATEGORY_ICONS.lifestyle;
-    var label = escapeHtml(category || "Article");
+    var label = escapeHtml(catLabel(category) || t("ui.articleFallback", "Article"));
     return (
-      '<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + label + ' illustration" focusable="false">' +
+      '<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + escapeHtml(tfmt("ui.illustration", { cat: catLabel(category) })) + '" focusable="false">' +
       '<defs>' +
       '<linearGradient id="g-' + key + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + colors[0] + '"/><stop offset="1" stop-color="#faf6ea"/>' +
@@ -650,7 +1166,7 @@
       '<a class="card-link" href="' + escapeHtml(href) + '">' +
       '<div class="card-thumb" aria-hidden="true">' + thumbSvg(post.category) + "</div>" +
       '<div class="card-body">' +
-      '<span class="badge" data-cat="' + escapeHtml(key) + '">' + escapeHtml(post.category) + "</span>" +
+      '<span class="badge" data-cat="' + escapeHtml(key) + '">' + escapeHtml(post.categoryLabel || catLabel(post.category)) + "</span>" +
       '<h3 class="card-title">' + escapeHtml(post.title) + "</h3>" +
       '<p class="card-excerpt">' + escapeHtml(post.excerpt) + "</p>" +
       '<div class="card-meta">' +
@@ -673,7 +1189,7 @@
         .map(function (cat) {
           return (
             '<li><a href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
-            '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(cat) + "</a></li>"
+            '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(catLabel(cat)) + "</a></li>"
           );
         })
         .join("");
@@ -696,7 +1212,7 @@
   function homeCard(post) {
     var key = catKey(post.category);
     var href = postHref(post);
-    var author = post.author || "ApexDaily Editors";
+    var author = post.author || ts("ApexDaily Editors");
     var initial = author.trim().charAt(0).toUpperCase() || "A";
     return (
       '<article class="post-card">' +
@@ -708,13 +1224,13 @@
       '<time datetime="' + escapeHtml(post.date) + '" title="' + escapeHtml(formatDate(post.date)) + '">' + escapeHtml(relativeDate(post.date)) + "</time>" +
       "</span>" +
       "</div>" +
-      '<span class="cat-pill" data-cat="' + escapeHtml(key) + '">' + escapeHtml(post.category) + "</span>" +
+      '<span class="cat-pill" data-cat="' + escapeHtml(key) + '">' + escapeHtml(post.categoryLabel || catLabel(post.category)) + "</span>" +
       "</div>" +
       '<h3 class="post-card-title"><a href="' + escapeHtml(href) + '">' + escapeHtml(post.title) + "</a></h3>" +
       '<p class="post-card-excerpt">' + escapeHtml(post.excerpt) + "</p>" +
       '<div class="post-card-foot">' +
       '<span class="read-time">' + escapeHtml(post.readTime) + "</span>" +
-      '<a class="btn btn-dark btn-sm" href="' + escapeHtml(href) + '" aria-label="Read: ' + escapeHtml(post.title) + '">Read <span aria-hidden="true">&rarr;</span></a>' +
+      '<a class="btn btn-dark btn-sm" href="' + escapeHtml(href) + '" aria-label="' + escapeHtml(tfmt("ui.readAria", { title: post.title })) + '">' + escapeHtml(t("ui.read", "Read")) + ' <span aria-hidden="true">&rarr;</span></a>' +
       "</div>" +
       "</article>"
     );
@@ -738,7 +1254,7 @@
           '<a class="hero-cat" href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
           '" data-cat="' + key + '" data-category="' + escapeHtml(cat) + '">' +
           '<span class="hero-cat-icon">' + iconSvg(cat) + "</span>" +
-          "<span>" + escapeHtml(cat) + "</span>" +
+          "<span>" + escapeHtml(catLabel(cat)) + "</span>" +
           "</a>"
         );
       })
@@ -761,7 +1277,7 @@
     setStat("#stat-total", formatMinutes(totalMin));
     setStat("#stat-latest", latest ? shortDate(latest.date) : "-", latest ? formatDate(latest.date) : "");
     var heroCount = $("#hero-count");
-    if (heroCount) heroCount.textContent = sorted.length + (sorted.length === 1 ? " practical guide" : " practical guides");
+    if (heroCount) heroCount.textContent = tfmt(sorted.length === 1 ? "ui.practicalGuide" : "ui.practicalGuides", { n: sorted.length });
   }
 
   function fillSpotlight(sorted, categories) {
@@ -778,7 +1294,7 @@
     }
     if (excerptEl) excerptEl.textContent = featured.excerpt;
     if (linkEl) linkEl.setAttribute("href", href);
-    if (pillText) pillText.textContent = "Featured guide \u00b7 " + featured.category;
+    if (pillText) pillText.textContent = tfmt("ui.featured", { cat: catLabel(featured.category) });
 
     var hubBtn = $("#hub-btn");
     if (hubBtn) hubBtn.setAttribute("href", href);
@@ -801,7 +1317,7 @@
             '<a class="hub-node" href="' + escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
             '" data-category="' + escapeHtml(cat) + '" data-cat="' + catKey(cat) + '"' +
             ' style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%"' +
-            ' aria-label="' + escapeHtml(cat) + ' guides">' +
+            ' aria-label="' + escapeHtml(tfmt("ui.categoryGuides", { cat: catLabel(cat) })) + '">' +
             iconSvg(cat) +
             '<span class="hub-check" aria-hidden="true"></span>' +
             "</a>"
@@ -839,8 +1355,8 @@
           '<div class="topic-head-top">' +
           '<h3 class="topic-title" id="topic-title-' + key + '"><a href="' +
           escapeHtml(BASE + "index.html?category=" + encodeURIComponent(cat)) +
-          '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(cat) + "</a></h3>" +
-          '<span class="count-pill">' + list.length + (list.length === 1 ? " article" : " articles") + "</span>" +
+          '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(catLabel(cat)) + "</a></h3>" +
+          '<span class="count-pill">' + escapeHtml(tfmt(list.length === 1 ? "ui.article" : "ui.articles", { n: list.length })) + "</span>" +
           "</div>" +
           '<p class="topic-desc">' + escapeHtml(catDesc(cat)) + "</p>" +
           "</div>" +
@@ -871,9 +1387,9 @@
 
       if (visible.length === 0) {
         grid.innerHTML =
-          '<div class="empty-state"><strong>No articles found</strong>' +
-          "No guide matches that search and category. Try another word, or clear the filters to see all guides." +
-          '<br><button type="button" id="clear-filters">Clear filters</button></div>';
+          '<div class="empty-state"><strong>' + escapeHtml(t("ui.noArticlesTitle", "No articles found")) + "</strong>" +
+          escapeHtml(t("ui.noArticlesText", "No guide matches that search and category. Try another word, or clear the filters to see all guides.")) +
+          '<br><button type="button" id="clear-filters">' + escapeHtml(t("ui.clearFilters", "Clear filters")) + "</button></div>";
         var clearBtn = $("#clear-filters");
         if (clearBtn) {
           clearBtn.addEventListener("click", function () {
@@ -886,11 +1402,11 @@
 
       if (resultCount) {
         if (visible.length === allPosts.length) {
-          resultCount.textContent = "Showing all " + allPosts.length + " articles";
+          resultCount.textContent = tfmt("ui.showingAll", { n: allPosts.length });
         } else if (state.category !== "All" && !state.query.trim()) {
-          resultCount.textContent = "Showing " + visible.length + " " + state.category + (visible.length === 1 ? " article" : " articles");
+          resultCount.textContent = tfmt(visible.length === 1 ? "ui.showingCatOne" : "ui.showingCat", { n: visible.length, category: catLabel(state.category) });
         } else {
-          resultCount.textContent = "Showing " + visible.length + " of " + allPosts.length + " articles";
+          resultCount.textContent = tfmt("ui.showingOf", { n: visible.length, total: allPosts.length });
         }
       }
     };
@@ -947,7 +1463,7 @@
         .map(function (name) {
           return (
             '<button type="button" class="filter-pill" data-category="' + escapeHtml(name) +
-            '" aria-pressed="' + (name === state.category ? "true" : "false") + '">' + escapeHtml(name) + "</button>"
+            '" aria-pressed="' + (name === state.category ? "true" : "false") + '">' + escapeHtml(name === "All" ? t("ui.all", "All") : catLabel(name)) + "</button>"
           );
         })
         .join("");
@@ -1017,10 +1533,10 @@
       })
       .catch(function (error) {
         grid.innerHTML =
-          '<div class="empty-state"><strong>Articles could not load</strong>' +
-          "Check your connection, then reload the page.<br>" +
+          '<div class="empty-state"><strong>' + escapeHtml(t("ui.loadErrorTitle", "Articles could not load")) + "</strong>" +
+          escapeHtml(t("ui.loadErrorText", "Check your connection, then reload the page.")) + "<br>" +
           '<span class="sr-only">' + escapeHtml(error.message) + "</span></div>";
-        if (resultCount) resultCount.textContent = "0 articles";
+        if (resultCount) resultCount.textContent = tfmt("ui.articles", { n: 0 });
       });
   } else {
     // All other pages: fill the header Categories menu and the footer lists.
@@ -1052,16 +1568,16 @@
 
     loadPosts()
       .then(function (posts) {
-        if (!posts.length) throw new Error("No posts yet");
+        if (!posts.length) throw new Error(t("ui.noPostsYet", "No posts yet"));
         var post = posts.filter(function (p) { return p.slug === wantedSlug; })[0] || posts[0];
         var file = post.file || ("posts/" + post.slug + ".html");
         return fetch(file, { cache: "no-store" }).then(function (response) {
-          if (!response.ok) throw new Error("Could not load the article");
+          if (!response.ok) throw new Error(t("ui.couldNotLoadArticle", "Could not load the article"));
           return response.text();
         }).then(function (html) {
           var doc = new DOMParser().parseFromString(html, "text/html");
           var body = doc.querySelector(".post-body");
-          if (!body) throw new Error("The article file has no content");
+          if (!body) throw new Error(t("ui.noContent", "The article file has no content"));
 
           // Inside posts/, cross links point at sibling files (slug.html). On post.html
           // (site root) those files live under posts/, so add the folder.
@@ -1083,7 +1599,7 @@
           setMeta('meta[name="twitter:title"]', "name", post.title + " | ApexDaily Blog");
           setMeta('meta[name="twitter:description"]', "name", description);
 
-          $("#template-category").textContent = post.category;
+          $("#template-category").textContent = post.categoryLabel || catLabel(post.category);
           $("#template-category").setAttribute("data-cat", catKey(post.category));
           $("#template-title").textContent = post.title;
           $("#template-date").textContent = formatDate(post.date);
@@ -1093,7 +1609,7 @@
           if (crumbTitle) crumbTitle.textContent = post.title;
           var crumbCat = $("#crumb-cat");
           if (crumbCat) {
-            crumbCat.textContent = post.category;
+            crumbCat.textContent = post.categoryLabel || catLabel(post.category);
             crumbCat.setAttribute("href", "index.html?category=" + encodeURIComponent(post.category));
           }
           $("#template-body").innerHTML = body.innerHTML;
@@ -1114,21 +1630,26 @@
             .slice(0, 4)
             .map(function (p) {
               var href = postHref(p);
-              return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(p.title) + "</a><span>" + escapeHtml(p.category) + " &middot; " + escapeHtml(p.readTime) + "</span></li>";
+              return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(p.title) + "</a><span>" + escapeHtml(p.categoryLabel || catLabel(p.category)) + " &middot; " + escapeHtml(p.readTime) + "</span></li>";
             })
             .join("");
 
-          initShareBlocks();
-          $("#post-status").hidden = true;
-          postView.hidden = false;
+          return window.apexLoadArticleDict(post.slug).then(function () {
+            refreshHeadTranslations(true);
+            applySourceTranslations(postView);
+            updateAutoNotice();
+            initShareBlocks();
+            $("#post-status").hidden = true;
+            postView.hidden = false;
+          });
         });
       })
       .catch(function (error) {
         var status = $("#post-status");
         if (status) {
           status.innerHTML =
-            "<strong>Could not load this article</strong>" + escapeHtml(error.message) +
-            '. <a href="index.html">Go back to all articles</a>.';
+            "<strong>" + escapeHtml(t("ui.loadArticleErrorTitle", "Could not load this article")) + "</strong> " + escapeHtml(error.message) +
+            '. <a href="index.html">' + escapeHtml(t("ui.backToAll", "Go back to all articles")) + "</a>.";
         }
       });
   }
@@ -1166,7 +1687,7 @@
         var url = btn.getAttribute("data-share-url") || (canonical && canonical.getAttribute("href")) || window.location.href;
         var report = function (ok) {
           if (!status) return;
-          status.textContent = ok ? "Link copied to your clipboard." : "Copy this link: " + url;
+          status.textContent = ok ? t("ui.copied", "Link copied to your clipboard.") : tfmt("ui.copyLink", { url: url });
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () { report(true); }, function () { report(false); });
@@ -1191,10 +1712,10 @@
 
   function trendingMeta(post) {
     var meta =
-      '<span class="badge" data-cat="' + escapeHtml(catKey(post.category)) + '">' + escapeHtml(post.category) + "</span> " +
+      '<span class="badge" data-cat="' + escapeHtml(catKey(post.category)) + '">' + escapeHtml(post.categoryLabel || catLabel(post.category)) + "</span> " +
       escapeHtml(post.readTime);
     if (typeof post.views === "number") {
-      meta += " &middot; " + post.views.toLocaleString("en-US") + (post.views === 1 ? " read" : " reads");
+      meta += " &middot; " + post.views.toLocaleString("en-US") + " " + escapeHtml(tfmt(post.views === 1 ? "ui.readCountOne" : "ui.readCount", { n: post.views.toLocaleString("en-US") }));
     }
     return meta;
   }
@@ -1247,7 +1768,7 @@
       }
       if (liveItems.length > 0) {
         $$("[data-trending-sub]").forEach(function (el) {
-          el.textContent = "Most-read guides on ApexDaily in the last 30 days. Counted from real page reads.";
+          el.textContent = t("ui.trendingNote", "Most-read guides on ApexDaily in the last 30 days. Counted from real page reads.");
         });
       }
       boxes.forEach(function (box) {
@@ -1266,14 +1787,14 @@
                   );
                 })
                 .join("")
-            : '<li class="trending-empty">No trending guides picked yet.</li>';
+            : '<li class="trending-empty">' + escapeHtml(t("ui.trendingEmpty", "No trending guides picked yet.")) + "</li>";
         } else {
           box.innerHTML = posts
             .map(function (post) {
               return (
                 '<li><a href="' + escapeHtml(postHref(post)) + '">' + escapeHtml(post.title) + "</a><span>" +
-                escapeHtml(post.category) + " &middot; " + escapeHtml(post.readTime) +
-                (typeof post.views === "number" ? " &middot; " + post.views.toLocaleString("en-US") + (post.views === 1 ? " read" : " reads") : "") +
+                escapeHtml(post.categoryLabel || catLabel(post.category)) + " &middot; " + escapeHtml(post.readTime) +
+                (typeof post.views === "number" ? " &middot; " + post.views.toLocaleString("en-US") + " " + escapeHtml(tfmt(post.views === 1 ? "ui.readCountOne" : "ui.readCount", { n: post.views.toLocaleString("en-US") })) : "") +
                 "</span></li>"
               );
             })
@@ -1283,7 +1804,7 @@
     }).catch(function () {
       boxes.forEach(function (box) {
         if (box.id === "trending-list") {
-          box.innerHTML = '<li class="trending-empty">Trending guides could not load. Open the latest guides instead.</li>';
+          box.innerHTML = '<li class="trending-empty">' + escapeHtml(t("ui.trendingError", "Trending guides could not load. Open the latest guides instead.")) + "</li>";
         } else {
           var card = box.closest(".side-card");
           if (card) card.hidden = true;

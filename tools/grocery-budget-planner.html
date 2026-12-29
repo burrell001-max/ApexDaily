@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="../feed.xml">
-  <link rel="stylesheet" href="../styles.css?v=20261230a">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
@@ -278,7 +278,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261230a" defer></script>
+  <script src="../script.js?v=20261230c" defer></script>
 <script>
 (function () {
   var form = document.getElementById("groc-form");
@@ -300,7 +300,7 @@
     document.getElementById("g-permeal").textContent = money(budget / meals);
     document.getElementById("g-weekly").textContent = money(budget);
     document.getElementById("g-monthly").textContent = money(budget * 52 / 12);
-    document.getElementById("g-meals").textContent = meals + (meals === 1 ? " meal" : " meals") + " (" + dinners + " dinners x " + people + (people === 1 ? " person)" : " people)");
+    document.getElementById("g-meals").textContent = window.apexTf ? window.apexTf(meals === 1 ? "ui.tool.oneMeal" : "ui.tool.meals", { meals: meals, dinners: dinners, people: people }) : meals + (meals === 1 ? " meal" : " meals") + " (" + dinners + " dinners x " + people + (people === 1 ? " person)" : " people)");
     result.hidden = false;
   }
   form.addEventListener("submit", function (event) { event.preventDefault(); calculate(); });

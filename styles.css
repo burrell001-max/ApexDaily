@@ -4092,3 +4092,29 @@ body.menu-open {
     outline-color: #5eead4;
   }
 }
+
+/* ---------- Automatic translation notice ---------- */
+
+.auto-translate-note {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: var(--wrap);
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  border: 2px solid var(--gold-border);
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--ink);
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  html .auto-translate-note {
+    background: #12303a;
+    border-color: #1b6b6a;
+    color: #f2f7f9;
+  }
+}

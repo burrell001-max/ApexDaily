@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="../feed.xml">
-  <link rel="stylesheet" href="../styles.css?v=20261230a">
+  <link rel="stylesheet" href="../styles.css?v=20261230b">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
@@ -275,7 +275,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261230a" defer></script>
+  <script src="../script.js?v=20261230c" defer></script>
 <script>
 (function () {
   var items = [];
@@ -293,11 +293,11 @@
       monthly += item.price;
       var li = document.createElement("li");
       var label = document.createElement("span");
-      label.textContent = item.name + " - " + money(item.price) + " / month";
+      label.textContent = item.name + " - " + (window.apexTf ? window.apexTf("ui.tool.perMonth", { amount: money(item.price) }) : money(item.price) + " / month");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tool-remove";
-      btn.textContent = "Remove";
+      btn.textContent = window.apexTs ? window.apexTs("Remove") : "Remove";
       btn.setAttribute("aria-label", "Remove " + item.name);
       btn.addEventListener("click", function () { items.splice(index, 1); render(); });
       li.appendChild(label);
@@ -307,7 +307,7 @@
     if (items.length === 0) { result.hidden = true; return; }
     document.getElementById("sub-monthly").textContent = money(monthly);
     document.getElementById("sub-yearly").textContent = money(monthly * 12);
-    document.getElementById("sub-count").textContent = items.length + (items.length === 1 ? " subscription" : " subscriptions");
+    document.getElementById("sub-count").textContent = window.apexTf ? window.apexTf(items.length === 1 ? "ui.tool.subscriptionOne" : "ui.tool.subscriptions", { n: items.length }) : items.length + (items.length === 1 ? " subscription" : " subscriptions");
     result.hidden = false;
   }
   form.addEventListener("submit", function (event) {
@@ -316,7 +316,7 @@
     var price = parseFloat(priceInput.value);
     if (!isFinite(price) || price <= 0) { hint.textContent = "Enter a monthly price above 0."; priceInput.focus(); return; }
     items.push({ name: name, price: price });
-    hint.textContent = "Added " + name + ".";
+    hint.textContent = window.apexTf ? window.apexTf("ui.tool.added", { name: name }) : "Added " + name + ".";
     form.reset();
     nameInput.focus();
     render();

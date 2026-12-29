@@ -166,15 +166,15 @@ Setup notes:
 
 ## Languages
 
-The header has a language pill (globe + code + chevron) that opens a 2-column menu. On mobile the same choice sits in the hamburger drawer as a "Language" row. The choice is saved in the browser (`localStorage` key `apexdaily-lang`) and applied on every page: the script sets `<html lang>` and `<html dir>` (Arabic is right-to-left), loads the matching `i18n/<code>.json`, and fills every element with a `data-i18n` key. Missing keys fall back to English.
+The header has a language pill (globe + code + chevron) that opens a 2-column menu. On mobile the same choice sits in the hamburger drawer as a "Language" row. The choice is saved in the browser (`localStorage` key `apexdaily-lang`) and applied on every page: the script sets `<html lang>` and `<html dir>` (Arabic is right-to-left), loads the shared dictionary `i18n/<code>.json` and the page dictionary `i18n/pages/<code>/<page-id>.json`, and translates page text, titles, descriptions, buttons, tool messages and dynamic article lists. Missing keys fall back to English. Every translated page shows a note that the translation is automatic; the English Privacy Policy and Terms of Use are the official versions.
 
 To add a language:
 
-1. Copy `i18n/en.json` to `i18n/<code>.json` and translate the values. Keep the keys unchanged.
-2. Add one line to the `LANGUAGES` array at the top of `script.js`: `{ code: "xx", name: "Native name", dir: "ltr" }` (use `"rtl"` for right-to-left languages).
-3. No HTML changes are needed. The menu and drawer list are built from the array.
+1. Add `"xx"` to `LANGS` in `scripts/i18n-lib.mjs` and a line to the `LANGUAGES` array at the top of `script.js`: `{ code: "xx", name: "Native name", dir: "ltr" }` (use `"rtl"` for right-to-left languages).
+2. Run `node scripts/i18n-extract.mjs --write` (when page text changed), then `node scripts/i18n-fill.mjs xx` and `node scripts/i18n-check.mjs`.
+3. The menu and drawer list are built from the array; no HTML changes are needed.
 
-UI strings live in the translation files. Article text and longer page copy stay in English. The cookie notice (`ads.js`) uses the same `data-i18n` keys, so it translates too.
+New articles are translated with the same commands. See [docs/translations.md](docs/translations.md) for the full workflow, safety rules and the list of protected names, links and numbers.
 
 ## Deploy to GitHub Pages
 

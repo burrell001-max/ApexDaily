@@ -1,0 +1,20 @@
+{
+  "90-minute focus timer": "temporizador de foco de 90 minutos",
+  "90-minute focus timer | ApexDaily Blog": "temporizador de foco de 90 minutos | ApexDaily Blog",
+  "A simple timer for a 90-minute focus block with a 15-minute break, an optional soft chime and a countdown in the tab title.": "Um cronômetro simples para um bloco de foco de 90 minutos com um intervalo de 15 minutos, um sinal sonoro suave opcional e uma contagem regressiva no título da guia.",
+  "Break done. Ready for another focus block.": "Pausa concluída. Pronto para outro bloco de foco.",
+  "Break running.": "Pare de correr.",
+  "Focus Timer: 90 Minutes On, 15 Minutes Off | ApexDaily Blog": "Temporizador de foco: 90 minutos ativados, 15 minutos desativados | ApexDaily Blog",
+  "Focus block": "Bloco de foco",
+  "Focus block done. Take a 15-minute break.": "Bloqueio de foco concluído. Faça uma pausa de 15 minutos.",
+  "Focus block running.": "Bloco de foco em execução.",
+  "Pause": "Pausa",
+  "Paused. Press Start to keep going.": "Pausado. Pressione Iniciar para continuar.",
+  "Press Start to begin a 90-minute focus block. While it runs, the remaining time also shows in the browser tab title, so you can see it from another tab. Press Pause to stop the clock and Start to continue. Reset puts it back to 90 minutes.": "Pressione <strong>Iniciar</strong> para iniciar um bloco de foco de 90 minutos. Durante a execução, o tempo restante também aparece no título da guia do navegador, para que você possa vê-lo em outra guia. Pressione <strong>Pause</strong> para parar o relógio e <strong>Iniciar</strong> para continuar. <strong>Redefinir</strong> retorna 90 minutos.",
+  "Read the guide: the 90-minute focus block": "Leia o guia: o bloco de foco de 90 minutos",
+  "Ready. Press Start for a 90-minute focus block, then a 15-minute break.": "Preparar. Pressione Iniciar para um bloco de foco de 90 minutos e depois um intervalo de 15 minutos.",
+  "Reset": "Reiniciar",
+  "Soft chime when a block ends": "Toque suave quando um bloco termina",
+  "Start": "Começar",
+  "When the focus block ends, the timer moves to a 15-minute break by itself. When the break ends, it is ready for another focus block. Tick Soft chime if you want a gentle two-note tone when a block ends; it is off by default and plays from your browser, with no sound files and no network.": "Quando o bloco de foco termina, o cronômetro passa sozinho para um intervalo de 15 minutos. Quando o intervalo terminar, ele estará pronto para outro bloco de foco. Marque <strong>Soft chime</strong> se desejar um tom suave de duas notas quando um bloco terminar; ele está desativado por padrão e é reproduzido no seu navegador, sem arquivos de som e sem rede."
+}
