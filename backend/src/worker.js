@@ -412,7 +412,7 @@ async function handleFacebookStart(request, env, session) {
   if (configId) {
     url.searchParams.set('config_id', configId);
   } else {
-    url.searchParams.set('scope', 'pages_show_list,pages_read_engagement,pages_manage_posts');
+    url.searchParams.set('scope', 'pages_show_list,pages_read_engagement,pages_manage_posts,business_management');
   }
   return json({ url: url.toString() });
 }
