@@ -8,7 +8,7 @@
   /* ---------- Category helpers ---------- */
 
   var CATEGORY_COLORS = {
-    productivity: ["#fef3c7", "#b45309"],
+    productivity: ["#e1f2ef", "#0f766e"],
     money: ["#dcfce7", "#166534"],
     technology: ["#dbeafe", "#1e40af"],
     health: ["#ffe4e6", "#9f1239"],
@@ -617,7 +617,7 @@
 
   function thumbSvg(category) {
     var key = catKey(category);
-    var colors = CATEGORY_COLORS[key] || ["#f1ede1", "#7a5c00"];
+    var colors = CATEGORY_COLORS[key] || ["#e8f1ef", "#0f766e"];
     var icon = CATEGORY_ICONS[key] || CATEGORY_ICONS.lifestyle;
     var label = escapeHtml(category || "Article");
     return (

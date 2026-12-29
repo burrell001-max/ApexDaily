@@ -10,10 +10,11 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `post.html` | Reusable article template (`post.html?slug=<slug>`), kept for old bookmarks. Article cards link to `posts/<slug>.html`. Loads `posts.json` and the matching file in `posts/`. |
 | `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a self-referencing canonical URL of `posts/<slug>.html`. |
 | `posts.json` | The list of posts: `slug`, `title`, `date`, `category`, `author`, `excerpt`, `readTime`, `tags`, `file`. |
-| `styles.css` | The only stylesheet. Mobile-first, cream and gold theme, Nunito from Google Fonts. |
+| `styles.css` | The only stylesheet. Mobile-first, cool teal and navy theme, Nunito from Google Fonts. |
 | `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
 | `i18n/` | One JSON file per language (`en`, `es`, `fr`, `pt`, `de`, `ar`, `hi`, `id`) with the UI strings used by `[data-i18n]` elements. |
-| `assets/logo.png` | Apex Warrior gold emblem. Used in the header, featured card, favicon and `og:image`. |
+| `assets/logo.png` | Apex Warrior emblem. Used in the header, featured card and favicon. |
+| `opengraph-image.png` | 1200x630 share image in the teal and navy palette. Used as `og:image` by every page. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
 | `subscribe.html` | Follow page. Explains the RSS feed (`feed.xml`) and the Community page. There is no email form or newsletter. The contact email is `info@apexdaily.work`. |
@@ -139,7 +140,7 @@ Every page loads Google Tag Manager container `GTM-WRWJLS34` through `consent.js
 
 ## Header, tools, community and subscribe
 
-The header, drawer and footer are the same on every page. The yellow pill header holds Community, a Tools dropdown, Guides, Blog, FAQ and a More dropdown (About, Contact, Privacy Policy, Terms of Use) on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group. The footer links About, Community, Contact, Subscribe, How it works, Privacy Policy and Terms of Use on every page. All dropdowns share one script (`.nav-dropdown`), with hover, click and keyboard support.
+The header, drawer and footer are the same on every page. The teal pill header holds Community, a Tools dropdown, Guides, Blog, FAQ and a More dropdown (About, Contact, Privacy Policy, Terms of Use) on the left, and a Free badge, Subscribe and the Start reading button on the right. On small screens everything moves into the hamburger drawer, where Tools is an expandable group. The footer links About, Community, Contact, Subscribe, How it works, Privacy Policy and Terms of Use on every page. All dropdowns share one script (`.nav-dropdown`), with hover, click and keyboard support.
 
 Free tools live in `tools/` and run fully in the browser with plain JavaScript. Results stay in memory and are not saved.
 
@@ -182,6 +183,6 @@ The site also runs locally: open `index.html` directly in a browser, or serve th
 
 ## Logo pack files in this repository
 
-Root files `Logo.tsx`, `metadata-snippet.tsx`, `theme.css`, `logo-*.webp`, `logo-1024.png`, `icon.png`, `opengraph-image.png`, `favicon-source.png` and `tools.ts` are uploads for other projects. The blog pages do not use them.
+Root files `Logo.tsx`, `metadata-snippet.tsx`, `theme.css`, `logo-*.webp`, `logo-1024.png`, `icon.png`, `favicon-source.png` and `tools.ts` are uploads for other projects. The blog pages do not use them. `opengraph-image.png` is the share image used by the pages (`og:image`).
 
 The icon files `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` are used by the HTML pages (`<link rel="icon">` and `<link rel="apple-touch-icon">`). Keep them in the root.
