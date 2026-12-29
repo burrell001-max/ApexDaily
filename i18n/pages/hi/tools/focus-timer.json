@@ -1,0 +1,20 @@
+{
+  "90-minute focus timer": "90-मिनट फोकस टाइमर",
+  "90-minute focus timer | ApexDaily Blog": "90-मिनट फोकस टाइमर | ApexDaily Blog",
+  "A simple timer for a 90-minute focus block with a 15-minute break, an optional soft chime and a countdown in the tab title.": "90 मिनट के फोकस ब्लॉक के लिए 15 मिनट के ब्रेक के साथ एक सरल टाइमर, एक वैकल्पिक नरम झंकार और टैब शीर्षक में उलटी गिनती।",
+  "Break done. Ready for another focus block.": "ब्रेक हो गया. एक और फोकस ब्लॉक के लिए तैयार.",
+  "Break running.": "ब्रेक रनिंग.",
+  "Focus Timer: 90 Minutes On, 15 Minutes Off | ApexDaily Blog": "फोकस टाइमर: 90 मिनट चालू, 15 मिनट बंद | ApexDaily Blog",
+  "Focus block": "फोकस ब्लॉक",
+  "Focus block done. Take a 15-minute break.": "फोकस ब्लॉक हो गया. 15-मिनट का ब्रेक लें।",
+  "Focus block running.": "फोकस ब्लॉक चल रहा है।",
+  "Pause": "विराम",
+  "Paused. Press Start to keep going.": "रुका हुआ. जारी रखने के लिए प्रारंभ दबाएँ.",
+  "Press Start to begin a 90-minute focus block. While it runs, the remaining time also shows in the browser tab title, so you can see it from another tab. Press Pause to stop the clock and Start to continue. Reset puts it back to 90 minutes.": "90-मिनट का फ़ोकस ब्लॉक शुरू करने के लिए <strong>प्रारंभ करें</strong> दबाएँ। जब यह चलता है, तो शेष समय ब्राउज़र टैब शीर्षक में भी दिखाई देता है, ताकि आप इसे दूसरे टैब से देख सकें। घड़ी को रोकने के लिए <strong>रोकें</strong> दबाएँ और जारी रखने के लिए <strong>प्रारंभ करें</strong> दबाएँ। <strong>रीसेट</strong> इसे वापस 90 मिनट पर ले आता है।",
+  "Read the guide: the 90-minute focus block": "गाइड पढ़ें: 90-मिनट फोकस ब्लॉक",
+  "Ready. Press Start for a 90-minute focus block, then a 15-minute break.": "तैयार। 90 मिनट के फोकस ब्लॉक के लिए स्टार्ट दबाएँ, फिर 15 मिनट के ब्रेक के लिए।",
+  "Reset": "रीसेट करें",
+  "Soft chime when a block ends": "किसी ब्लॉक के ख़त्म होने पर धीमी आवाज़",
+  "Start": "शुरू",
+  "When the focus block ends, the timer moves to a 15-minute break by itself. When the break ends, it is ready for another focus block. Tick Soft chime if you want a gentle two-note tone when a block ends; it is off by default and plays from your browser, with no sound files and no network.": "जब फ़ोकस ब्लॉक समाप्त हो जाता है, तो टाइमर अपने आप ही 15-मिनट के ब्रेक पर चला जाता है। जब ब्रेक समाप्त होता है, तो यह दूसरे फोकस ब्लॉक के लिए तैयार होता है। यदि आप किसी ब्लॉक के समाप्त होने पर हल्का दो-स्वर वाला स्वर चाहते हैं तो <strong>सॉफ्ट चाइम</strong> पर निशान लगाएं; यह डिफ़ॉल्ट रूप से बंद है और आपके ब्राउज़र से चलता है, बिना किसी ध्वनि फ़ाइल और किसी नेटवर्क के।"
+}
