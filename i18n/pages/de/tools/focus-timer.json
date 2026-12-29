@@ -1,0 +1,20 @@
+{
+  "90-minute focus timer": "90-Minuten-Fokus-Timer",
+  "90-minute focus timer | ApexDaily Blog": "90-Minuten-Fokus-Timer | ApexDaily Blog",
+  "A simple timer for a 90-minute focus block with a 15-minute break, an optional soft chime and a countdown in the tab title.": "Ein einfacher Timer für einen 90-minütigen Fokusblock mit einer 15-minütigen Pause, einem optionalen leisen Signalton und einem Countdown im Tab-Titel.",
+  "Break done. Ready for another focus block.": "Pause geschafft. Bereit für einen weiteren Fokusblock.",
+  "Break running.": "Machen Sie eine Pause beim Laufen.",
+  "Focus Timer: 90 Minutes On, 15 Minutes Off | ApexDaily Blog": "Fokus-Timer: 90 Minuten an, 15 Minuten aus | ApexDaily Blog",
+  "Focus block": "Fokusblock",
+  "Focus block done. Take a 15-minute break.": "Fokusblock fertig. Machen Sie eine 15-minütige Pause.",
+  "Focus block running.": "Fokusblock läuft.",
+  "Pause": "Pause",
+  "Paused. Press Start to keep going.": "Angehalten. Drücken Sie Start, um fortzufahren.",
+  "Press Start to begin a 90-minute focus block. While it runs, the remaining time also shows in the browser tab title, so you can see it from another tab. Press Pause to stop the clock and Start to continue. Reset puts it back to 90 minutes.": "Drücken Sie <strong>Start</strong>, um einen 90-minütigen Fokusblock zu beginnen. Während es ausgeführt wird, wird die verbleibende Zeit auch im Titel der Browser-Registerkarte angezeigt, sodass Sie sie von einer anderen Registerkarte aus sehen können. Drücken Sie <strong>Pause</strong>, um die Uhr anzuhalten, und <strong>Start</strong>, um fortzufahren. <strong>Zurücksetzen</strong> setzt die Zeit auf 90 Minuten zurück.",
+  "Read the guide: the 90-minute focus block": "Lesen Sie den Leitfaden: den 90-Minuten-Fokusblock",
+  "Ready. Press Start for a 90-minute focus block, then a 15-minute break.": "Bereit. Drücken Sie Start für einen Fokusblock von 90 Minuten und anschließend eine Pause von 15 Minuten.",
+  "Reset": "Zurücksetzen",
+  "Soft chime when a block ends": "Sanfter Signalton, wenn ein Block endet",
+  "Start": "Start",
+  "When the focus block ends, the timer moves to a 15-minute break by itself. When the break ends, it is ready for another focus block. Tick Soft chime if you want a gentle two-note tone when a block ends; it is off by default and plays from your browser, with no sound files and no network.": "Wenn der Fokusblock endet, geht der Timer von selbst zu einer Pause von 15 Minuten über. Wenn die Pause endet, ist es bereit für einen weiteren Fokusblock. Aktivieren Sie <strong>Leiser Glockenton</strong>, wenn Sie am Ende eines Blocks einen sanften Zweitonton wünschen. Es ist standardmäßig deaktiviert und wird über Ihren Browser abgespielt, ohne Sounddateien und ohne Netzwerk."
+}
