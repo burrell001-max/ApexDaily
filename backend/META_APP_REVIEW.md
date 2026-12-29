@@ -45,7 +45,8 @@ Make sure these are live and reachable:
    - **Enforce HTTPS:** On
    - **Use Strict Mode for Redirect URIs:** On
    - **Embedded Browser OAuth Login:** Off (we use a full redirect)
-3. Add the **JavaScript SDK** is not needed: the Worker builds the official login URL itself and redirects to `www.facebook.com/v23.0/dialog/oauth`.
+3. The **JavaScript SDK** is not needed: the Worker builds the official login URL itself and redirects to `www.facebook.com/v23.0/dialog/oauth`.
+4. If you use **Facebook Login for Business**: create a configuration under **Facebook Login for Business > Configurations** with **User access token** and the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. Set the configuration ID as the Worker secret `FACEBOOK_CONFIG_ID`. The Worker then sends `config_id` in the login URL instead of `scope`.
 
 ## 3. Test with your own Page (Development mode)
 

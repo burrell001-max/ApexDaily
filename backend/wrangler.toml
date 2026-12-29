@@ -30,4 +30,6 @@ FACEBOOK_REDIRECT_URI = "https://apexdaily-facebook-auto-post.saverbites.workers
 #   SESSION_SECRET         32 random bytes, base64 (signs sessions and media links)
 #   FACEBOOK_APP_ID        Meta app ID
 #   FACEBOOK_APP_SECRET    Meta app secret
+#   FACEBOOK_CONFIG_ID     Facebook Login for Business configuration ID (optional;
+#                          when set, the login dialog uses config_id instead of scope)
 #   GEMINI_API_KEY         Google AI Studio API key
