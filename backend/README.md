@@ -10,7 +10,7 @@ Cloudflare Worker + D1 + R2 + Cron Triggers. The site stays on GitHub Pages. The
 
 ## What it does
 
-- Email + password account (PBKDF2-SHA256, 150,000 rounds). Sessions use random Bearer tokens.
+- Email + password account (PBKDF2-SHA256, 100,000 rounds). Sessions use random Bearer tokens.
 - Official Facebook Login with `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. No Facebook password is ever asked for.
 - Facebook user and Page access tokens are encrypted with AES-256-GCM (`ENCRYPTION_KEY` lives only in Worker secrets).
 - 4 post types: text, photo, video and link.
@@ -141,7 +141,7 @@ It registers a throwaway account, checks sign-in, limits, validation errors, AI 
 ## Security notes
 
 - `ENCRYPTION_KEY` and `SESSION_SECRET` are Worker secrets. They never go to the browser.
-- Passwords are hashed with PBKDF2-SHA256 (150,000 rounds, per-user salt).
+- Passwords are hashed with PBKDF2-SHA256 (100,000 rounds, per-user salt; the Cloudflare Workers maximum).
 - Tokens are encrypted with AES-256-GCM. The client never receives a Facebook token.
 - CORS allows only `FRONTEND_ORIGIN`.
 - Media links are signed with HMAC-SHA256 and expire after 7 days.
