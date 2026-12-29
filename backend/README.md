@@ -63,8 +63,11 @@ wrangler login
    wrangler secret put SESSION_SECRET
    wrangler secret put FACEBOOK_APP_ID
    wrangler secret put FACEBOOK_APP_SECRET
+   wrangler secret put FACEBOOK_CONFIG_ID   # only for Facebook Login for Business
    wrangler secret put GEMINI_API_KEY
    ```
+
+   **Facebook Login for Business apps** need a configuration ID (`config_id`). In the Meta app dashboard open **Facebook Login for Business > Configurations**, press **Create configuration**, choose **User access token**, select your Pages and add the permissions `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. Copy the configuration ID and set it with `wrangler secret put FACEBOOK_CONFIG_ID`. When this secret is set, the login dialog sends `config_id` instead of `scope`. Without it, the Worker falls back to classic `scope` login.
 
 6. **Set the Facebook redirect URI** in `wrangler.toml`:
    ```toml

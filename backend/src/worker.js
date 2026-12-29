@@ -406,7 +406,14 @@ async function handleFacebookStart(request, env, session) {
   url.searchParams.set('redirect_uri', redirectUri);
   url.searchParams.set('state', state);
   url.searchParams.set('response_type', 'code');
-  url.searchParams.set('scope', 'pages_show_list,pages_read_engagement,pages_manage_posts');
+  // Facebook Login for Business uses a saved configuration (config_id).
+  // Classic Facebook Login uses the scope list instead.
+  const configId = (env.FACEBOOK_CONFIG_ID || '').trim();
+  if (configId) {
+    url.searchParams.set('config_id', configId);
+  } else {
+    url.searchParams.set('scope', 'pages_show_list,pages_read_engagement,pages_manage_posts');
+  }
   return json({ url: url.toString() });
 }
 
