@@ -4048,4 +4048,11 @@ body.menu-open {
   html .fb-pill.scheduled { background: #2b1d16; border-color: #7a4530; color: #ffc4ad; }
   html .fb-pill.draft { background: #1a2b3d; color: #cbd8e2; }
   html .fb-post-err { color: #ffb3d0; }
+
+  /* Focus rings on cards and menus: navy would vanish on the dark surface. */
+  html .lang-option:focus-visible,
+  html .drawer-lang-toggle:focus-visible,
+  html .drawer-lang-option:focus-visible {
+    outline-color: #5eead4;
+  }
 }
