@@ -13,8 +13,9 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `styles.css` | The only stylesheet. Mobile-first, cool teal and navy theme, Nunito from Google Fonts. |
 | `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
 | `i18n/` | One JSON file per language (`en`, `es`, `fr`, `pt`, `de`, `ar`, `hi`, `id`) with the UI strings used by `[data-i18n]` elements. |
-| `assets/logo.png` | Full Apex Warrior emblem (512x512). Used in the featured card, post cards, footer, author line and JSON-LD `logo`. |
+| `assets/logo.png` | Full Apex Warrior emblem (512x512, 442 KB). Used only as the JSON-LD `logo` URL. |
 | `assets/logo-header.webp` | Small logo (192x192, 16 KB, WebP) made from `assets/logo.png`. Used in the header, footer, author line and author box of every page instead of the full file, so pages load faster. |
+| `assets/logo-hero.webp` | Homepage card logo (396x396, 61 KB, WebP) made from `assets/logo.png`. Used in the big homepage card at 132px, with three times the pixels for sharp screens. |
 | `opengraph-image.png` | 1200x630 share image in the teal and navy palette. Used as `og:image` by every page. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
