@@ -449,6 +449,13 @@
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
   <script type="module">
   const $ = (id) => document.getElementById(id);
+  const T = (key, fallback, vars) => {
+    if (window.apexTf) {
+      const out = window.apexTf(key, vars || {});
+      if (out && out !== key) return out;
+    }
+    return String(fallback || '').replace(/\{(\w+)\}/g, (m, name) => (vars && name in vars ? String(vars[name]) : m));
+  };
   const MAX_BYTES = 600 * 1024 * 1024;
   const MAX_SECONDS = 30 * 60;
   const TARGET_PREVIEW_W = 540, TARGET_PREVIEW_H = 960;
@@ -485,18 +492,24 @@
   }
 
   /* ---------- device check ---------- */
+  let deviceWarn = false;
   (function deviceCheck() {
     const mem = navigator.deviceMemory || 0;
     const cores = navigator.hardwareConcurrency || 0;
     const low = (mem && mem <= 4) || (cores && cores <= 2);
     if (low) {
-      $('dev-warn').textContent = 'This device looks low on memory or speed. The tool still works, but transcription and export are slower. Use the fast speech model and clips under 30 seconds for the best result.';
+      deviceWarn = true;
       $('dev-warn').hidden = false;
       $('model-select').value = 'tiny';
     } else if (mem && mem >= 8) {
       $('model-select').value = 'base';
     }
   })();
+  function updateDeviceWarn() {
+    if (!deviceWarn) return;
+    $('dev-warn').textContent = T('ui.sm.deviceWarn', 'This device looks low on memory or speed. The tool still works, but transcription and export are slower. Use the fast speech model and clips under 30 seconds for the best result.');
+  }
+  if (window.apexLangReady) window.apexLangReady.then(updateDeviceWarn);
 
   /* ---------- file choice ---------- */
   const VIDEO_EXT = /\.(mp4|webm|mov|m4v|mkv|avi)$/i;
@@ -508,19 +521,19 @@
     const f = $('file-input').files && $('file-input').files[0];
     if (!f) { $('btn-transcribe').disabled = true; return; }
     if (!(f.type && f.type.startsWith('video/')) && !VIDEO_EXT.test(f.name)) {
-      showErr('Unsupported format. Choose a video file: MP4, WebM or MOV.');
+      showErr(T('ui.sm.unsupportedFormat', 'Unsupported format. Choose a video file: MP4, WebM or MOV.'));
       $('btn-transcribe').disabled = true;
-      $('file-info').textContent = 'No video chosen yet.';
+      $('file-info').textContent = T('ui.sm.noVideoChosen', 'No video chosen yet.');
       return;
     }
     if (f.size > MAX_BYTES) {
-      showErr('File too large. This tool works with videos up to 600 MB. Cut the video into shorter parts and try again.');
+      showErr(T('ui.sm.fileTooLarge', 'File too large. This tool works with videos up to 600 MB. Cut the video into shorter parts and try again.'));
       $('btn-transcribe').disabled = true;
-      $('file-info').textContent = 'File is too large.';
+      $('file-info').textContent = T('ui.sm.fileIsTooLarge', 'File is too large.');
       return;
     }
     state.file = f;
-    $('file-info').textContent = f.name + ' — ' + (f.size / (1024 * 1024)).toFixed(1) + ' MB. Checking the video...';
+    $('file-info').textContent = T('ui.sm.checkingVideo', '{name} — {size} MB. Checking the video...', { name: f.name, size: (f.size / (1024 * 1024)).toFixed(1) });
     $('btn-transcribe').disabled = true;
     // Probe duration and decodability through a temporary video element.
     const url = URL.createObjectURL(f);
@@ -531,22 +544,22 @@
       URL.revokeObjectURL(url);
       if (!ok) {
         showErr(msg);
-        $('file-info').textContent = 'This file cannot be used.';
+        $('file-info').textContent = T('ui.sm.fileCannotBeUsed', 'This file cannot be used.');
         return;
       }
-      $('file-info').textContent = f.name + ' — ' + (f.size / (1024 * 1024)).toFixed(1) + ' MB, ' + fmt(state.duration) + ' long. Ready to transcribe.';
+      $('file-info').textContent = T('ui.sm.readyToTranscribe', '{name} — {size} MB, {duration} long. Ready to transcribe.', { name: f.name, size: (f.size / (1024 * 1024)).toFixed(1), duration: fmt(state.duration) });
       $('btn-transcribe').disabled = false;
     };
-    const timer = setTimeout(() => done(false, 'This video is taking too long to open. The format may be unsupported or the file may be broken. Try an MP4 (H.264).'), 12000);
+    const timer = setTimeout(() => done(false, T('ui.sm.videoOpenTimeout', 'This video is taking too long to open. The format may be unsupported or the file may be broken. Try an MP4 (H.264).')), 12000);
     probe.onloadedmetadata = () => {
       clearTimeout(timer);
       state.duration = isFinite(probe.duration) ? probe.duration : 0;
-      if (!state.duration || state.duration < 1) { done(false, 'Unsupported format or broken video. Try an MP4 (H.264).'); return; }
-      if (state.duration > MAX_SECONDS) { done(false, 'Video too long. This tool works with videos up to 30 minutes. (' + fmt(state.duration) + ' found.)'); return; }
-      if (state.duration < 20) { done(false, 'Video too short. Shorts need 20 to 60 seconds, so the video must be at least 20 seconds long.'); return; }
+      if (!state.duration || state.duration < 1) { done(false, T('ui.sm.unsupportedOrBroken', 'Unsupported format or broken video. Try an MP4 (H.264).')); return; }
+      if (state.duration > MAX_SECONDS) { done(false, T('ui.sm.videoTooLong', 'Video too long. This tool works with videos up to 30 minutes. ({duration} found.)', { duration: fmt(state.duration) })); return; }
+      if (state.duration < 20) { done(false, T('ui.sm.videoTooShort', 'Video too short. Shorts need 20 to 60 seconds, so the video must be at least 20 seconds long.')); return; }
       done(true);
     };
-    probe.onerror = () => { clearTimeout(timer); done(false, 'Unsupported format. Your browser cannot open this video. Try an MP4 (H.264) or WebM.'); };
+    probe.onerror = () => { clearTimeout(timer); done(false, T('ui.sm.browserCannotOpen', 'Unsupported format. Your browser cannot open this video. Try an MP4 (H.264) or WebM.')); };
     probe.src = url;
   });
 
@@ -618,7 +631,7 @@
     $('btn-reset').hidden = false;
     state.busy = true; state.cancel = false;
     try {
-      setProgress(2, 'Reading the audio track...');
+      setProgress(2, T('ui.sm.readingAudio', 'Reading the audio track...'));
       let audio;
       try {
         const dec = await decodeAudio(file);
@@ -627,15 +640,15 @@
       } catch (e) {
         throw new Error('AUDIO');
       }
-      setProgress(8, 'Downloading the speech model (first run only)...');
+      setProgress(8, T('ui.sm.downloadingModel', 'Downloading the speech model (first run only)...'));
       const modelSize = $('model-select').value;
       let lastPct = -1;
       let transcriber;
       try {
         transcriber = await loadTranscriber(modelSize, (p, fileName) => {
           const overall = 8 + p * 0.17;
-          if (p >= 99) setProgress(overall, 'Speech model is ready.');
-          else if (p - lastPct > 4) { lastPct = p; setProgress(overall, 'Downloading the speech model: ' + Math.round(p) + '% (' + fileName + ')'); }
+          if (p >= 99) setProgress(overall, T('ui.sm.modelReady', 'Speech model is ready.'));
+          else if (p - lastPct > 4) { lastPct = p; setProgress(overall, T('ui.sm.downloadingModelProgress', 'Downloading the speech model: {percent}% ({file})', { percent: Math.round(p), file: fileName })); }
         });
       } catch (e) {
         throw new Error('MODEL');
@@ -650,7 +663,7 @@
         const start = i * chunkLen, end = Math.min(audio.length, start + chunkLen);
         const slice = audio.subarray(start, end);
         if (slice.length < rate * 0.3) continue;
-        setProgress(25 + (i / total) * 68, 'Transcribing part ' + (i + 1) + ' of ' + total + '... (' + Math.round(((i) / total) * 100) + '%)');
+        setProgress(25 + (i / total) * 68, T('ui.sm.transcribingPart', 'Transcribing part {part} of {total}... ({percent}%)', { part: i + 1, total: total, percent: Math.round((i / total) * 100) }));
         const opts = { return_timestamps: 'word', chunk_length_s: 30, task: 'transcribe' };
         if (state.language) opts.language = state.language;
         let out;
@@ -687,22 +700,22 @@
         if (i + 1 < words.length && words[i].end > words[i + 1].start) words[i].end = words[i + 1].start;
       }
       state.words = words;
-      setProgress(95, 'Finding the best 20 to 60 second clips...');
+      setProgress(95, T('ui.sm.findingClips', 'Finding the best 20 to 60 second clips...'));
       await new Promise(r => setTimeout(r, 30));
       buildSentences();
       state.clips = pickClips(5);
-      setProgress(100, 'Done: ' + words.length + ' words, ' + state.clips.length + ' suggested clips.');
+      setProgress(100, T('ui.sm.transcribeDone', 'Done: {words} words, {clips} suggested clips.', { words: words.length, clips: state.clips.length }));
       renderClips();
       $('clips-section').classList.remove('sm-hidden');
       $('clips-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (performance.now() - started < 0) console.log('fast');
     } catch (e) {
       const code = String(e && e.message || e);
-      if (code === 'AUDIO') showErr('Could not read the audio track from this video. The format may be unsupported or the video may have no sound. Try an MP4 (H.264) with AAC audio.');
-      else if (code === 'MODEL') showErr('Could not download the speech model. Check your internet connection and reload the page. If the device is low on memory, choose the fast speech model.');
-      else if (code === 'EMPTY') showErr('No speech was found in this video. Check that the video has clear speech and choose the right spoken language.');
-      else if (code === 'CANCELLED') showErr('Cancelled.');
-      else showErr('Something went wrong: ' + code);
+      if (code === 'AUDIO') showErr(T('ui.sm.audioError', 'Could not read the audio track from this video. The format may be unsupported or the video may have no sound. Try an MP4 (H.264) with AAC audio.'));
+      else if (code === 'MODEL') showErr(T('ui.sm.modelError', 'Could not download the speech model. Check your internet connection and reload the page. If the device is low on memory, choose the fast speech model.'));
+      else if (code === 'EMPTY') showErr(T('ui.sm.noSpeech', 'No speech was found in this video. Check that the video has clear speech and choose the right spoken language.'));
+      else if (code === 'CANCELLED') showErr(T('ui.sm.cancelled', 'Cancelled.'));
+      else showErr(T('ui.sm.somethingWentWrong', 'Something went wrong: {code}', { code: code }));
       $('progress-wrap').hidden = true;
     } finally {
       $('btn-transcribe').disabled = false;
@@ -823,17 +836,17 @@
 
   function clipReasons(sents, scores, i, j) {
     const out = [];
-    if (/\?["')\]]*$/.test(sents[i].text)) out.push('Opens with a question');
-    else if (OPENERS.test(sents[i].text)) out.push('Strong opening');
+    if (/\?["')\]]*$/.test(sents[i].text)) out.push(T('ui.sm.reasonQuestionOpen', 'Opens with a question'));
+    else if (OPENERS.test(sents[i].text)) out.push(T('ui.sm.reasonStrongOpen', 'Strong opening'));
     let questions = 0, points = 0, longestPause = 0;
     for (let k = i; k <= j; k++) {
       if (/\?["')\]]*$/.test(sents[k].text)) questions++;
       if (/\b\d+\b|\b(because|rule|secret|mistake|tip|step|reason|example|first|second|third)\b/i.test(sents[k].text)) points++;
       if (k > i) longestPause = Math.max(longestPause, sents[k].start - sents[k - 1].end);
     }
-    if (questions > 0) out.push(questions + (questions === 1 ? ' question' : ' questions'));
-    if (points > 0) out.push(points + ' clear ' + (points === 1 ? 'point' : 'points'));
-    out.push(longestPause < 1 ? 'No long pauses' : longestPause < 2 ? 'Short pauses' : 'Has a pause');
+    if (questions > 0) out.push(questions === 1 ? T('ui.sm.reasonQuestionOne', '1 question') : T('ui.sm.reasonQuestions', '{n} questions', { n: questions }));
+    if (points > 0) out.push(points === 1 ? T('ui.sm.reasonPointOne', '1 clear point') : T('ui.sm.reasonPoints', '{n} clear points', { n: points }));
+    out.push(longestPause < 1 ? T('ui.sm.noLongPauses', 'No long pauses') : longestPause < 2 ? T('ui.sm.shortPauses', 'Short pauses') : T('ui.sm.hasPause', 'Has a pause'));
     return out.slice(0, 3);
   }
 
@@ -871,11 +884,15 @@
   });
 
   /* ---------- render clip cards ---------- */
+  function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function renderClips() {
     const grid = $('clips-grid');
     grid.innerHTML = '';
     if (!state.clips.length) {
-      grid.innerHTML = '<p class="sm-note">No 20 to 60 second clip with full sentences was found. Try a longer video with clear speech.</p>';
+      const empty = document.createElement('p');
+      empty.className = 'sm-note';
+      empty.textContent = T('ui.sm.noClipsFound', 'No 20 to 60 second clip with full sentences was found. Try a longer video with clear speech.');
+      grid.appendChild(empty);
       return;
     }
     state.clips.forEach((clip, idx) => {
@@ -883,7 +900,7 @@
       card.className = 'sm-clip';
       const top = document.createElement('div');
       top.className = 'sm-clip-top';
-      top.innerHTML = '<span class="sm-clip-num">Short ' + (idx + 1) + '</span><span class="sm-clip-dur">' + fmt(clip.end - clip.start) + '</span>';
+      top.innerHTML = '<span class="sm-clip-num">' + escHtml(T('ui.sm.shortN', 'Short {n}', { n: idx + 1 })) + '</span><span class="sm-clip-dur">' + fmt(clip.end - clip.start) + '</span>';
       const canvas = document.createElement('canvas');
       canvas.width = 270; canvas.height = 480;
       const title = document.createElement('p');
@@ -895,7 +912,7 @@
       const actions = document.createElement('div');
       actions.className = 'sm-clip-actions';
       const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'btn btn-gold'; btn.textContent = 'Edit & preview';
+      btn.type = 'button'; btn.className = 'btn btn-gold'; btn.textContent = T('ui.sm.editPreview', 'Edit & preview');
       btn.addEventListener('click', () => openEditor(idx));
       actions.appendChild(btn);
       card.append(top, canvas, title, why, actions);
@@ -1072,7 +1089,7 @@
     state.activeClip = idx;
     const clip = currentClip();
     $('editor-section').classList.remove('sm-hidden');
-    $('editor-title').textContent = '3. Edit and preview short ' + (idx + 1);
+    $('editor-title').textContent = T('ui.sm.editPreviewTitle', '3. Edit and preview short {n}', { n: idx + 1 });
     document.querySelectorAll('.sm-clip').forEach((c, i) => c.classList.toggle('is-active', i === idx));
     if (!state.srcUrl) {
       state.srcUrl = URL.createObjectURL(state.file);
@@ -1100,7 +1117,7 @@
     $('start-val').textContent = fmt(clip.start);
     $('end-val').textContent = fmt(clip.end);
     const len = clip.end - clip.start;
-    $('len-note').textContent = 'Length: ' + len.toFixed(1) + ' s' + (len < 20 || len > 60 ? ' (outside the 20 to 60 s range)' : '');
+    $('len-note').textContent = (len < 20 || len > 60) ? T('ui.sm.lengthOutside', 'Length: {length} s (outside the 20 to 60 s range)', { length: len.toFixed(1) }) : T('ui.sm.length', 'Length: {length} s', { length: len.toFixed(1) });
     // vertical crop only matters when the source is taller than 9:16
     const vertical = video.videoWidth && video.videoHeight && (video.videoWidth / video.videoHeight) < 9 / 16;
     $('crop-y-wrap').hidden = !vertical;
@@ -1136,16 +1153,16 @@
     if (video.currentTime < clip.start - 0.05 || video.currentTime >= clip.end - 0.05) video.currentTime = clip.start;
     video.play().then(() => {
       state.playing = true;
-      $('btn-play').textContent = 'Pause preview';
+      $('btn-play').textContent = T('ui.sm.pausePreview', 'Pause preview');
       requestAnimationFrame(loopPreview);
     }).catch(() => {
-      showErr('The browser blocked video playback. Tap "Play preview" again.');
+      showErr(T('ui.sm.playbackBlocked', 'The browser blocked video playback. Tap "Play preview" again.'));
     });
   }
   function stopPreview() {
     state.playing = false;
     video.pause();
-    $('btn-play').textContent = 'Play preview';
+    $('btn-play').textContent = T('ui.sm.playPreview', 'Play preview');
     redrawPreview();
   }
   function loopPreview() {
@@ -1214,7 +1231,10 @@
     const wrap = $('word-editor');
     wrap.innerHTML = '';
     if (!words.length) {
-      wrap.innerHTML = '<p class="sm-note">No caption words in this range. Move the start or end.</p>';
+      const empty = document.createElement('p');
+      empty.className = 'sm-note';
+      empty.textContent = T('ui.sm.noWordsInRange', 'No caption words in this range. Move the start or end.');
+      wrap.appendChild(empty);
       return;
     }
     words.forEach(w => {
@@ -1226,7 +1246,7 @@
       const input = document.createElement('input');
       input.type = 'text';
       input.value = w.text;
-      input.setAttribute('aria-label', 'Caption word at ' + fmt(w.start));
+      input.setAttribute('aria-label', T('ui.sm.captionWordAt', 'Caption word at {time}', { time: fmt(w.start) }));
       input.addEventListener('input', () => {
         const v = input.value.trim();
         if (v) { w.text = v; w.edited = true; redrawPreview(); }
@@ -1289,7 +1309,7 @@
     if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) throw new Error('FFMPEG_LIB');
     const ffmpeg = new window.FFmpegWASM.FFmpeg();
     const base = new URL('vendor/ffmpeg/', location.href).href;
-    onProgress && onProgress('Loading the video engine (about 32 MB, first run only)...');
+    onProgress && onProgress(T('ui.sm.loadingEngine', 'Loading the video engine (about 32 MB, first run only)...'));
     const coreURL = await toBlobURLFor(base + 'ffmpeg-core.js', 'text/javascript');
     const wasmURL = await toBlobURLFor(base + 'ffmpeg-core.wasm', 'application/wasm');
     await ffmpeg.load({ coreURL, wasmURL });
@@ -1302,13 +1322,13 @@
     const clip = currentClip();
     if (!clip) return;
     const dur = clip.end - clip.start;
-    if (dur < 1) { showErr('The clip is too short to export.'); return; }
-    if (dur > 62) { showErr('The clip is longer than 60 seconds. Shorten it before export.'); return; }
+    if (dur < 1) { showErr(T('ui.sm.clipTooShort', 'The clip is too short to export.')); return; }
+    if (dur > 62) { showErr(T('ui.sm.clipTooLong', 'The clip is longer than 60 seconds. Shorten it before export.')); return; }
     state.exporting = true;
     stopPreview();
     clearErr();
     const btn = $('btn-download');
-    btn.disabled = true; btn.textContent = 'Exporting...';
+    btn.disabled = true; btn.textContent = T('ui.sm.exporting', 'Exporting...');
     const logEl = $('export-log');
     logEl.hidden = false; logEl.textContent = '';
     const log = (m) => { logEl.textContent += (logEl.textContent ? '\n' : '') + m; logEl.scrollTop = logEl.scrollHeight; };
@@ -1316,7 +1336,7 @@
       const ffmpeg = await loadFFmpeg(log);
       const ext = (state.file.name.match(/\.[a-z0-9]+$/i) || ['.mp4'])[0].toLowerCase();
       const inName = 'input' + (['.mp4', '.webm', '.mov', '.m4v', '.mkv'].includes(ext) ? ext : '.mp4');
-      log('Copying the video into the cutting engine (stays on this device)...');
+      log(T('ui.sm.logCopying', 'Copying the video into the cutting engine (stays on this device)...'));
       await ffmpeg.writeFile(inName, new Uint8Array(await state.file.arrayBuffer()));
       // font for captions
       try {
@@ -1324,7 +1344,7 @@
         if (!fontResp.ok) throw new Error('font ' + fontResp.status);
         try { await ffmpeg.createDir('tmp'); } catch (e) { /* folder may already exist */ }
         await ffmpeg.writeFile('tmp/Lato-Black.ttf', new Uint8Array(await fontResp.arrayBuffer()));
-      } catch (e) { log('Font not loaded: ' + e.message); }
+      } catch (e) { log(T('ui.sm.logFontNotLoaded', 'Font not loaded: {error}', { error: e.message })); }
       const words = clipWords(clip).map(w => ({ text: w.text, start: w.start, end: w.end }));
       if (!words.length) throw new Error('NO_CAPTIONS');
       await ffmpeg.writeFile('captions.ass', buildAss(clip, words));
@@ -1352,12 +1372,12 @@
       const onProg = (ev) => {
         if (ev && typeof ev.progress === 'number' && ev.progress > 0) {
           const p = Math.min(100, ev.progress * 100);
-          log('Exporting: ' + p.toFixed(0) + '% (the engine is single-threaded, so give it a moment)');
+          log(T('ui.sm.logExporting', 'Exporting: {percent}% (the engine is single-threaded, so give it a moment)', { percent: p.toFixed(0) }));
         }
       };
       ffmpeg.on('log', onLog);
       ffmpeg.on('progress', onProg);
-      log('Cutting, cropping to 9:16 and burning the captions...');
+      log(T('ui.sm.logCutting', 'Cutting, cropping to 9:16 and burning the captions...'));
       const code = await ffmpeg.exec(args);
       ffmpeg.off('log', onLog);
       ffmpeg.off('progress', onProg);
@@ -1367,7 +1387,7 @@
       }
       const data = await ffmpeg.readFile('out.mp4');
       const blob = new Blob([data.buffer], { type: 'video/mp4' });
-      log('Done. Saving short ' + (state.activeClip + 1) + ' (' + (blob.size / (1024 * 1024)).toFixed(1) + ' MB)...');
+      log(T('ui.sm.logSaving', 'Done. Saving short {n} ({size} MB)...', { n: state.activeClip + 1, size: (blob.size / (1024 * 1024)).toFixed(1) }));
       const a = document.createElement('a');
       const url = URL.createObjectURL(blob);
       a.href = url;
@@ -1378,16 +1398,16 @@
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       // clean up files in the virtual filesystem
       try { await ffmpeg.deleteFile(inName); await ffmpeg.deleteFile('out.mp4'); await ffmpeg.deleteFile('captions.ass'); } catch (e) {}
-      log('Short saved to your downloads.');
+      log(T('ui.sm.shortSaved', 'Short saved to your downloads.'));
     } catch (e) {
       const code = String(e && e.message || e);
-      if (code === 'NO_CAPTIONS') showErr('This clip has no caption words. Move the start or end to include speech.');
-      else if (code === 'FFMPEG_FAILED') showErr('The export failed. The video may use a codec the browser engine cannot read. Try an MP4 (H.264).');
-      else showErr('Could not export: ' + code + '. Reload the page and try again.');
-      log('Export failed: ' + code);
+      if (code === 'NO_CAPTIONS') showErr(T('ui.sm.clipNoWords', 'This clip has no caption words. Move the start or end to include speech.'));
+      else if (code === 'FFMPEG_FAILED') showErr(T('ui.sm.exportFailed', 'The export failed. The video may use a codec the browser engine cannot read. Try an MP4 (H.264).'));
+      else showErr(T('ui.sm.couldNotExport', 'Could not export: {error}. Reload the page and try again.', { error: code }));
+      log(T('ui.sm.logExportFailed', 'Export failed: {error}', { error: code }));
     } finally {
       state.exporting = false;
-      btn.disabled = false; btn.textContent = 'Download short (MP4)';
+      btn.disabled = false; btn.textContent = T('ui.sm.downloadShort', 'Download short (MP4)');
     }
   }
   $('btn-download').addEventListener('click', exportClip);

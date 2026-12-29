@@ -466,7 +466,15 @@
   const API = (window.APEX_FB_API_URL || '').replace(/\/+$/, '');
   const TOKEN_KEY = 'apex-fb-token';
   const $ = (id) => document.getElementById(id);
+  const T = (key, fallback, vars) => {
+    if (window.apexTf) {
+      const out = window.apexTf(key, vars || {});
+      if (out && out !== key) return out;
+    }
+    return String(fallback || '').replace(/\{(\w+)\}/g, (m, name) => (vars && name in vars ? String(vars[name]) : m));
+  };
   const state = { token: localStorage.getItem(TOKEN_KEY) || '', me: null, pages: [], fbPages: [], editing: null, media: null, authMode: 'login', poll: null };
+  let bootNote = null;
 
   function msg(el, text, kind) {
     el.textContent = text || '';
@@ -505,11 +513,9 @@
     const fb = params.get('fb');
     if (fb) {
       history.replaceState(null, '', location.pathname);
-      setTimeout(() => {
-        if (fb === 'connected') msg($('fb-app-msg'), 'Facebook connected. Press "Choose a Page" to add your Page.', 'ok');
-        else if (fb === 'denied') msg($('fb-app-msg'), 'Facebook login was cancelled. Nothing changed.', 'err');
-        else msg($('fb-app-msg'), 'Facebook login did not finish. Try again.', 'err');
-      }, 0);
+      if (fb === 'connected') bootNote = { key: 'ui.fb.connected', fallback: 'Facebook connected. Press "Choose a Page" to add your Page.', kind: 'ok' };
+      else if (fb === 'denied') bootNote = { key: 'ui.fb.loginCancelled', fallback: 'Facebook login was cancelled. Nothing changed.', kind: 'err' };
+      else bootNote = { key: 'ui.fb.loginFailed', fallback: 'Facebook login did not finish. Try again.', kind: 'err' };
     }
     if (state.token) refresh(); else showAuth();
   }
@@ -539,13 +545,13 @@
     state.authMode = mode;
     $('tab-login').setAttribute('aria-selected', mode === 'login' ? 'true' : 'false');
     $('tab-register').setAttribute('aria-selected', mode === 'register' ? 'true' : 'false');
-    $('fb-auth-submit').textContent = mode === 'login' ? 'Sign in' : 'Create account';
+    $('fb-auth-submit').textContent = mode === 'login' ? T('ui.fb.signIn', 'Sign in') : T('ui.fb.createAccount', 'Create account');
     msg($('fb-auth-msg'), '');
   }
   $('fb-auth-submit').addEventListener('click', async () => {
     const email = $('fb-email').value.trim();
     const password = $('fb-password').value;
-    if (!email || !password) { msg($('fb-auth-msg'), 'Enter your email and password.', 'err'); return; }
+    if (!email || !password) { msg($('fb-auth-msg'), T('ui.fb.enterEmailPassword', 'Enter your email and password.'), 'err'); return; }
     $('fb-auth-submit').disabled = true;
     try {
       const data = await api(state.authMode === 'login' ? '/api/auth/login' : '/api/auth/register', { method: 'POST', body: { email, password } });
@@ -554,8 +560,6 @@
       $('fb-password').value = '';
       msg($('fb-auth-msg'), '');
       await refresh();
-      const pending = $('fb-app-msg').textContent;
-      if (pending && !pending.includes('cancelled')) msg($('fb-app-msg'), pending, 'ok');
     } catch (e) {
       msg($('fb-auth-msg'), e.message, 'err');
     } finally { $('fb-auth-submit').disabled = false; }
@@ -571,12 +575,13 @@
     $('fb-auth-card').hidden = true;
     $('fb-dashboard').hidden = false;
     $('fb-user-email').textContent = state.me.user.email;
+    if (bootNote) msg($('fb-app-msg'), T(bootNote.key, bootNote.fallback), bootNote.kind);
     // "Posts sent" shows only a real number from the server.
     const sent = state.me.stats && typeof state.me.stats.posts_sent === 'number' ? state.me.stats.posts_sent : null;
     if (sent !== null) { $('fb-sent-count').textContent = String(sent); $('fb-sent-wrap').hidden = false; }
     else $('fb-sent-wrap').hidden = true;
     const lim = state.me.limits, use = state.me.usage;
-    $('fb-usage').textContent = 'Usage today: ' + use.posts_today + '/' + lim.posts_per_day + ' posts, ' + use.ai_drafts_today + '/' + lim.ai_drafts_per_day + ' AI drafts. This month: ' + use.posts_this_month + '/' + lim.posts_per_month + ' posts.';
+    $('fb-usage').textContent = T('ui.fb.usage', 'Usage today: {today}/{perDay} posts, {draftsToday}/{draftsPerDay} AI drafts. This month: {month}/{perMonth} posts.', { today: use.posts_today, perDay: lim.posts_per_day, draftsToday: use.ai_drafts_today, draftsPerDay: lim.ai_drafts_per_day, month: use.posts_this_month, perMonth: lim.posts_per_month });
     renderPages();
     renderReconnect();
     syncComposer();
@@ -601,9 +606,9 @@
     const expiring = state.pages.filter(p => p.expiring_soon && !p.needs_reconnect);
     const fbExpired = state.me.user.facebook_connected && state.me.user.facebook_token_expires_at && new Date(state.me.user.facebook_token_expires_at).getTime() < Date.now();
     let html = '';
-    if (broken.length) html += '<div class="fb-warn">Reconnect needed for: ' + broken.map(p => esc(p.name)).join(', ') + '. Press "Reconnect" on the Page, or connect Facebook again. Scheduled posts for this Page will fail until you do.</div>';
-    if (expiring.length) html += '<div class="fb-warn">The Facebook token for ' + expiring.map(p => esc(p.name)).join(', ') + ' expires within 7 days. Press "Reconnect" to renew it now.</div>';
-    if (fbExpired) html += '<div class="fb-warn">Your Facebook login expired. Press "Connect Facebook" to sign in again and refresh your Pages.</div>';
+    if (broken.length) html += '<div class="fb-warn">' + esc(T('ui.fb.reconnectNeeded', 'Reconnect needed for: {pages}. Press "Reconnect" on the Page, or connect Facebook again. Scheduled posts for this Page will fail until you do.', { pages: broken.map(p => p.name).join(', ') })) + '</div>';
+    if (expiring.length) html += '<div class="fb-warn">' + esc(T('ui.fb.tokenExpiring', 'The Facebook token for {pages} expires within 7 days. Press "Reconnect" to renew it now.', { pages: expiring.map(p => p.name).join(', ') })) + '</div>';
+    if (fbExpired) html += '<div class="fb-warn">' + esc(T('ui.fb.loginExpired', 'Your Facebook login expired. Press "Connect Facebook" to sign in again and refresh your Pages.')) + '</div>';
     box.innerHTML = html;
     box.hidden = !html;
   }
@@ -611,27 +616,27 @@
   function renderPages() {
     const wrap = $('fb-pages-list');
     if (!state.pages.length) {
-      wrap.innerHTML = '<p class="fb-empty">No Page connected yet. Press "Connect Facebook", then pick your Page.</p>';
+      wrap.innerHTML = '<p class="fb-empty">' + esc(T('ui.fb.noPageConnected', 'No Page connected yet. Press "Connect Facebook", then pick your Page.')) + '</p>';
     } else {
       const cur = $('fb-page-select').value;
       wrap.innerHTML = state.pages.map(p => {
-        const status = p.needs_reconnect ? 'Needs reconnect' : (p.expiring_soon ? 'Token expires soon' : 'Connected · ' + fmtDate(p.connected_at));
+        const status = p.needs_reconnect ? T('ui.fb.statusNeedsReconnect', 'Needs reconnect') : (p.expiring_soon ? T('ui.fb.statusExpiring', 'Token expires soon') : T('ui.fb.statusConnected', 'Connected · {date}', { date: fmtDate(p.connected_at) }));
         return '<div class="fb-page' + (p.id === cur ? ' is-active' : '') + '" data-id="' + esc(p.id) + '">' +
-          '<div class="fb-page-info"><span class="fb-page-name">' + esc(p.name) + '</span><span class="fb-page-meta">' + esc(p.category || 'Facebook Page') + ' · ' + esc(status) + '</span></div>' +
+          '<div class="fb-page-info"><span class="fb-page-name">' + esc(p.name) + '</span><span class="fb-page-meta">' + esc(p.category || T('ui.fb.facebookPage', 'Facebook Page')) + ' · ' + esc(status) + '</span></div>' +
           '<div class="fb-page-actions">' +
-            '<button type="button" class="fb-mini" data-act="select" data-id="' + esc(p.id) + '">' + (p.id === cur ? 'Selected' : 'Use this Page') + '</button>' +
-            '<button type="button" class="fb-mini" data-act="refresh" data-id="' + esc(p.id) + '">' + (p.needs_reconnect ? 'Reconnect' : 'Refresh token') + '</button>' +
-            '<button type="button" class="fb-mini danger" data-act="disconnect" data-id="' + esc(p.id) + '">Disconnect</button>' +
+            '<button type="button" class="fb-mini" data-act="select" data-id="' + esc(p.id) + '">' + esc(p.id === cur ? T('ui.fb.selected', 'Selected') : T('ui.fb.usePage', 'Use this Page')) + '</button>' +
+            '<button type="button" class="fb-mini" data-act="refresh" data-id="' + esc(p.id) + '">' + esc(p.needs_reconnect ? T('ui.fb.reconnect', 'Reconnect') : T('ui.fb.refreshToken', 'Refresh token')) + '</button>' +
+            '<button type="button" class="fb-mini danger" data-act="disconnect" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.disconnect', 'Disconnect')) + '</button>' +
           '</div></div>';
       }).join('');
       wrap.querySelectorAll('button[data-act]').forEach(b => b.addEventListener('click', () => pageAction(b.dataset.act, b.dataset.id)));
     }
     const sel = $('fb-page-select');
-    sel.innerHTML = state.pages.length ? state.pages.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('') : '<option value="">Connect a Page first</option>';
+    sel.innerHTML = state.pages.length ? state.pages.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('') : '<option value="">' + esc(T('ui.fb.connectPageFirst', 'Connect a Page first')) + '</option>';
     if (state.pages.some(p => p.id === state.selectedPage)) sel.value = state.selectedPage;
     state.selectedPage = sel.value;
     $('fb-show-fb-pages').hidden = !state.me.user.facebook_connected;
-    $('fb-connect-fb').textContent = state.me.user.facebook_connected ? 'Reconnect Facebook' : 'Connect Facebook';
+    $('fb-connect-fb').textContent = state.me.user.facebook_connected ? T('ui.fb.reconnectFacebook', 'Reconnect Facebook') : T('ui.fb.connectFacebook', 'Connect Facebook');
   }
   $('fb-page-select').addEventListener('change', () => {
     state.selectedPage = $('fb-page-select').value;
@@ -644,15 +649,15 @@
     try {
       if (act === 'select') { state.selectedPage = id; renderPages(); loadAiSettings(); return; }
       if (act === 'disconnect') {
-        if (!confirm('Disconnect this Page? Its scheduled posts, AI settings and media are deleted.')) return;
+        if (!confirm(T('ui.fb.confirmDisconnect', 'Disconnect this Page? Its scheduled posts, AI settings and media are deleted.'))) return;
         const data = await api('/api/pages/' + id, { method: 'DELETE' });
-        state.pages = data.pages || []; msg($('fb-app-msg'), 'Page disconnected and its data deleted.', 'ok');
+        state.pages = data.pages || []; msg($('fb-app-msg'), T('ui.fb.pageDisconnected', 'Page disconnected and its data deleted.'), 'ok');
         renderPages(); renderReconnect(); syncComposer();
         return;
       }
       if (act === 'refresh') {
         const data = await api('/api/pages/' + id + '/refresh', { method: 'POST' });
-        state.pages = data.pages || []; msg($('fb-app-msg'), 'Page token refreshed.', 'ok');
+        state.pages = data.pages || []; msg($('fb-app-msg'), T('ui.fb.tokenRefreshed', 'Page token refreshed.'), 'ok');
         renderPages(); renderReconnect(); syncComposer();
       }
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
@@ -667,17 +672,17 @@
   $('fb-show-fb-pages').addEventListener('click', loadFbPages);
   async function loadFbPages() {
     msg($('fb-app-msg'), '');
-    $('fb-fb-status').textContent = 'Loading your Facebook Pages...';
+    $('fb-fb-status').textContent = T('ui.fb.loadingPages', 'Loading your Facebook Pages...');
     try {
       const data = await api('/api/facebook/pages');
       state.fbPages = data.pages || [];
       const box = $('fb-fb-pages');
       box.innerHTML = state.fbPages.length ? state.fbPages.map(p =>
-        '<div class="fb-page"><div class="fb-page-info"><span class="fb-page-name">' + esc(p.name) + '</span><span class="fb-page-meta">' + esc(p.category || 'Facebook Page') + (p.connected ? ' · already connected' : '') + '</span></div>' +
-        '<div class="fb-page-actions"><button type="button" class="fb-mini" data-fb="' + esc(p.fb_page_id) + '"' + (p.connected ? ' disabled' : '') + '>' + (p.connected ? 'Connected' : 'Connect this Page') + '</button></div></div>'
-      ).join('') : '<p class="fb-empty">No Pages found. You must be an admin of the Page on Facebook.</p>';
+        '<div class="fb-page"><div class="fb-page-info"><span class="fb-page-name">' + esc(p.name) + '</span><span class="fb-page-meta">' + esc(p.category || T('ui.fb.facebookPage', 'Facebook Page')) + (p.connected ? ' · ' + esc(T('ui.fb.alreadyConnected', 'already connected')) : '') + '</span></div>' +
+        '<div class="fb-page-actions"><button type="button" class="fb-mini" data-fb="' + esc(p.fb_page_id) + '"' + (p.connected ? ' disabled' : '') + '>' + esc(p.connected ? T('ui.fb.connectedLabel', 'Connected') : T('ui.fb.connectThisPage', 'Connect this Page')) + '</button></div></div>'
+      ).join('') : '<p class="fb-empty">' + esc(T('ui.fb.noPagesFound', 'No Pages found. You must be an admin of the Page on Facebook.')) + '</p>';
       box.querySelectorAll('button[data-fb]').forEach(b => b.addEventListener('click', () => connectPage(b.dataset.fb)));
-      $('fb-fb-status').textContent = 'You can connect up to ' + data.limit + ' Pages.';
+      $('fb-fb-status').textContent = T('ui.fb.canConnectUpTo', 'You can connect up to {limit} Pages.', { limit: data.limit });
     } catch (e) {
       $('fb-fb-status').textContent = '';
       msg($('fb-app-msg'), e.message, 'err');
@@ -689,7 +694,7 @@
       const data = await api('/api/pages', { method: 'POST', body: { fb_page_id: fbPageId } });
       state.pages = data.pages || [];
       state.selectedPage = state.pages.length ? state.pages[state.pages.length - 1].id : '';
-      msg($('fb-app-msg'), 'Page connected. You can post now.', 'ok');
+      msg($('fb-app-msg'), T('ui.fb.pageConnected', 'Page connected. You can post now.'), 'ok');
       $('fb-fb-pages').innerHTML = '';
       renderPages(); renderReconnect(); loadAiSettings();
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
@@ -697,14 +702,14 @@
 
   /* ---------- account delete ---------- */
   $('fb-delete-account').addEventListener('click', async () => {
-    if (!confirm('Delete your account, connected Pages, posts, AI settings and media? This cannot be undone.')) return;
-    const typed = prompt('Type DELETE to confirm.');
+    if (!confirm(T('ui.fb.confirmDeleteAccount', 'Delete your account, connected Pages, posts, AI settings and media? This cannot be undone.'))) return;
+    const typed = prompt(T('ui.fb.typeDelete', 'Type {word} to confirm.', { word: 'DELETE' }));
     if (typed !== 'DELETE') return;
     try {
       await api('/api/account/delete', { method: 'POST', body: { confirm: 'DELETE' } });
       state.token = ''; localStorage.removeItem(TOKEN_KEY);
       showAuth();
-      msg($('fb-auth-msg'), 'Your account and all data were deleted.', 'ok');
+      msg($('fb-auth-msg'), T('ui.fb.accountDeleted', 'Your account and all data were deleted.'), 'ok');
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
   });
 
@@ -724,7 +729,7 @@
     $('fb-schedule').hidden = !!state.editing;
     $('fb-save-draft').hidden = !!state.editing;
     $('fb-edit-note').hidden = !state.editing;
-    if (state.editing) $('fb-edit-note').textContent = 'Editing post from ' + fmtDate(state.editing.created_at) + '. Change the text, or set a new date and time, then press Save changes.';
+    if (state.editing) $('fb-edit-note').textContent = T('ui.fb.editingPostFrom', 'Editing post from {date}. Change the text, or set a new date and time, then press Save changes.', { date: fmtDate(state.editing.created_at) });
   }
   $('fb-type').addEventListener('change', syncComposer);
 
@@ -733,24 +738,24 @@
     if (!f) return;
     const type = $('fb-type').value;
     const pageId = $('fb-page-select').value;
-    if (!pageId) { msg($('fb-app-msg'), 'Connect and select a Page first.', 'err'); return; }
+    if (!pageId) { msg($('fb-app-msg'), T('ui.fb.connectSelectPage', 'Connect and select a Page first.'), 'err'); return; }
     const lim = state.me.limits;
     const maxMb = type === 'video' ? lim.video_mb : lim.photo_mb;
-    if (f.size > maxMb * 1024 * 1024) { msg($('fb-app-msg'), 'File is too large. Maximum is ' + maxMb + ' MB.', 'err'); $('fb-file').value = ''; return; }
+    if (f.size > maxMb * 1024 * 1024) { msg($('fb-app-msg'), T('ui.fb.fileTooLargeMax', 'File is too large. Maximum is {max} MB.', { max: maxMb }), 'err'); $('fb-file').value = ''; return; }
     const st = $('fb-upload-status');
-    st.hidden = false; st.textContent = 'Uploading ' + f.name + '...';
+    st.hidden = false; st.textContent = T('ui.fb.uploading', 'Uploading {name}...', { name: f.name });
     try {
       const res = await fetch(API + '/api/media?kind=' + (type === 'video' ? 'video' : 'photo') + '&page_id=' + encodeURIComponent(pageId), {
         method: 'POST', headers: { 'Authorization': 'Bearer ' + state.token, 'Content-Type': f.type || 'application/octet-stream' }, body: await f.arrayBuffer()
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Upload failed');
+      if (!res.ok) throw new Error(data.error || T('ui.fb.uploadFailed', 'Upload failed'));
       state.media = { key: data.key, media_type: data.media_type };
-      st.textContent = 'Uploaded ' + f.name + ' (' + (f.size / (1024 * 1024)).toFixed(1) + ' MB).';
+      st.textContent = T('ui.fb.uploaded', 'Uploaded {name} ({size} MB).', { name: f.name, size: (f.size / (1024 * 1024)).toFixed(1) });
       msg($('fb-app-msg'), '');
     } catch (e) {
-      state.media = null; st.textContent = 'Upload failed: ' + e.message;
-      msg($('fb-app-msg'), 'Upload failed: ' + e.message, 'err');
+      state.media = null; st.textContent = T('ui.fb.uploadFailedMessage', 'Upload failed: {message}', { message: e.message });
+      msg($('fb-app-msg'), T('ui.fb.uploadFailedMessage', 'Upload failed: {message}', { message: e.message }), 'err');
     }
   });
 
@@ -768,17 +773,17 @@
     return body;
   }
   function requirePage() {
-    if (!$('fb-page-select').value) { msg($('fb-app-msg'), 'Connect your Facebook Page first.', 'err'); return false; }
+    if (!$('fb-page-select').value) { msg($('fb-app-msg'), T('ui.fb.connectPageFirstError', 'Connect your Facebook Page first.'), 'err'); return false; }
     return true;
   }
   $('fb-post-now').addEventListener('click', async () => {
     if (!requirePage()) return;
-    if (!confirm('Publish this post to your Facebook Page right now?')) return;
+    if (!confirm(T('ui.fb.confirmPublishNow', 'Publish this post to your Facebook Page right now?'))) return;
     const btn = $('fb-post-now'); btn.disabled = true;
     try {
       const data = await api('/api/posts', { method: 'POST', body: Object.assign(composerPayload(), { mode: 'now' }) });
-      if (data.post.status === 'published') msg($('fb-app-msg'), 'Published to your Page.', 'ok');
-      else msg($('fb-app-msg'), 'Post failed: ' + (data.post.error || 'unknown error'), 'err');
+      if (data.post.status === 'published') msg($('fb-app-msg'), T('ui.fb.published', 'Published to your Page.'), 'ok');
+      else msg($('fb-app-msg'), T('ui.fb.postFailed', 'Post failed: {error}', { error: data.post.error || T('ui.fb.unknownError', 'unknown error') }), 'err');
       resetComposer();
       await refreshQuiet(); loadQueue();
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
@@ -787,12 +792,12 @@
   $('fb-schedule').addEventListener('click', async () => {
     if (!requirePage()) return;
     const when = $('fb-when').value;
-    if (!when) { msg($('fb-app-msg'), 'Pick the date and time for the post.', 'err'); return; }
+    if (!when) { msg($('fb-app-msg'), T('ui.fb.pickDateTime', 'Pick the date and time for the post.'), 'err'); return; }
     const dt = new Date(when);
-    if (isNaN(dt.getTime())) { msg($('fb-app-msg'), 'Pick a valid date and time.', 'err'); return; }
+    if (isNaN(dt.getTime())) { msg($('fb-app-msg'), T('ui.fb.pickValidDateTime', 'Pick a valid date and time.'), 'err'); return; }
     try {
       await api('/api/posts', { method: 'POST', body: Object.assign(composerPayload(), { mode: 'schedule', scheduled_at: dt.toISOString() }) });
-      msg($('fb-app-msg'), 'Scheduled for ' + dt.toLocaleString() + '.', 'ok');
+      msg($('fb-app-msg'), T('ui.fb.scheduledFor', 'Scheduled for {date}.', { date: dt.toLocaleString() }), 'ok');
       resetComposer();
       await refreshQuiet(); loadQueue();
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
@@ -802,7 +807,7 @@
     if (!requirePage()) return;
     try {
       const data = await api('/api/posts', { method: 'POST', body: Object.assign(composerPayload(), { mode: 'draft' }) });
-      msg($('fb-app-msg'), 'Saved as a draft.', 'ok');
+      msg($('fb-app-msg'), T('ui.fb.savedAsDraft', 'Saved as a draft.'), 'ok');
       resetComposer(); await refreshQuiet(); loadQueue();
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
   });
@@ -817,7 +822,7 @@
     }
     try {
       await api('/api/posts/' + state.editing.id, { method: 'PATCH', body });
-      msg($('fb-app-msg'), 'Post updated.', 'ok');
+      msg($('fb-app-msg'), T('ui.fb.postUpdated', 'Post updated.'), 'ok');
       cancelEdit(); loadQueue(); refreshQuiet();
     } catch (e) { msg($('fb-app-msg'), e.message, 'err'); }
   });
@@ -839,20 +844,20 @@
     } catch (e) { if (e.status !== 401) msg($('fb-app-msg'), e.message, 'err'); }
   }
   function renderPosts(el, posts, where) {
-    if (!posts.length) { el.innerHTML = '<p class="fb-empty">' + (where === 'queue' ? 'Nothing waiting. Write a post or turn on the AI writer.' : 'No sent posts yet.') + '</p>'; return; }
+    if (!posts.length) { el.innerHTML = '<p class="fb-empty">' + esc(where === 'queue' ? T('ui.fb.queueEmpty', 'Nothing waiting. Write a post or turn on the AI writer.') : T('ui.fb.historyEmpty', 'No sent posts yet.')) + '</p>'; return; }
     el.innerHTML = posts.map(p => {
-      const when = p.scheduled_at ? 'Scheduled for ' + fmtDate(p.scheduled_at) : (p.status === 'published' ? 'Sent ' + fmtDate(p.published_at) : 'Created ' + fmtDate(p.created_at));
-      const statusLabel = p.status === 'draft' ? 'Draft' : p.status === 'scheduled' ? 'Scheduled' : p.status === 'publishing' ? 'Sending' : p.status === 'published' ? 'Sent' : 'Failed';
+      const when = p.scheduled_at ? T('ui.fb.scheduledDate', 'Scheduled for {date}', { date: fmtDate(p.scheduled_at) }) : (p.status === 'published' ? T('ui.fb.sentDate', 'Sent {date}', { date: fmtDate(p.published_at) }) : T('ui.fb.createdDate', 'Created {date}', { date: fmtDate(p.created_at) }));
+      const statusLabel = p.status === 'draft' ? T('ui.fb.statusDraft', 'Draft') : p.status === 'scheduled' ? T('ui.fb.statusScheduled', 'Scheduled') : p.status === 'publishing' ? T('ui.fb.statusSending', 'Sending') : p.status === 'published' ? T('ui.fb.statusSent', 'Sent') : T('ui.fb.statusFailed', 'Failed');
       return '<div class="fb-post" data-id="' + esc(p.id) + '">' +
         '<div class="fb-post-head"><span class="fb-pill ' + esc(p.status) + '">' + esc(statusLabel) + '</span><span>' + esc(p.page_name || '') + '</span><span>' + esc(p.type) + '</span>' + (p.source === 'ai' ? '<span>AI</span>' : '') + '<span>' + esc(when) + '</span></div>' +
-        '<div class="fb-post-text">' + esc(p.text || '(no text)') + '</div>' +
-        (p.link ? '<div class="fb-post-text" style="font-size:.82rem">Link: ' + esc(p.link) + '</div>' : '') +
-        (p.error ? '<div class="fb-post-err">Why it failed: ' + esc(p.error) + '</div>' : '') +
+        '<div class="fb-post-text">' + esc(p.text || T('ui.fb.noText', '(no text)')) + '</div>' +
+        (p.link ? '<div class="fb-post-text" style="font-size:.82rem">' + esc(T('ui.fb.linkLabel', 'Link: {url}', { url: p.link })) + '</div>' : '') +
+        (p.error ? '<div class="fb-post-err">' + esc(T('ui.fb.whyFailed', 'Why it failed: {error}', { error: p.error })) + '</div>' : '') +
         '<div class="fb-post-actions">' +
-          (p.status === 'draft' || p.status === 'scheduled' || p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' : '') +
-          (p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="retry" data-id="' + esc(p.id) + '">Retry</button>' : '') +
-          (p.status === 'draft' ? '<button type="button" class="fb-mini" data-act="approve" data-id="' + esc(p.id) + '">Approve and send now</button>' : '') +
-          '<button type="button" class="fb-mini danger" data-act="delete" data-id="' + esc(p.id) + '">Delete</button>' +
+          (p.status === 'draft' || p.status === 'scheduled' || p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="edit" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.edit', 'Edit')) + '</button>' : '') +
+          (p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="retry" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.retry', 'Retry')) + '</button>' : '') +
+          (p.status === 'draft' ? '<button type="button" class="fb-mini" data-act="approve" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.approveSendNow', 'Approve and send now')) + '</button>' : '') +
+          '<button type="button" class="fb-mini danger" data-act="delete" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.delete', 'Delete')) + '</button>' +
         '</div></div>';
     }).join('');
     el.querySelectorAll('button[data-act]').forEach(b => b.addEventListener('click', () => postAction(b.dataset.act, b.dataset.id, posts.find(x => x.id === b.dataset.id), where)));
@@ -860,21 +865,21 @@
   async function postAction(act, id, post) {
     try {
       if (act === 'delete') {
-        if (!confirm('Delete this post?')) return;
+        if (!confirm(T('ui.fb.confirmDeletePost', 'Delete this post?'))) return;
         await api('/api/posts/' + id, { method: 'DELETE' });
         loadQueue(); refreshQuiet();
         return;
       }
       if (act === 'retry') {
         const data = await api('/api/posts/' + id + '/retry', { method: 'POST' });
-        msg($('fb-app-msg'), data.message || 'Retry queued.', 'ok');
+        msg($('fb-app-msg'), data.message || T('ui.fb.retryQueued', 'Retry queued.'), 'ok');
         loadQueue();
         return;
       }
       if (act === 'approve') {
-        if (!confirm('Send this draft to your Facebook Page now?')) return;
+        if (!confirm(T('ui.fb.confirmApproveDraft', 'Send this draft to your Facebook Page now?'))) return;
         await api('/api/posts/' + id, { method: 'PATCH', body: { scheduled_at: new Date().toISOString(), status: 'scheduled' } });
-        msg($('fb-app-msg'), 'The draft will be sent within one minute.', 'ok');
+        msg($('fb-app-msg'), T('ui.fb.draftWillSend', 'The draft will be sent within one minute.'), 'ok');
         loadQueue();
         return;
       }
@@ -889,7 +894,7 @@
         $('fb-when').value = post.scheduled_at ? toLocalInput(new Date(post.scheduled_at)) : '';
         $('fb-file').value = '';
         $('fb-upload-status').hidden = !post.has_media;
-        if (post.has_media) $('fb-upload-status').textContent = 'The existing ' + post.media_type + ' is kept. Upload a new file only if you want to replace it.';
+        if (post.has_media) $('fb-upload-status').textContent = T('ui.fb.existingMediaKept', 'The existing {type} is kept. Upload a new file only if you want to replace it.', { type: post.media_type === 'video' ? T('ui.fb.mediaVideo', 'video') : T('ui.fb.mediaPhoto', 'photo') });
         syncComposer();
         $('fb-text').scrollIntoView({ behavior: 'smooth', block: 'center' });
         $('fb-text').focus();
@@ -930,18 +935,19 @@
     if (!requirePage()) return;
     try {
       await api('/api/ai', { method: 'PUT', body: aiPayload() });
-      msg($('ai-msg'), $('ai-enabled').checked ? 'Saved. The AI will write one draft each day around ' + $('ai-time').value + ' local time.' + ($('ai-auto').checked ? ' Auto-publish is on.' : ' Drafts wait for your approval.') : 'Saved. Daily AI drafts are off.', 'ok');
+      const aiSaved = T('ui.fb.aiSavedOn', 'Saved. The AI will write one draft each day around {time} local time.', { time: $('ai-time').value });
+      msg($('ai-msg'), $('ai-enabled').checked ? aiSaved + ' ' + ($('ai-auto').checked ? T('ui.fb.aiAutoOn', 'Auto-publish is on.') : T('ui.fb.aiDraftsWait', 'Drafts wait for your approval.')) : T('ui.fb.aiSavedOff', 'Saved. Daily AI drafts are off.'), 'ok');
     } catch (e) { msg($('ai-msg'), e.message, 'err'); }
   });
   $('ai-draft-now').addEventListener('click', async () => {
     if (!requirePage()) return;
     const topic = $('ai-topic').value.trim();
-    if (!topic) { msg($('ai-msg'), 'Write the topic first.', 'err'); return; }
+    if (!topic) { msg($('ai-msg'), T('ui.fb.writeTopicFirst', 'Write the topic first.'), 'err'); return; }
     const btn = $('ai-draft-now'); btn.disabled = true;
-    msg($('ai-msg'), 'Writing a draft with Gemini...');
+    msg($('ai-msg'), T('ui.fb.writingDraft', 'Writing a draft with Gemini...'));
     try {
       const data = await api('/api/ai/draft', { method: 'POST', body: { page_id: $('fb-page-select').value, topic, tone: $('ai-tone').value, language: $('ai-language').value.trim() || 'English' } });
-      msg($('ai-msg'), 'Draft saved to the queue. Edit it, then send it.', 'ok');
+      msg($('ai-msg'), T('ui.fb.draftQueued', 'Draft saved to the queue. Edit it, then send it.'), 'ok');
       loadQueue(); refreshQuiet();
     } catch (e) { msg($('ai-msg'), e.message, 'err'); }
     finally { btn.disabled = false; }
@@ -951,6 +957,7 @@
     e.preventDefault();
     $('auto-post').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  if (window.apexLangReady) window.apexLangReady.then(() => { if (state.me) renderDashboard(); });
   </script>
   <script data-goatcounter="https://apexdaily.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
