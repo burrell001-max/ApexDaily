@@ -17,7 +17,9 @@ bucket_name = "apexdaily-facebook-media"
 crons = ["* * * * *"]
 
 [vars]
-FRONTEND_ORIGIN = "https://apexdaily.work"
+# Origins allowed to call this Worker (CORS) and the first one is where Facebook login returns.
+# Move to app.apexdaily.work: keep both during the move, app first. After the move, keep only app.
+FRONTEND_ORIGIN = "https://app.apexdaily.work,https://apexdaily.work"
 GRAPH_VERSION = "v23.0"
 # Public origin of this Worker (used to build media links for scheduled posts):
 WORKER_URL = "https://apexdaily-facebook-auto-post.saverbites.workers.dev"

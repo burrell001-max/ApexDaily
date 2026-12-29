@@ -27,6 +27,7 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `robots.txt`, `sitemap.xml` | SEO files that point to `https://apexdaily.work/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
 | `sitemap.html` | Human-readable sitemap page. The article list is read live from `posts.json`. Linked from the footer of every page. |
 | `scripts/generate-sitemap.mjs` | Small Node script with no dependencies. Rebuilds `sitemap.xml` from the static page list and `posts.json`. |
+| `scripts/build-app.mjs` | Builds `dist-app/` for Cloudflare Pages at `app.apexdaily.work`: copies the Facebook Page Auto Post page and the files it loads, sets its canonical URL and points its blog links to `https://apexdaily.work`. The blog stays on GitHub Pages. |
 | `feed.xml` | RSS 2.0 feed of all posts, built from `posts.json`. Linked from every page with `<link rel="alternate">` and from `subscribe.html`. Rebuild it when you add a post (or regenerate with a small script). |
 | `404.html` | Not-found page used by GitHub Pages. Links back to the home page, tools, community and contact. |
 | `how-it-works.html` | How-it-works page for the free tools and the planned social media tools (not live yet). Linked from the footer of every page and from the home page and tools hub. |
