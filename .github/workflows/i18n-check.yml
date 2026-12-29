@@ -1,0 +1,25 @@
+name: Translation check
+
+# Runs the translation checks on every pull request.
+# It only reads files: no writes, no deploys, no secrets, no cost.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-translations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check missing keys and placeholders
+        run: node scripts/i18n-check.mjs
