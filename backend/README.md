@@ -2,7 +2,8 @@
 
 Cloudflare Worker + D1 + R2 + Cron Triggers. The site stays on GitHub Pages. The Worker holds all secret keys, stores the data and publishes the posts.
 
-- Page: `https://apexdaily.work/tools/facebook-auto-post.html`
+- Page (Cloudflare Pages): `https://app.apexdaily.work/tools/facebook-auto-post.html`
+- Old page (GitHub Pages, redirects to the app): `https://apexdaily.work/tools/facebook-auto-post.html`
 - Worker code: `backend/src/worker.js` (plain JavaScript, no npm packages)
 - Schema: `backend/schema.sql`
 - Costs: see [COSTS.md](COSTS.md)
@@ -105,6 +106,17 @@ cd backend
 wrangler d1 execute apexdaily-facebook --local --file=schema.sql
 wrangler dev
 ```
+
+## Front end on Cloudflare Pages (app.apexdaily.work)
+
+The tool page moves from GitHub Pages (`apexdaily.work/tools/facebook-auto-post.html`) to Cloudflare Pages at `app.apexdaily.work`. The blog stays on GitHub Pages.
+
+1. Create a Pages project `apexdaily-app` from this repo. Build command: `node scripts/build-app.mjs`. Output directory: `dist-app`.
+2. The script copies the tool page and the assets it loads into `dist-app/`. It sets the canonical URL to the app address and rewrites the blog links on the copied page to `https://apexdaily.work/...`.
+3. In your DNS at Porkbun, add a CNAME record: host `app`, value `apexdaily-app.pages.dev`. Then add the custom domain `app.apexdaily.work` in the Pages project.
+4. `FRONTEND_ORIGIN` in `wrangler.toml` holds the allowed origins. During the move it lists both: `https://app.apexdaily.work,https://apexdaily.work`. The first entry is where Facebook login returns. After the move, keep only `https://app.apexdaily.work`.
+5. Meta app: add `app.apexdaily.work` to **App settings > Basic > App domains**. The redirect URI and the Login for Business configuration do not change.
+6. Users must sign in again on the new address. Their Pages, posts, schedule and AI settings stay on the server.
 
 Use `http://localhost:8787` as `APEX_FB_API_URL` while developing. Facebook Login needs an HTTPS redirect URI that matches the one in the Meta app, so use a tunnel (for example `cloudflared tunnel`) or test the deploy preview.
 

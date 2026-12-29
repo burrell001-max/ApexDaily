@@ -6,7 +6,7 @@ This is the checklist for getting the ApexDaily Facebook Page Auto Post app revi
 
 Make sure these are live and reachable:
 
-- `https://apexdaily.work/tools/facebook-auto-post.html` (the page that uses Facebook Login)
+- `https://app.apexdaily.work/tools/facebook-auto-post.html` (the page that uses Facebook Login; the old `apexdaily.work` page redirects here). Add `app.apexdaily.work` to **App settings > Basic > App domains**.
 - `https://apexdaily.work/privacy.html` (Privacy Policy — includes a Facebook Page Auto Post section)
 - `https://apexdaily.work/terms.html` (Terms of Use — includes Facebook Page Auto Post rules)
 - `https://apexdaily.work/data-deletion.html` (Data Deletion Instructions — required by Meta)
@@ -51,7 +51,7 @@ Make sure these are live and reachable:
 ## 3. Test with your own Page (Development mode)
 
 1. In **App roles > Roles**, make sure your Facebook account has the **Administrator** role.
-2. Open `https://apexdaily.work/tools/facebook-auto-post.html`, create an account, press **Connect Facebook**.
+2. Open `https://app.apexdaily.work/tools/facebook-auto-post.html`, create an account, press **Connect Facebook**.
 3. The Facebook login window asks for `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`. Approve them only for the Pages you pick.
 4. Press **Choose a Page**, then **Connect this Page**.
 5. Run all four post types: text now, photo now, video now, link scheduled 2 minutes ahead. Confirm the posts show on your Page and the scheduled one is sent by the cron.
