@@ -1,7 +1,7 @@
 {
   "#laptop": "#computadora portátil",
   "#maintenance": "#mantenimiento",
-  "#performance": "#actuación",
+  "#performance": "#rendimiento",
   "A full drive makes everything slower, because the computer has less room to move files around. Open the storage settings on your system and look at what is taking space.": "Un disco lleno hace que todo sea más lento, porque la computadora tiene menos espacio para mover archivos. Abra la configuración de almacenamiento en su sistema y observe qué está ocupando espacio.",
   "A laptop that takes five minutes to open a browser is frustrating, but it is not always ready for the bin. Often the machine is simply full of files it does not need, running programs in the background that you never asked for, or starting with too many apps at once.": "Una computadora portátil que tarda cinco minutos en abrir un navegador es frustrante, pero no siempre está lista para ser desechada. A menudo, la máquina simplemente está llena de archivos que no necesita, ejecuta programas en segundo plano que nunca solicitó o comienza con demasiadas aplicaciones a la vez.",
   "Aim to keep at least one tenth of the drive empty. That alone often brings back the speed of the first year.": "Trate de mantener vacía al menos una décima parte del disco. Esto por sí solo a menudo recupera la velocidad del primer año.",

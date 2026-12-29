@@ -445,7 +445,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261230c" defer></script>
+  <script src="../script.js?v=20261230d" defer></script>
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
   <script type="module">
   const $ = (id) => document.getElementById(id);
@@ -715,7 +715,7 @@
       else if (code === 'MODEL') showErr(T('ui.sm.modelError', 'Could not download the speech model. Check your internet connection and reload the page. If the device is low on memory, choose the fast speech model.'));
       else if (code === 'EMPTY') showErr(T('ui.sm.noSpeech', 'No speech was found in this video. Check that the video has clear speech and choose the right spoken language.'));
       else if (code === 'CANCELLED') showErr(T('ui.sm.cancelled', 'Cancelled.'));
-      else showErr(T('ui.sm.somethingWentWrong', 'Something went wrong: {code}', { code: code }));
+      else showErr(T('ui.sm.genericError', 'Something went wrong. Reload the page and try again.'));
       $('progress-wrap').hidden = true;
     } finally {
       $('btn-transcribe').disabled = false;
@@ -1344,7 +1344,7 @@
         if (!fontResp.ok) throw new Error('font ' + fontResp.status);
         try { await ffmpeg.createDir('tmp'); } catch (e) { /* folder may already exist */ }
         await ffmpeg.writeFile('tmp/Lato-Black.ttf', new Uint8Array(await fontResp.arrayBuffer()));
-      } catch (e) { log(T('ui.sm.logFontNotLoaded', 'Font not loaded: {error}', { error: e.message })); }
+      } catch { log(T('ui.sm.logFontFallback', 'The caption font did not load. The export uses a fallback font.')); }
       const words = clipWords(clip).map(w => ({ text: w.text, start: w.start, end: w.end }));
       if (!words.length) throw new Error('NO_CAPTIONS');
       await ffmpeg.writeFile('captions.ass', buildAss(clip, words));
@@ -1367,22 +1367,18 @@
       const args = ['-ss', clip.start.toFixed(3), '-t', dur.toFixed(3), '-i', inName,
         '-vf', vf, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28', '-pix_fmt', 'yuv420p',
         '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-movflags', '+faststart', '-y', 'out.mp4'];
-      let lastMsg = '';
-      const onLog = (ev) => { lastMsg = ev && ev.message ? ev.message : ''; };
       const onProg = (ev) => {
         if (ev && typeof ev.progress === 'number' && ev.progress > 0) {
           const p = Math.min(100, ev.progress * 100);
           log(T('ui.sm.logExporting', 'Exporting: {percent}% (the engine is single-threaded, so give it a moment)', { percent: p.toFixed(0) }));
         }
       };
-      ffmpeg.on('log', onLog);
       ffmpeg.on('progress', onProg);
       log(T('ui.sm.logCutting', 'Cutting, cropping to 9:16 and burning the captions...'));
       const code = await ffmpeg.exec(args);
-      ffmpeg.off('log', onLog);
       ffmpeg.off('progress', onProg);
       if (code !== 0) {
-        log(lastMsg);
+        log(T('ui.sm.logEngineError', 'The video engine reported an error while exporting.'));
         throw new Error('FFMPEG_FAILED');
       }
       const data = await ffmpeg.readFile('out.mp4');
@@ -1403,8 +1399,11 @@
       const code = String(e && e.message || e);
       if (code === 'NO_CAPTIONS') showErr(T('ui.sm.clipNoWords', 'This clip has no caption words. Move the start or end to include speech.'));
       else if (code === 'FFMPEG_FAILED') showErr(T('ui.sm.exportFailed', 'The export failed. The video may use a codec the browser engine cannot read. Try an MP4 (H.264).'));
-      else showErr(T('ui.sm.couldNotExport', 'Could not export: {error}. Reload the page and try again.', { error: code }));
-      log(T('ui.sm.logExportFailed', 'Export failed: {error}', { error: code }));
+      else {
+        const label = code === 'FFMPEG_LIB' ? T('ui.sm.errEngine', 'the video engine did not load') : T('ui.sm.errUnknown', 'unknown error');
+        showErr(T('ui.sm.couldNotExport', 'Could not export: {error}. Reload the page and try again.', { error: label }));
+        log(T('ui.sm.logExportFailed', 'Export failed: {error}', { error: label }));
+      }
     } finally {
       state.exporting = false;
       btn.disabled = false; btn.textContent = T('ui.sm.downloadShort', 'Download short (MP4)');

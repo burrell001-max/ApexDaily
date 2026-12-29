@@ -938,6 +938,10 @@
       langState.strings = info.code === "en" ? langState.en : (loaded[1] && Object.keys(loaded[1]).length ? loaded[1] : {});
       window.apexApplyI18n(document);
       applySourceTranslations(document);
+      var langLabel = t("nav.language", "Language");
+      if (langToggle) langToggle.setAttribute("aria-label", langLabel);
+      if (langMenu) langMenu.setAttribute("aria-label", langLabel);
+      if (drawerLangList) drawerLangList.setAttribute("aria-label", langLabel);
       refreshHeadTranslations(false);
       updateAutoNotice();
       document.documentElement.setAttribute("data-lang-ready", info.code);

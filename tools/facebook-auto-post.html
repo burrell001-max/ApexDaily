@@ -460,7 +460,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261230c" defer></script>
+  <script src="../script.js?v=20261230d" defer></script>
   <script src="../apexdaily-config.js"></script>
   <script type="module">
   const API = (window.APEX_FB_API_URL || '').replace(/\/+$/, '');
@@ -473,6 +473,87 @@
     }
     return String(fallback || '').replace(/\{(\w+)\}/g, (m, name) => (vars && name in vars ? String(vars[name]) : m));
   };
+  const errorKeyByText = {
+    'enter a valid email address': 'ui.fb.errEmail',
+    'use a password with at least 8 characters': 'ui.fb.errPassword',
+    'an account with this email already exists. sign in instead': 'ui.fb.errExists',
+    'wrong email or password': 'ui.fb.errLogin',
+    'sign in first': 'ui.fb.errSignIn',
+    'server error. try again': 'ui.fb.errServer',
+    'connect facebook first': 'ui.fb.errFbNotConnected',
+    'facebook login expired. connect facebook again': 'ui.fb.errFbReconnect',
+    'stored facebook token cannot be read. connect facebook again': 'ui.fb.errFbReadToken',
+    'pick a page first': 'ui.fb.errPickPage',
+    'this page was not found in your facebook account, or you do not manage it': 'ui.fb.errPageNotFoundInFb',
+    'page not found': 'ui.fb.errPageNotFound',
+    'this page is no longer in your facebook account': 'ui.fb.errPageGoneFb',
+    'choose a connected page first': 'ui.fb.errChoosePage',
+    'this page needs to be reconnected before posting': 'ui.fb.errReconnectBeforePost',
+    'the scheduled time is in the past. pick a time in the future': 'ui.fb.errPastFuture',
+    'the scheduled time is in the past': 'ui.fb.errPast',
+    'post not found': 'ui.fb.errPostNotFound',
+    'only drafts, scheduled posts and failed posts can be edited': 'ui.fb.errOnlyEditable',
+    'set a date and time to schedule this post': 'ui.fb.errSetSchedule',
+    'only failed posts can be retried': 'ui.fb.errOnlyRetry',
+    'the connected page was removed. edit the post and pick another page': 'ui.fb.errPageRemoved',
+    'reconnect this page first, then press retry': 'ui.fb.errReconnectRetry',
+    'the file is empty': 'ui.fb.errFileEmpty',
+    'write the topic the ai should post about': 'ui.fb.errTopicMissingAi',
+    'write the topic first': 'ui.fb.writeTopicFirst',
+    'not found': 'ui.fb.errNotFound',
+    'post type must be text, photo, video or link': 'ui.fb.errPostType',
+    'write the post text first': 'ui.fb.errPostText',
+    'enter a link that starts with http:// or https://': 'ui.fb.errLink',
+    'the uploaded file does not match the post type': 'ui.fb.errMediaMismatch',
+    'upload a photo first': 'ui.fb.errPhotoFirst',
+    'upload a video first': 'ui.fb.errVideoFirst',
+    'the ai writer returned an empty draft. try again': 'ui.fb.errAiEmpty',
+    'the post will be sent within one minute': 'ui.fb.errRetrySent',
+    'choose the date and time for the post': 'ui.fb.pickDateTime',
+    'choose a valid date and time': 'ui.fb.pickValidDateTime'
+  };
+  function localizeError(raw) {
+    const s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    const key = errorKeyByText[s.replace(/\.$/, '').toLowerCase()];
+    if (key) return T(key, s);
+    let m;
+    if ((m = s.match(/^You can connect up to (\d+) Pages/i))) return T('ui.fb.errLimitPages', s, { limit: m[1] });
+    if ((m = s.match(/^Daily limit reached \((\d+) posts per day\)/i))) return T('ui.fb.errLimitDay', s, { limit: m[1] });
+    if ((m = s.match(/^Monthly limit reached \((\d+) posts per month\)/i))) return T('ui.fb.errLimitMonth', s, { limit: m[1] });
+    if ((m = s.match(/^AI limit reached \((\d+) drafts per day\)/i))) return T('ui.fb.errLimitAi', s, { limit: m[1] });
+    if ((m = s.match(/^You can schedule up to (\d+) days( \(about 6 months\))? ahead/i))) return T(m[2] ? 'ui.fb.errScheduleMax' : 'ui.fb.errScheduleMaxShort', s, { days: m[1] });
+    if (/^Unsupported file type\. Use /i.test(s)) {
+      const types = /video/i.test(s) ? T('ui.fb.errFileTypesVideo', 'MP4, MOV or WebM video.') : T('ui.fb.errFileTypesPhoto', 'JPG, PNG, WebP or GIF image.');
+      return T('ui.fb.errFileType', s, { types });
+    }
+    if ((m = s.match(/^(?:Photo|Video|File) is too large\. Maximum is ([\d.]+) MB/i))) return T('ui.fb.errFileLarge', s, { max: m[1] });
+    if ((m = s.match(/^Keep the topic under (\d+) characters/i))) return T('ui.fb.errTopicLong', s, { max: m[1] });
+    if ((m = s.match(/^The post is too long \((\d+) characters maximum\)/i))) return T('ui.fb.errPostTooLong', s, { max: m[1] });
+    if ((m = s.match(/^AI writer error:\s*(.*)$/i))) {
+      if (/not configured/i.test(m[1])) return T('ui.fb.errAiMissing', s);
+      if (/empty draft/i.test(m[1])) return T('ui.fb.errAiEmpty', s);
+      const gm = m[1].match(/^Gemini request failed \((\d+)\)/i);
+      if (gm) return T('ui.fb.errAiRequest', s, { status: gm[1] });
+      return T('ui.fb.errAi', s, { detail: m[1] });
+    }
+    if ((m = s.match(/^Gemini request failed \((\d+)\)/i))) return T('ui.fb.errAiRequest', s, { status: m[1] });
+    if ((m = s.match(/^Facebook error:\s*(.*)$/i))) return T('ui.fb.errFb', s, { detail: m[1] });
+    return s;
+  }
+  function localizePostError(raw) {
+    const s = String(raw == null ? '' : raw);
+    if (/^Facebook access token expired or was revoked/i.test(s)) return T('ui.fb.errPostToken', s);
+    if (/^Facebook rate limit reached/i.test(s)) return T('ui.fb.errPostRate', s);
+    let m = s.match(/^Facebook rejected the post:\s*(.*)$/i);
+    if (m) return T('ui.fb.errPostRejected', s, { detail: m[1] });
+    if (/^Facebook login expired/i.test(s)) return T('ui.fb.errFbReconnect', s);
+    return localizeError(s);
+  }
+  function typeLabel(type) {
+    const map = { text: ['ui.fb.typeText', 'Text'], photo: ['ui.fb.typePhoto', 'Photo'], video: ['ui.fb.typeVideo', 'Video'], link: ['ui.fb.typeLink', 'Link'] };
+    return map[type] ? T(map[type][0], map[type][1]) : String(type || '');
+  }
   const state = { token: localStorage.getItem(TOKEN_KEY) || '', me: null, pages: [], fbPages: [], editing: null, media: null, authMode: 'login', poll: null };
   let bootNote = null;
 
@@ -493,11 +574,17 @@
       opts.body = JSON.stringify(opts.body);
     }
     if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
-    const res = await fetch(API + path, { method: opts.method || 'GET', headers, body: opts.body });
+    let res;
+    try {
+      res = await fetch(API + path, { method: opts.method || 'GET', headers, body: opts.body });
+    } catch {
+      throw new Error(T('ui.fb.errNetwork', 'Network error. Check your internet connection and try again.'));
+    }
     let data = {};
     try { data = await res.json(); } catch (e) {}
     if (!res.ok) {
-      const err = new Error(data.error || ('Request failed (' + res.status + ')'));
+      const raw = data.error || '';
+      const err = new Error(localizeError(raw) || T('ui.fb.errRequest', 'Request failed ({status}).', { status: res.status }));
       err.code = data.code || '';
       err.status = res.status;
       throw err;
@@ -749,7 +836,7 @@
         method: 'POST', headers: { 'Authorization': 'Bearer ' + state.token, 'Content-Type': f.type || 'application/octet-stream' }, body: await f.arrayBuffer()
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || T('ui.fb.uploadFailed', 'Upload failed'));
+      if (!res.ok) throw new Error(localizeError(data.error || '') || T('ui.fb.uploadFailed', 'Upload failed'));
       state.media = { key: data.key, media_type: data.media_type };
       st.textContent = T('ui.fb.uploaded', 'Uploaded {name} ({size} MB).', { name: f.name, size: (f.size / (1024 * 1024)).toFixed(1) });
       msg($('fb-app-msg'), '');
@@ -849,10 +936,10 @@
       const when = p.scheduled_at ? T('ui.fb.scheduledDate', 'Scheduled for {date}', { date: fmtDate(p.scheduled_at) }) : (p.status === 'published' ? T('ui.fb.sentDate', 'Sent {date}', { date: fmtDate(p.published_at) }) : T('ui.fb.createdDate', 'Created {date}', { date: fmtDate(p.created_at) }));
       const statusLabel = p.status === 'draft' ? T('ui.fb.statusDraft', 'Draft') : p.status === 'scheduled' ? T('ui.fb.statusScheduled', 'Scheduled') : p.status === 'publishing' ? T('ui.fb.statusSending', 'Sending') : p.status === 'published' ? T('ui.fb.statusSent', 'Sent') : T('ui.fb.statusFailed', 'Failed');
       return '<div class="fb-post" data-id="' + esc(p.id) + '">' +
-        '<div class="fb-post-head"><span class="fb-pill ' + esc(p.status) + '">' + esc(statusLabel) + '</span><span>' + esc(p.page_name || '') + '</span><span>' + esc(p.type) + '</span>' + (p.source === 'ai' ? '<span>AI</span>' : '') + '<span>' + esc(when) + '</span></div>' +
+        '<div class="fb-post-head"><span class="fb-pill ' + esc(p.status) + '">' + esc(statusLabel) + '</span><span>' + esc(p.page_name || '') + '</span><span>' + esc(typeLabel(p.type)) + '</span>' + (p.source === 'ai' ? '<span>' + esc(T('ui.fb.aiBadge', 'AI')) + '</span>' : '') + '<span>' + esc(when) + '</span></div>' +
         '<div class="fb-post-text">' + esc(p.text || T('ui.fb.noText', '(no text)')) + '</div>' +
         (p.link ? '<div class="fb-post-text" style="font-size:.82rem">' + esc(T('ui.fb.linkLabel', 'Link: {url}', { url: p.link })) + '</div>' : '') +
-        (p.error ? '<div class="fb-post-err">' + esc(T('ui.fb.whyFailed', 'Why it failed: {error}', { error: p.error })) + '</div>' : '') +
+        (p.error ? '<div class="fb-post-err">' + esc(T('ui.fb.whyFailed', 'Why it failed: {error}', { error: localizePostError(p.error) })) + '</div>' : '') +
         '<div class="fb-post-actions">' +
           (p.status === 'draft' || p.status === 'scheduled' || p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="edit" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.edit', 'Edit')) + '</button>' : '') +
           (p.status === 'failed' ? '<button type="button" class="fb-mini" data-act="retry" data-id="' + esc(p.id) + '">' + esc(T('ui.fb.retry', 'Retry')) + '</button>' : '') +
@@ -872,7 +959,7 @@
       }
       if (act === 'retry') {
         const data = await api('/api/posts/' + id + '/retry', { method: 'POST' });
-        msg($('fb-app-msg'), data.message || T('ui.fb.retryQueued', 'Retry queued.'), 'ok');
+        msg($('fb-app-msg'), localizeError(data.message || '') || T('ui.fb.retryQueued', 'Retry queued.'), 'ok');
         loadQueue();
         return;
       }
