@@ -24,7 +24,7 @@ Make sure these are live and reachable:
    - **Terms of Service URL:** `https://apexdaily.work/terms.html`
    - **User data deletion instructions URL:** `https://apexdaily.work/data-deletion.html`
    - **Category:** choose the closest one (for example "Productivity" or "Business and industry")
-   - Upload the app icon (use `assets/logo.png`) and add a Contact email (`info@apexdaily.work`).
+   - Upload the app icon (use `logo-1024.png`; Meta requires exactly 1024 x 1024) and add a Contact email (`info@apexdaily.work`).
 4. Copy the **App ID** and **App Secret** into Worker secrets:
 
    ```bash
