@@ -319,7 +319,7 @@
   });
 
   window.addEventListener("resize", function () {
-    if (window.innerWidth >= 1060 && drawer && drawer.classList.contains("is-open")) setMenu(false, false);
+    if (window.innerWidth >= 1200 && drawer && drawer.classList.contains("is-open")) setMenu(false, false);
   });
 
   /* ---------- Drawer: Tools expandable group ---------- */
