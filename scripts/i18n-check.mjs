@@ -32,11 +32,23 @@ function brandCount(value) {
   return (String(value).match(/ApexDaily/g) || []).length;
 }
 
+function placeholdersIn(value) {
+  return (String(value).match(/\{[A-Za-z0-9_]+\}/g) || []).map((p) => p.slice(1, -1)).sort();
+}
+
+function verifyPlaceholders(where, source, target) {
+  const src = placeholdersIn(source), dst = placeholdersIn(target);
+  if (src.join("|") !== dst.join("|")) {
+    failures.push(`${where}: placeholders changed (${src.join(", ") || "none"} -> ${dst.join(", ") || "none"})`);
+  }
+}
+
 function verifyValue(where, source, target) {
   if (!nonEmpty(target)) {
     failures.push(`${where}: empty translation`);
     return;
   }
+  verifyPlaceholders(where, source, target);
   const srcTags = tagsIn(source), dstTags = tagsIn(target);
   if (srcTags.join("|") !== dstTags.join("|")) {
     failures.push(`${where}: HTML tags changed`);
@@ -67,7 +79,11 @@ for (const lang of targets) {
   }
   const shared = loadJson(sharedFile, {});
   for (const key of Object.keys(en)) {
-    if (!nonEmpty(shared[key])) failures.push(`${lang}: missing shared key "${key}"`);
+    if (!nonEmpty(shared[key])) {
+      failures.push(`${lang}: missing shared key "${key}"`);
+      continue;
+    }
+    if (!(key in common)) verifyPlaceholders(`${lang}:${key}`, en[key], shared[key]);
   }
   for (const key of Object.keys(common)) {
     if (!nonEmpty(shared[key])) {
