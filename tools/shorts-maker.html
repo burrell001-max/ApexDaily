@@ -1383,7 +1383,11 @@
       }
       const data = await ffmpeg.readFile('out.mp4');
       const blob = new Blob([data.buffer], { type: 'video/mp4' });
-      log(T('ui.sm.logSaving', 'Done. Saving short {n} ({size} MB)...', { n: state.activeClip + 1, size: (blob.size / (1024 * 1024)).toFixed(1) }));
+      const shortNum = state.activeClip + 1;
+      const savingSize = (blob.size / (1024 * 1024)).toFixed(1);
+      log(shortNum === 1
+        ? T('ui.sm.logSavingOne', 'Done. Saving 1 short ({size} MB)...', { size: savingSize })
+        : T('ui.sm.logSaving', 'Done. Saving {n} shorts ({size} MB)...', { n: shortNum, size: savingSize }));
       const a = document.createElement('a');
       const url = URL.createObjectURL(blob);
       a.href = url;
