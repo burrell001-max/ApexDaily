@@ -4046,6 +4046,13 @@ html[data-theme="dark"] .fb-pill.failed { background: #3a1726; border-color: #7a
 html[data-theme="dark"] .fb-pill.scheduled { background: #2b1d16; border-color: #7a4530; color: #ffc4ad; }
 html[data-theme="dark"] .fb-pill.draft { background: #1a2b3d; color: #cbd8e2; }
 html[data-theme="dark"] .fb-post-err { color: #ffb3d0; }
+/* Focus rings on cards and menus: navy would vanish on the dark surface. */
+html[data-theme="dark"] .lang-option:focus-visible,
+html[data-theme="dark"] .drawer-lang-toggle:focus-visible,
+html[data-theme="dark"] .drawer-lang-option:focus-visible {
+  outline-color: #5eead4;
+}
+
 /* ---------- Theme switch (Auto / Light / Dark) ---------- */
 
 .theme-btn {

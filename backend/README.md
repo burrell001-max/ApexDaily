@@ -10,8 +10,8 @@ Cloudflare Worker + D1 + R2 + Cron Triggers. The site stays on GitHub Pages. The
 
 ## What it does
 
-- Email + password account (PBKDF2-SHA256, 150,000 rounds). Sessions use random Bearer tokens.
-- Official Facebook Login with `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. No Facebook password is ever asked for.
+- Email + password account (PBKDF2-SHA256, 100,000 rounds). Sessions use random Bearer tokens.
+- Official Facebook Login with `pages_show_list`, `pages_read_engagement`, `pages_manage_posts` and `business_management` (to list Pages that sit in a business portfolio). No Facebook password is ever asked for.
 - Facebook user and Page access tokens are encrypted with AES-256-GCM (`ENCRYPTION_KEY` lives only in Worker secrets).
 - 4 post types: text, photo, video and link.
 - Post now, save a draft, or schedule up to 183 days (about 6 months) ahead.
@@ -63,8 +63,11 @@ wrangler login
    wrangler secret put SESSION_SECRET
    wrangler secret put FACEBOOK_APP_ID
    wrangler secret put FACEBOOK_APP_SECRET
+   wrangler secret put FACEBOOK_CONFIG_ID   # only for Facebook Login for Business
    wrangler secret put GEMINI_API_KEY
    ```
+
+   **Facebook Login for Business apps** need a configuration ID (`config_id`). In the Meta app dashboard open **Facebook Login for Business > Configurations**, press **Create configuration**, choose **User access token**, select your Pages and add the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts` and `business_management`. Copy the configuration ID and set it with `wrangler secret put FACEBOOK_CONFIG_ID`. When this secret is set, the login dialog sends `config_id` instead of `scope`. Without it, the Worker falls back to classic `scope` login.
 
 6. **Set the Facebook redirect URI** in `wrangler.toml`:
    ```toml
@@ -141,7 +144,7 @@ It registers a throwaway account, checks sign-in, limits, validation errors, AI 
 ## Security notes
 
 - `ENCRYPTION_KEY` and `SESSION_SECRET` are Worker secrets. They never go to the browser.
-- Passwords are hashed with PBKDF2-SHA256 (150,000 rounds, per-user salt).
+- Passwords are hashed with PBKDF2-SHA256 (100,000 rounds, per-user salt; the Cloudflare Workers maximum).
 - Tokens are encrypted with AES-256-GCM. The client never receives a Facebook token.
 - CORS allows only `FRONTEND_ORIGIN`.
 - Media links are signed with HMAC-SHA256 and expire after 7 days.

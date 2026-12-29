@@ -14,7 +14,8 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `theme.js` | Theme choice (Auto, Light, Dark). Runs in `<head>` before `styles.css`, saves the choice in `localStorage` (`apexdaily-theme`) and sets `data-theme` and `data-theme-mode` on `<html>`. |
 | `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, theme switch, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
 | `i18n/` | One JSON file per language (`en`, `es`, `fr`, `pt`, `de`, `ar`, `hi`, `id`) with the UI strings used by `[data-i18n]` elements. |
-| `assets/logo.png` | Apex Warrior emblem. Used in the header, featured card and favicon. |
+| `assets/logo.png` | Full Apex Warrior emblem (512x512). Used in the featured card, post cards, footer, author line and JSON-LD `logo`. |
+| `assets/logo-header.webp` | Small logo (192x192, 16 KB, WebP) made from `assets/logo.png`. Used in the header, footer, author line and author box of every page instead of the full file, so pages load faster. |
 | `opengraph-image.png` | 1200x630 share image in the teal and navy palette. Used as `og:image` by every page. |
 | `about.html`, `privacy.html`, `contact.html`, `terms.html` | Compliance pages for ad network review. |
 | `community.html` | Community page with the house rules and GitHub Discussions comments through giscus (live, category Announcements). |
@@ -27,6 +28,7 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `robots.txt`, `sitemap.xml` | SEO files that point to `https://apexdaily.work/`. `robots.txt` allows all pages and names the sitemap. `sitemap.xml` is built by `scripts/generate-sitemap.mjs`. |
 | `sitemap.html` | Human-readable sitemap page. The article list is read live from `posts.json`. Linked from the footer of every page. |
 | `scripts/generate-sitemap.mjs` | Small Node script with no dependencies. Rebuilds `sitemap.xml` from the static page list and `posts.json`. |
+| `scripts/add-goatcounter.mjs` | Adds the GoatCounter visitor counter snippet just before `</body>` on every public HTML page (root, `tools/`, `posts/`). Safe to run again: pages that already have it are skipped. Skips `google*.html` verification files. |
 | `feed.xml` | RSS 2.0 feed of all posts, built from `posts.json`. Linked from every page with `<link rel="alternate">` and from `subscribe.html`. Rebuild it when you add a post (or regenerate with a small script). |
 | `404.html` | Not-found page used by GitHub Pages. Links back to the home page, tools, community and contact. |
 | `how-it-works.html` | How-it-works page for the free tools and the planned social media tools (not live yet). Linked from the footer of every page and from the home page and tools hub. |
@@ -114,6 +116,17 @@ node scripts/generate-sitemap.mjs
 The script uses the `date` in `posts.json` for each article and the last git commit date for the other pages. `robots.txt`, the footer "Sitemap" link and `sitemap.html` need no change.
 
 Base URL: the site uses https://apexdaily.work/. It is set as BASE at the top of scripts/generate-sitemap.mjs.
+
+## Visitor analytics (GoatCounter)
+
+Every public HTML page has this snippet once, just before `</body>`:
+
+```html
+<script data-goatcounter="https://apexdaily.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+```
+
+It counts page views for `apexdaily.goatcounter.com` (no cookies, no IP addresses stored; see the Privacy Policy). When you add a page, copy an existing page or run `node scripts/add-goatcounter.mjs` after adding it. The script skips `google*.html` verification files. The site has no Content Security Policy, so nothing blocks the script.
 
 ## Ads (Google AdSense)
 
