@@ -11,7 +11,8 @@ Static blog for **apexdaily.work**, built for GitHub Pages. No backend, no build
 | `posts/` | One complete HTML file per article. Each file has its own meta tags, Open Graph tags, JSON-LD and a self-referencing canonical URL of `posts/<slug>.html`. |
 | `posts.json` | The list of posts: `slug`, `title`, `date`, `category`, `author`, `excerpt`, `readTime`, `tags`, `file`. |
 | `styles.css` | The only stylesheet. Mobile-first, cool teal and navy theme, Nunito from Google Fonts. |
-| `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
+| `theme.js` | Theme choice (Auto, Light, Dark). Runs in `<head>` before `styles.css`, saves the choice in `localStorage` (`apexdaily-theme`) and sets `data-theme` and `data-theme-mode` on `<html>`. |
+| `script.js` | Header menu (hover and keyboard Tools and More dropdowns), language switcher, theme switch, mobile drawer, homepage sections, FAQ accordion, back-to-top, `post.html` template. |
 | `i18n/` | One JSON file per language (`en`, `es`, `fr`, `pt`, `de`, `ar`, `hi`, `id`) with the UI strings used by `[data-i18n]` elements. |
 | `assets/logo.png` | Full Apex Warrior emblem (512x512). Used in the featured card, post cards, footer, author line and JSON-LD `logo`. |
 | `assets/logo-header.webp` | Small logo (192x192, 16 KB, WebP) made from `assets/logo.png`. Used in the header, footer, author line and author box of every page instead of the full file, so pages load faster. |
@@ -163,6 +164,12 @@ Setup notes:
 - **Newsletter and follow (`subscribe.html`).** There is no email newsletter and no email form. The page explains how to follow new guides with the RSS feed `feed.xml` or the Community page. If you add a newsletter provider later, update `subscribe.html`, `privacy.html` and the FAQ answer on `index.html` together so they stay accurate.
 - **Contact.** The main contact is `info@apexdaily.work` (mailto link), listed in `contact.html`, `about.html`, `privacy.html`, `terms.html`, the home page FAQ and the Organization JSON-LD on `index.html`. GitHub Discussions (`https://github.com/burrell001-max/ApexDaily/discussions`) stays as a second option. If you change the address, update those places together.
 - **Older duplicate guides.** The URLs `posts/plan-your-week-15-minutes.html`, `posts/declutter-one-room-weekend.html` and `posts/desk-stretches.html` are now small redirect pages (`noindex`) that send readers to the newer guides. They are not in `posts.json` or `sitemap.xml`.
+
+## Theme (Auto, Light, Dark)
+
+The header has a round theme button (half circle = Auto, sun = Light, moon = Dark). Click it to cycle Auto, Light and Dark. On mobile the same choice is in the hamburger drawer as a "Theme" row with three buttons. The choice is saved in the browser (`localStorage` key `apexdaily-theme`). **Auto** follows the device setting (`prefers-color-scheme`), the same as before the button existed. **Light** and **Dark** override the device setting.
+
+`theme.js` runs in `<head>` before `styles.css`, so the saved theme shows with no flash. It sets `data-theme="light"` or `data-theme="dark"` and `data-theme-mode` on `<html>`, and it sets both `theme-color` tags to the `content` colour for the theme on screen. In `styles.css` the dark palette lives under `html[data-theme="dark"]`, not inside a media query, so keep that pattern when you add dark rules. A new page needs the two `theme-color` meta tags, `<script src="theme.js"></script>` before `styles.css`, the header theme button and the drawer Theme row (copy them from any page).
 
 ## Languages
 

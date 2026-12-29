@@ -38,5 +38,9 @@
   "consent.decline": "Ablehnen, nur nötig",
   "ad.settings": "Werbe-Einstellungen",
   "tools.shorts": "Shorts-Maker",
-  "tools.autopost": "Automatische Facebook-Seitenbeiträge"
+  "tools.autopost": "Automatische Facebook-Seitenbeiträge",
+  "nav.theme": "Design",
+  "nav.themeauto": "Automatisch",
+  "nav.themelight": "Hell",
+  "nav.themedark": "Dunkel"
 }

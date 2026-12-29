@@ -38,5 +38,9 @@
   "consent.decline": "मना करें, केवल आवश्यक",
   "ad.settings": "विज्ञापन सेटिंग्स",
   "tools.shorts": "शॉर्ट्स मेकर",
-  "tools.autopost": "फेसबुक पेज ऑटो पोस्ट"
+  "tools.autopost": "फेसबुक पेज ऑटो पोस्ट",
+  "nav.theme": "थीम",
+  "nav.themeauto": "ऑटो",
+  "nav.themelight": "हल्का",
+  "nav.themedark": "गहरा"
 }

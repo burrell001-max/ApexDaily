@@ -38,5 +38,9 @@
   "consent.decline": "Decline, necessary only",
   "ad.settings": "Ad settings",
   "tools.shorts": "Shorts Maker",
-  "tools.autopost": "Facebook Page Auto Post"
+  "tools.autopost": "Facebook Page Auto Post",
+  "nav.theme": "Theme",
+  "nav.themeauto": "Auto",
+  "nav.themelight": "Light",
+  "nav.themedark": "Dark"
 }

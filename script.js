@@ -453,6 +453,7 @@
       langState.en = loaded[0] || {};
       langState.strings = info.code === "en" ? langState.en : (loaded[1] && Object.keys(loaded[1]).length ? loaded[1] : langState.en);
       window.apexApplyI18n(document);
+      syncThemeUi();
       document.dispatchEvent(new CustomEvent("apexdaily:lang", { detail: { code: info.code } }));
     });
   }
@@ -565,6 +566,53 @@
       if (btn) setLanguage(btn.getAttribute("data-lang"), true);
     });
   }
+
+  /* ---------- Theme switch (Auto, Light, Dark) ---------- */
+  /* The saved choice and the resolved theme are applied by theme.js in <head>.
+     This part keeps the header button and drawer buttons in step with it. */
+
+  var themeAPI = window.apexTheme || null;
+  var themeToggle = $("#theme-toggle");
+  var themeOpts = $$(".theme-opt");
+  var THEME_ORDER = ["auto", "light", "dark"];
+
+  function themeModeLabel(mode) {
+    if (mode === "light") return t("nav.themelight", "Light");
+    if (mode === "dark") return t("nav.themedark", "Dark");
+    return t("nav.themeauto", "Auto");
+  }
+
+  function syncThemeUi() {
+    var mode = themeAPI ? themeAPI.getMode() : "auto";
+    themeOpts.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-mode") === mode ? "true" : "false");
+    });
+    if (themeToggle) {
+      var label = t("nav.theme", "Theme") + ": " + themeModeLabel(mode);
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("title", label);
+    }
+  }
+
+  function setThemeMode(mode) {
+    if (!themeAPI) return;
+    themeAPI.setMode(mode);
+    syncThemeUi();
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var mode = themeAPI ? themeAPI.getMode() : "auto";
+      setThemeMode(THEME_ORDER[(THEME_ORDER.indexOf(mode) + 1) % THEME_ORDER.length]);
+    });
+  }
+  themeOpts.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setThemeMode(btn.getAttribute("data-theme-mode"));
+    });
+  });
+  document.addEventListener("apexdaily:theme", syncThemeUi);
+  syncThemeUi();
 
   /* ---------- Sticky header (shrinks a little after 40px of scroll) ---------- */
 

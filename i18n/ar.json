@@ -38,5 +38,9 @@
   "consent.decline": "رفض، الضروري فقط",
   "ad.settings": "إعدادات الإعلانات",
   "tools.shorts": "صانع الشورتس",
-  "tools.autopost": "نشر تلقائي على صفحة فيسبوك"
+  "tools.autopost": "نشر تلقائي على صفحة فيسبوك",
+  "nav.theme": "المظهر",
+  "nav.themeauto": "تلقائي",
+  "nav.themelight": "فاتح",
+  "nav.themedark": "داكن"
 }
