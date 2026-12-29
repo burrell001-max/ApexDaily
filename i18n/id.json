@@ -38,5 +38,9 @@
   "consent.decline": "Tolak, hanya yang perlu",
   "ad.settings": "Pengaturan iklan",
   "tools.shorts": "Pembuat Shorts",
-  "tools.autopost": "Posting Otomatis Halaman Facebook"
+  "tools.autopost": "Posting Otomatis Halaman Facebook",
+  "nav.theme": "Tema",
+  "nav.themeauto": "Otomatis",
+  "nav.themelight": "Terang",
+  "nav.themedark": "Gelap"
 }

@@ -11,7 +11,9 @@
   <meta name="theme-color" content="#0B1724" media="(prefers-color-scheme: dark)">
   <meta name="google-adsense-account" content="ca-pub-5783852883880667">
   <link rel="icon" href="https://apexdaily.work/favicon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
   <style>
+    :root { color-scheme: light dark; }
     body { margin: 0; background: #f7faf9; color: #12263a; font-family: Nunito, "Segoe UI", Arial, sans-serif; line-height: 1.6; }
     main { max-width: 620px; margin: 0 auto; padding: 64px 20px; text-align: center; }
     h1 { color: #12263a; font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
@@ -19,12 +21,11 @@
     a { color: #0b5a54; font-weight: 700; }
     ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     li a { display: inline-block; padding: 10px 18px; border-radius: 999px; background: #0f766e; color: #ffffff; text-decoration: none; }
-      @media (prefers-color-scheme: dark) {
-      body { background: #0b1724; color: #f2f7f9; }
-      h1 { color: #f2f7f9; }
-      a { color: #5eead4; }
-      li a { background: #0f766e; color: #ffffff; }
-    }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html[data-theme="dark"] body { background: #0b1724; color: #f2f7f9; }
+    html[data-theme="dark"] h1 { color: #f2f7f9; }
+    html[data-theme="dark"] a { color: #5eead4; }
+    html[data-theme="dark"] li a { background: #0f766e; color: #ffffff; }
   </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667"
      crossorigin="anonymous"></script>

@@ -18,7 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="alternate" type="application/rss+xml" title="ApexDaily Blog" href="feed.xml">
-  <link rel="stylesheet" href="./styles.css?v=20261228d">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261229a">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ApexDaily Blog">
@@ -94,6 +95,11 @@
 
       </nav>
       <div class="header-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Theme" title="Theme">
+          <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
         <div class="lang-switch" id="lang-switch">
           <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
             <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
@@ -125,6 +131,14 @@
         <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="drawer-lang-list" id="drawer-lang-list" role="group" aria-label="Language" hidden></div>
+    </div>
+    <div class="drawer-theme">
+      <span class="drawer-theme-label" id="drawer-theme-label" data-i18n="nav.theme">Theme</span>
+      <div class="theme-seg" role="group" aria-labelledby="drawer-theme-label">
+        <button type="button" class="theme-opt" data-theme-mode="auto" aria-pressed="true" data-i18n="nav.themeauto">Auto</button>
+        <button type="button" class="theme-opt" data-theme-mode="light" aria-pressed="false" data-i18n="nav.themelight">Light</button>
+        <button type="button" class="theme-opt" data-theme-mode="dark" aria-pressed="false" data-i18n="nav.themedark">Dark</button>
+      </div>
     </div>
     <div class="drawer-nav">
       <a href="index.html"><span data-i18n="nav.home">Home</span></a>
@@ -279,6 +293,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=20261228b" defer></script>
+  <script src="./script.js?v=20261229a" defer></script>
 </body>
 </html>

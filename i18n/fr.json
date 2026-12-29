@@ -38,5 +38,9 @@
   "consent.decline": "Refuser, strictement nécessaire",
   "ad.settings": "Paramètres des annonces",
   "tools.shorts": "Créateur de Shorts",
-  "tools.autopost": "Publication automatique sur page Facebook"
+  "tools.autopost": "Publication automatique sur page Facebook",
+  "nav.theme": "Thème",
+  "nav.themeauto": "Auto",
+  "nav.themelight": "Clair",
+  "nav.themedark": "Sombre"
 }
