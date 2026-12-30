@@ -622,5 +622,7 @@
   "weekend": "akhir pekan",
   "weekly planning": "perencanaan mingguan",
   "wellbeing": "kesejahteraan",
-  "workspace": "ruang kerja"
+  "workspace": "ruang kerja",
+  "ui.tool.defaultSubscription": "Langganan",
+  "ui.tool.removeItem": "Hapus {name}"
 }

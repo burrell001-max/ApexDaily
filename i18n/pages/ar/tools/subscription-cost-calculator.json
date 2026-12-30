@@ -12,5 +12,7 @@
   "Subscriptions on the list": "الاشتراكات في القائمة",
   "The list lives in memory only. Reload the page or close the tab and it is gone. No account, no sign-up and no data leaves your device.": "تبقى القائمة في الذاكرة فقط. أعد تحميل الصفحة أو أغلق علامة التبويب وستختفي. لا يوجد حساب ولا تسجيل، ولا تغادر أي بيانات جهازك.",
   "Type the name and the monthly price of one subscription, then press Add subscription. Add as many as you like. The calculator adds the prices up and multiplies the monthly total by 12 to show the yearly cost. Remove any item with its Remove button. If a plan is billed yearly, divide the yearly price by 12 to get the monthly figure.": "اكتب الاسم والسعر الشهري لاشتراك واحد، ثم اضغط على <strong>إضافة اشتراك</strong>. أضف ما تشاء منها. تقوم الآلة الحاسبة بجمع الأسعار وضرب الإجمالي الشهري في 12 لإظهار التكلفة السنوية. أزل أي عنصر باستخدام زر <strong>إزالة</strong>. إذا كانت الخطة تُفوتر سنويًا، فاقسم السعر السنوي على 12 للحصول على المبلغ الشهري.",
-  "Yearly total": "المجموع السنوي"
+  "Yearly total": "المجموع السنوي",
+  "Enter a monthly price above 0.": "أدخل سعرًا شهريًا أكبر من 0.",
+  "Remove": "إزالة"
 }

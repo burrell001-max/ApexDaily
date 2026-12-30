@@ -16,5 +16,12 @@
   "Save each month to reach it by": "Sparen Sie jeden Monat, um es bis zu diesem Datum zu erreichen",
   "Still to save": "Noch zu sparen",
   "This is general information, not financial advice.": "Dies sind allgemeine Informationen, keine Finanzberatung.",
-  "Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.": "Ermitteln Sie ein Notfallfondsziel für 3 oder 6 Monate und legen Sie fest, wie viel Sie jeden Monat sparen müssen, um es bis zu einem von Ihnen gewählten Datum zu erreichen."
+  "Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.": "Ermitteln Sie ein Notfallfondsziel für 3 oder 6 Monate und legen Sie fest, wie viel Sie jeden Monat sparen müssen, um es bis zu einem von Ihnen gewählten Datum zu erreichen.",
+  "You have already saved this target.": "Sie haben dieses Ziel bereits erreicht.",
+  "your date": "Ihr Datum",
+  "Pick a date": "Datum wählen",
+  "Add a target date to see the monthly saving.": "Fügen Sie ein Zieldatum hinzu, um die monatliche Sparsumme zu sehen.",
+  "today or earlier": "heute oder früher",
+  "Pick a future date": "Zukünftiges Datum wählen",
+  "Choose a date in the future to see the monthly saving.": "Wählen Sie ein Datum in der Zukunft, um die monatliche Sparsumme zu sehen."
 }

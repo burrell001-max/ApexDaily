@@ -622,5 +622,7 @@
   "weekend": "عطلة نهاية الأسبوع",
   "weekly planning": "التخطيط الأسبوعي",
   "wellbeing": "الرفاهية",
-  "workspace": "مساحة العمل"
+  "workspace": "مساحة العمل",
+  "ui.tool.defaultSubscription": "اشتراك",
+  "ui.tool.removeItem": "إزالة {name}"
 }

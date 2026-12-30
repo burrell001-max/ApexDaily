@@ -2962,6 +2962,9 @@ body.menu-open {
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.08;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .page-header p {

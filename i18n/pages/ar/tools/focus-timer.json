@@ -16,5 +16,6 @@
   "Reset": "إعادة ضبط",
   "Soft chime when a block ends": "رنين ناعم عند انتهاء فترة التركيز",
   "Start": "ابدأ",
-  "When the focus block ends, the timer moves to a 15-minute break by itself. When the break ends, it is ready for another focus block. Tick Soft chime if you want a gentle two-note tone when a block ends; it is off by default and plays from your browser, with no sound files and no network.": "عندما تنتهي فترة التركيز، ينتقل المؤقت إلى استراحة مدتها 15 دقيقة بمفرده. عندما تنتهي الاستراحة، يكون جاهزًا لفترة تركيز أخرى. حدد <strong>رنين ناعم</strong> إذا كنت تريد نغمة لطيفة من نغمتين عند انتهاء فترة التركيز؛ يكون الرنين متوقفًا افتراضيًا ويُشغَّل من متصفحك، بدون ملفات صوت ولا شبكة."
+  "When the focus block ends, the timer moves to a 15-minute break by itself. When the break ends, it is ready for another focus block. Tick Soft chime if you want a gentle two-note tone when a block ends; it is off by default and plays from your browser, with no sound files and no network.": "عندما تنتهي فترة التركيز، ينتقل المؤقت إلى استراحة مدتها 15 دقيقة بمفرده. عندما تنتهي الاستراحة، يكون جاهزًا لفترة تركيز أخرى. حدد <strong>رنين ناعم</strong> إذا كنت تريد نغمة لطيفة من نغمتين عند انتهاء فترة التركيز؛ يكون الرنين متوقفًا افتراضيًا ويُشغَّل من متصفحك، بدون ملفات صوت ولا شبكة.",
+  "Break": "استراحة"
 }
