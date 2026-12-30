@@ -298,7 +298,7 @@
       btn.type = "button";
       btn.className = "tool-remove";
       btn.textContent = window.apexTs ? window.apexTs("Remove") : "Remove";
-      btn.setAttribute("aria-label", "Remove " + item.name);
+      btn.setAttribute("aria-label", window.apexTf ? window.apexTf("ui.tool.removeItem", { name: item.name }) : "Remove " + item.name);
       btn.addEventListener("click", function () { items.splice(index, 1); render(); });
       li.appendChild(label);
       li.appendChild(btn);
@@ -312,7 +312,7 @@
   }
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var name = nameInput.value.trim() || "Subscription";
+    var name = nameInput.value.trim() || (window.apexTf ? window.apexTf("ui.tool.defaultSubscription") : "Subscription");
     var price = parseFloat(priceInput.value);
     if (!isFinite(price) || price <= 0) { hint.textContent = "Enter a monthly price above 0."; priceInput.focus(); return; }
     items.push({ name: name, price: price });

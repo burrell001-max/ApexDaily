@@ -115,7 +115,7 @@
   "ui.fb.noPageConnected": "No Page connected yet. Press \"Connect Facebook\", then pick your Page.",
   "ui.fb.statusNeedsReconnect": "Needs reconnect",
   "ui.fb.statusExpiring": "Token expires soon",
-  "ui.fb.statusConnected": "Connected \u00b7 {date}",
+  "ui.fb.statusConnected": "Connected · {date}",
   "ui.fb.facebookPage": "Facebook Page",
   "ui.fb.selected": "Selected",
   "ui.fb.usePage": "Use this Page",
@@ -191,8 +191,8 @@
   "ui.sm.noVideoChosen": "No video chosen yet.",
   "ui.sm.fileTooLarge": "File too large. This tool works with videos up to 600 MB. Cut the video into shorter parts and try again.",
   "ui.sm.fileIsTooLarge": "File is too large.",
-  "ui.sm.checkingVideo": "{name} \u2014 {size} MB. Checking the video...",
-  "ui.sm.readyToTranscribe": "{name} \u2014 {size} MB, {duration} long. Ready to transcribe.",
+  "ui.sm.checkingVideo": "{name} — {size} MB. Checking the video...",
+  "ui.sm.readyToTranscribe": "{name} — {size} MB, {duration} long. Ready to transcribe.",
   "ui.sm.fileCannotBeUsed": "This file cannot be used.",
   "ui.sm.videoOpenTimeout": "This video is taking too long to open. The format may be unsupported or the file may be broken. Try an MP4 (H.264).",
   "ui.sm.unsupportedOrBroken": "Unsupported format or broken video. Try an MP4 (H.264).",
@@ -311,5 +311,7 @@
   "ui.sm.errEngine": "the video engine did not load",
   "ui.sm.logFontFallback": "The caption font did not load. The export uses a fallback font.",
   "ui.sm.logEngineError": "The video engine reported an error while exporting.",
-  "ui.sm.genericError": "Something went wrong. Reload the page and try again."
+  "ui.sm.genericError": "Something went wrong. Reload the page and try again.",
+  "ui.tool.defaultSubscription": "Subscription",
+  "ui.tool.removeItem": "Remove {name}"
 }

@@ -622,5 +622,7 @@
   "weekend": "सप्ताहांत",
   "weekly planning": "साप्ताहिक योजना",
   "wellbeing": "भलाई",
-  "workspace": "कार्यस्थान"
+  "workspace": "कार्यस्थान",
+  "ui.tool.defaultSubscription": "सदस्यता",
+  "ui.tool.removeItem": "{name} हटाएँ"
 }

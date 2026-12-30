@@ -13,5 +13,6 @@
   "The list lives in memory only. Reload the page or close the tab and it is gone. No account, no sign-up and no data leaves your device.": "A lista fica apenas na memória. Recarregue a página ou feche a guia e ela desaparece. Não precisa de conta nem de inscrição, e nenhum dado sai do seu dispositivo.",
   "Type the name and the monthly price of one subscription, then press Add subscription. Add as many as you like. The calculator adds the prices up and multiplies the monthly total by 12 to show the yearly cost. Remove any item with its Remove button. If a plan is billed yearly, divide the yearly price by 12 to get the monthly figure.": "Digite o nome e o preço mensal de uma assinatura e pressione <strong>Adicionar assinatura</strong>. Adicione quantos quiser. A calculadora soma os preços e multiplica o total mensal por 12 para mostrar o custo anual. Remova qualquer item com o botão <strong>Remover</strong>. Se um plano for cobrado anualmente, divida o preço anual por 12 para obter o valor mensal.",
   "Yearly total": "Total anual",
-  "Enter a monthly price above 0.": "Insira um preço mensal acima de 0."
+  "Enter a monthly price above 0.": "Insira um preço mensal acima de 0.",
+  "Remove": "Remover"
 }

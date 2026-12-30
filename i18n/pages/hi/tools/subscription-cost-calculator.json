@@ -13,5 +13,6 @@
   "The list lives in memory only. Reload the page or close the tab and it is gone. No account, no sign-up and no data leaves your device.": "सूची केवल मेमोरी में रहती है। पृष्ठ को फिर से लोड करें या टैब बंद करें, और यह चली जाएगी। कोई खाता नहीं, कोई साइन-अप नहीं, और कोई भी डेटा आपके डिवाइस से बाहर नहीं जाता।",
   "Type the name and the monthly price of one subscription, then press Add subscription. Add as many as you like. The calculator adds the prices up and multiplies the monthly total by 12 to show the yearly cost. Remove any item with its Remove button. If a plan is billed yearly, divide the yearly price by 12 to get the monthly figure.": "एक सदस्यता का नाम और मासिक मूल्य टाइप करें, फिर <strong>सदस्यता जोड़ें</strong> दबाएँ। जितनी चाहें, उतनी जोड़ें। कैलकुलेटर कीमतों को जोड़ता है और वार्षिक लागत दिखाने के लिए मासिक कुल को 12 से गुणा करता है। किसी भी आइटम को उसके <strong>हटाएँ</strong> बटन से हटाएँ। यदि किसी योजना का भुगतान सालाना होता है, तो मासिक राशि पाने के लिए वार्षिक मूल्य को 12 से विभाजित करें।",
   "Yearly total": "वार्षिक कुल",
-  "Enter a monthly price above 0.": "0 से ऊपर मासिक मूल्य दर्ज करें।"
+  "Enter a monthly price above 0.": "0 से ऊपर मासिक मूल्य दर्ज करें।",
+  "Remove": "हटाएँ"
 }

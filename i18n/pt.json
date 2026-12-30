@@ -622,5 +622,7 @@
   "weekend": "fim de semana",
   "weekly planning": "planejamento semanal",
   "wellbeing": "bem-estar",
-  "workspace": "espaço de trabalho"
+  "workspace": "espaço de trabalho",
+  "ui.tool.defaultSubscription": "Assinatura",
+  "ui.tool.removeItem": "Remover {name}"
 }

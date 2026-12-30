@@ -13,5 +13,6 @@
   "The list lives in memory only. Reload the page or close the tab and it is gone. No account, no sign-up and no data leaves your device.": "Daftarnya hanya tersimpan di memori. Muat ulang halaman atau tutup tab, maka daftarnya akan hilang. Tidak ada akun, tidak ada pendaftaran, dan tidak ada data yang keluar dari perangkat Anda.",
   "Type the name and the monthly price of one subscription, then press Add subscription. Add as many as you like. The calculator adds the prices up and multiplies the monthly total by 12 to show the yearly cost. Remove any item with its Remove button. If a plan is billed yearly, divide the yearly price by 12 to get the monthly figure.": "Ketikkan nama dan harga bulanan untuk satu langganan, lalu tekan <strong>Tambahkan langganan</strong>. Tambahkan sebanyak yang Anda suka. Kalkulator menjumlahkan harga dan mengalikan total bulanan dengan 12 untuk menampilkan biaya tahunan. Hapus item apa pun dengan tombol <strong>Hapus</strong>. Jika paket ditagih setiap tahun, bagi harga tahunan dengan 12 untuk mendapatkan angka bulanannya.",
   "Yearly total": "Total tahunan",
-  "Enter a monthly price above 0.": "Masukkan harga bulanan di atas 0."
+  "Enter a monthly price above 0.": "Masukkan harga bulanan di atas 0.",
+  "Remove": "Hapus"
 }
