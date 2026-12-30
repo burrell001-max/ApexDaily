@@ -16,5 +16,12 @@
   "Save each month to reach it by": "ادخر كل شهر للوصول إليه بحلول ذلك التاريخ",
   "Still to save": "لا يزال يتعين ادخاره",
   "This is general information, not financial advice.": "هذه معلومات عامة وليست نصيحة مالية.",
-  "Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.": "حدد هدفًا لصندوق الطوارئ يبلغ 3 أو 6 أشهر، وحدد المبلغ الذي تريد ادخاره كل شهر للوصول إليه بحلول التاريخ الذي تختاره."
+  "Work out a 3 or 6 month emergency fund target and how much to save each month to reach it by a date you choose.": "حدد هدفًا لصندوق الطوارئ يبلغ 3 أو 6 أشهر، وحدد المبلغ الذي تريد ادخاره كل شهر للوصول إليه بحلول التاريخ الذي تختاره.",
+  "You have already saved this target.": "لقد ادخرت هذا الهدف بالفعل.",
+  "your date": "تاريخك",
+  "Pick a date": "اختر تاريخًا",
+  "Add a target date to see the monthly saving.": "أضف تاريخ الهدف لرؤية مبلغ الادخار الشهري.",
+  "today or earlier": "اليوم أو قبل ذلك",
+  "Pick a future date": "اختر تاريخًا مستقبليًا",
+  "Choose a date in the future to see the monthly saving.": "اختر تاريخًا في المستقبل لرؤية مبلغ الادخار الشهري."
 }

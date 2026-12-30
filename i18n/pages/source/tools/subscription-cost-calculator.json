@@ -12,5 +12,6 @@
   "Subscriptions on the list": "Subscriptions on the list",
   "The list lives in memory only. Reload the page or close the tab and it is gone. No account, no sign-up and no data leaves your device.": "The list lives in memory only. Reload the page or close the tab and it is gone. No account, no sign-up and no data leaves your device.",
   "Type the name and the monthly price of one subscription, then press Add subscription. Add as many as you like. The calculator adds the prices up and multiplies the monthly total by 12 to show the yearly cost. Remove any item with its Remove button. If a plan is billed yearly, divide the yearly price by 12 to get the monthly figure.": "Type the name and the monthly price of one subscription, then press <strong>Add subscription</strong>. Add as many as you like. The calculator adds the prices up and multiplies the monthly total by 12 to show the yearly cost. Remove any item with its <strong>Remove</strong> button. If a plan is billed yearly, divide the yearly price by 12 to get the monthly figure.",
-  "Yearly total": "Yearly total"
+  "Yearly total": "Yearly total",
+  "Enter a monthly price above 0.": "Enter a monthly price above 0."
 }
