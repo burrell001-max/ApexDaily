@@ -1,5 +1,5 @@
 {
-  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "يتم احتساب وجبات الإفطار والغداء والوجبات الخفيفة من نفس الميزانية الأسبوعية، لذا قم بتخطيطها من المبلغ المتبقي بعد العشاء. يمتد الرقم الشهري إلى 52 أسبوعًا على 12 شهرًا، وهو تقدير أفضل من مجرد ضرب الأسبوع في أربعة.",
+  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "تُخصم وجبات الإفطار والغداء والوجبات الخفيفة من الميزانية الأسبوعية نفسها، لذا خطط لها من المبلغ المتبقي بعد وجبات العشاء. توزع القيمة الشهرية 52 أسبوعًا على 12 شهرًا، وهو تقدير أفضل من مجرد ضرب قيمة أسبوع واحد في أربعة.",
   "Enter a weekly budget above 0.": "أدخل ميزانية أسبوعية أعلى من 0.",
   "Enter at least 1 person and 1 dinner.": "أدخل ما لا يقل عن 1 شخص و1 عشاء.",
   "Enter the amount you want to spend on groceries each week, the number of people you cook for, and how many dinners you plan to cook at home. The calculator divides the budget by the number of meals (dinners multiplied by people) to give a per-meal, per-person figure you can check a recipe against.": "أدخل المبلغ الذي تريد إنفاقه على البقالة كل أسبوع، وعدد الأشخاص الذين تطبخ لهم، وعدد وجبات العشاء التي تخطط لطهيها في المنزل. تقوم الآلة الحاسبة بتقسيم الميزانية على عدد الوجبات (العشاء مضروبًا في عدد الأشخاص) للحصول على رقم لكل وجبة ولكل شخص يمكنك التحقق من الوصفة مقابله.",
@@ -9,10 +9,10 @@
   "Monthly estimate (52 weeks / 12)": "التقدير الشهري (52 أسبوع / 12)",
   "People you cook for": "الأشخاص الذين تطبخ لهم",
   "Per meal, per person": "لكل وجبة، للشخص الواحد",
-  "Planned dinners this week": "العشاء المخطط له هذا الأسبوع",
-  "Read the guide: a grocery budget that works": "اقرأ الدليل: ميزانية البقالة التي تعمل",
+  "Planned dinners this week": "وجبات العشاء المخططة لهذا الأسبوع",
+  "Read the guide: a grocery budget that works": "اقرأ الدليل: ميزانية بقالة فعّالة",
   "Turn a weekly food budget, the number of people and the dinners you plan into a simple per-meal budget.": "قم بتحويل ميزانية الطعام الأسبوعية وعدد الأشخاص ووجبات العشاء التي تخطط لها إلى ميزانية بسيطة لكل وجبة.",
   "Weekly grocery budget ($)": "ميزانية البقالة الأسبوعية ($)",
   "Weekly total": "المجموع الأسبوعي",
-  "Work it out": "العمل بها"
+  "Work it out": "احسب"
 }

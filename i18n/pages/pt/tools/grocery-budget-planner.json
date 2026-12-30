@@ -1,5 +1,5 @@
 {
-  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "Cafés da manhã, almoços e lanches saem do mesmo orçamento semanal, então planeje-os a partir do valor que sobra após os jantares. O valor mensal distribui 52 semanas por 12 meses, o que é uma estimativa melhor do que simplesmente multiplicar uma semana por quatro.",
+  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "Cafés da manhã, almoços e lanches saem do mesmo orçamento semanal, então planeje-os com o valor que sobra depois dos jantares. O valor mensal considera 52 semanas em 12 meses, o que é uma estimativa melhor do que simplesmente multiplicar uma semana por quatro.",
   "Enter a weekly budget above 0.": "Insira um orçamento semanal acima de 0.",
   "Enter at least 1 person and 1 dinner.": "Insira pelo menos 1 pessoa e 1 jantar.",
   "Enter the amount you want to spend on groceries each week, the number of people you cook for, and how many dinners you plan to cook at home. The calculator divides the budget by the number of meals (dinners multiplied by people) to give a per-meal, per-person figure you can check a recipe against.": "Insira o valor que deseja gastar em compras por semana, o número de pessoas para quem você cozinha e quantos jantares planeja preparar em casa. A calculadora divide o orçamento pelo número de refeições (jantares multiplicados por pessoas) para fornecer um valor por refeição e por pessoa com o qual você pode verificar uma receita.",
@@ -14,5 +14,5 @@
   "Turn a weekly food budget, the number of people and the dinners you plan into a simple per-meal budget.": "Transforme um orçamento alimentar semanal, o número de pessoas e os jantares que você planeja em um orçamento simples por refeição.",
   "Weekly grocery budget ($)": "Orçamento semanal de compras ($)",
   "Weekly total": "Total semanal",
-  "Work it out": "Resolva isso"
+  "Work it out": "Calcular"
 }

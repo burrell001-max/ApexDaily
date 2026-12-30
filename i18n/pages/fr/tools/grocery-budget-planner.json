@@ -1,7 +1,7 @@
 {
-  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "Les petits déjeuners, déjeuners et collations proviennent du même budget hebdomadaire, alors planifiez-les à partir du montant qui reste après les dîners. Le chiffre mensuel s'étale de 52 semaines sur 12 mois, ce qui constitue une meilleure estimation que de simplement multiplier une semaine par quatre.",
+  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "Les petits déjeuners, déjeuners et collations sont payés avec le même budget hebdomadaire, alors planifiez-les à partir du montant qui reste après les dîners. Le chiffre mensuel répartit 52 semaines sur 12 mois, ce qui est une meilleure estimation que de simplement multiplier une semaine par quatre.",
   "Enter a weekly budget above 0.": "Saisissez un budget hebdomadaire supérieur à 0.",
-  "Enter at least 1 person and 1 dinner.": "Entrez au moins 1 personne et 1 dîner.",
+  "Enter at least 1 person and 1 dinner.": "Indiquez au moins 1 personne et 1 dîner.",
   "Enter the amount you want to spend on groceries each week, the number of people you cook for, and how many dinners you plan to cook at home. The calculator divides the budget by the number of meals (dinners multiplied by people) to give a per-meal, per-person figure you can check a recipe against.": "Entrez le montant que vous souhaitez dépenser en épicerie chaque semaine, le nombre de personnes pour lesquelles vous cuisinez et le nombre de dîners que vous prévoyez cuisiner à la maison. La calculatrice divise le budget par le nombre de repas (dîners multipliés par personnes) pour obtenir un chiffre par repas et par personne avec lequel vous pouvez vérifier une recette.",
   "Grocery Budget Planner | ApexDaily Blog": "Planificateur de budget d’épicerie | ApexDaily Blog",
   "Grocery budget planner | ApexDaily Blog": "Planificateur de budget d’épicerie | ApexDaily Blog",
@@ -10,9 +10,9 @@
   "People you cook for": "Les personnes pour qui vous cuisinez",
   "Per meal, per person": "Par repas, par personne",
   "Planned dinners this week": "Dîners prévus cette semaine",
-  "Read the guide: a grocery budget that works": "Lire le guide : un budget épicerie qui marche",
+  "Read the guide: a grocery budget that works": "Lire le guide : un budget d'épicerie qui fonctionne",
   "Turn a weekly food budget, the number of people and the dinners you plan into a simple per-meal budget.": "Transformez un budget alimentaire hebdomadaire, le nombre de personnes et les dîners que vous prévoyez en un simple budget par repas.",
   "Weekly grocery budget ($)": "Budget d'épicerie hebdomadaire ($)",
   "Weekly total": "Total hebdomadaire",
-  "Work it out": "Résolvez-le"
+  "Work it out": "Calculer"
 }
