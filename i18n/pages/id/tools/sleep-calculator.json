@@ -1,18 +1,18 @@
 {
-  ", go to bed at": ", pergi tidur jam",
-  ", wake up at": ", bangun jam",
-  "11:00 PM": "11:00 sore",
+  ", go to bed at": ", pergi tidur pukul",
+  ", wake up at": ", bangun pukul",
+  "11:00 PM": "11:00 malam",
   "7:00 AM": "7:00 pagi",
   "Enter a wake-up time to see bedtimes based on 90-minute sleep cycles, or enter a bedtime to see suggested wake-up times.": "Masukkan waktu bangun untuk melihat waktu tidur berdasarkan siklus tidur 90 menit, atau masukkan waktu tidur untuk melihat waktu bangun yang disarankan.",
   "I plan to go to bed at": "Saya berencana untuk tidur pukul",
   "I want to wake up at": "Saya ingin bangun jam",
-  "If you go to bed at": "Jika Anda pergi tidur jam",
-  "If you wake up at": "Jika Anda bangun jam",
-  "It works the other way too. Enter the time you plan to go to bed and you get four suggested wake-up times. Try one for a week and see how you feel; most people find four or five cycles suit them best.": "Ia juga bekerja sebaliknya. Masukkan waktu yang Anda rencanakan untuk tidur dan Anda mendapatkan empat waktu bangun yang disarankan. Cobalah satu selama seminggu dan lihat bagaimana perasaan Anda; kebanyakan orang menganggap empat atau lima siklus paling cocok untuk mereka.",
+  "If you go to bed at": "Jika Anda pergi tidur pukul",
+  "If you wake up at": "Jika Anda bangun pukul",
+  "It works the other way too. Enter the time you plan to go to bed and you get four suggested wake-up times. Try one for a week and see how you feel; most people find four or five cycles suit them best.": "Ini juga berlaku sebaliknya. Masukkan waktu yang Anda rencanakan untuk tidur dan Anda akan mendapatkan empat waktu bangun yang disarankan. Cobalah salah satunya selama seminggu dan lihat bagaimana perasaan Anda; kebanyakan orang merasa empat atau lima siklus paling cocok untuk mereka.",
   "Read the guide: a bedtime routine for better sleep": "Baca panduannya: rutinitas sebelum tidur untuk tidur lebih nyenyak",
   "Show my sleep times": "Tunjukkan waktu tidur saya",
   "Sleep Calculator | ApexDaily Blog": "Kalkulator Tidur | ApexDaily Blog",
   "Sleep calculator | ApexDaily Blog": "Kalkulator tidur | ApexDaily Blog",
-  "Sleep moves through cycles that last about 90 minutes each. Waking in the middle of deep sleep leaves you groggy, so the calculator counts back in whole cycles from the time you want to wake up. It also adds 15 minutes to fall asleep. The result shows four bedtimes for 9, 7.5, 6 and 4.5 hours of sleep.": "Tidur berpindah melalui siklus yang masing-masing berlangsung sekitar 90 menit. Bangun di tengah tidur nyenyak membuat Anda grogi, sehingga kalkulator menghitung mundur seluruh siklus sejak Anda ingin bangun. Ini juga menambah 15 menit untuk tertidur. Hasilnya menunjukkan empat waktu tidur untuk 9, 7.5, 6 dan 4.5 jam tidur.",
-  "This is a rough guide, not medical advice. If you often have trouble sleeping, talk to a doctor.": "Ini adalah panduan kasar, bukan nasihat medis. Jika Anda sering sulit tidur, konsultasikan dengan dokter."
+  "Sleep moves through cycles that last about 90 minutes each. Waking in the middle of deep sleep leaves you groggy, so the calculator counts back in whole cycles from the time you want to wake up. It also adds 15 minutes to fall asleep. The result shows four bedtimes for 9, 7.5, 6 and 4.5 hours of sleep.": "Tidur berjalan melalui siklus yang masing-masing berlangsung sekitar 90 menit. Bangun di tengah tidur nyenyak membuat Anda lemas dan mengantuk, sehingga kalkulator menghitung mundur dalam siklus penuh dari waktu yang Anda inginkan untuk bangun. Kalkulator juga menambahkan 15 menit untuk tertidur. Hasilnya menunjukkan empat waktu tidur untuk 9, 7.5, 6 dan 4.5 jam tidur.",
+  "This is a rough guide, not medical advice. If you often have trouble sleeping, talk to a doctor.": "Ini hanya perkiraan, bukan nasihat medis. Jika Anda sering sulit tidur, konsultasikan dengan dokter."
 }

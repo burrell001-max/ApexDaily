@@ -1,18 +1,18 @@
 {
-  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "नाश्ता, दोपहर का भोजन और नाश्ता एक ही साप्ताहिक बजट से आते हैं, इसलिए रात के खाने के बाद जो राशि बचती है उसी से योजना बनाएं। मासिक आंकड़ा 52 सप्ताहों में 12 महीनों में फैलता है, जो कि केवल एक सप्ताह को चार से गुणा करने से बेहतर अनुमान है।",
+  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "सुबह का नाश्ता, दोपहर का भोजन और स्नैक्स एक ही साप्ताहिक बजट से आते हैं, इसलिए रात के खाने के बाद बची राशि से उनकी योजना बनाएं। मासिक अनुमान 52 सप्ताह को 12 महीनों में बाँटता है, जो केवल एक सप्ताह को चार से गुणा करने से बेहतर अनुमान है।",
   "Enter a weekly budget above 0.": "0 से ऊपर का साप्ताहिक बजट दर्ज करें।",
-  "Enter at least 1 person and 1 dinner.": "कम से कम 1 व्यक्ति और 1 रात्रि भोज दर्ज करें।",
-  "Enter the amount you want to spend on groceries each week, the number of people you cook for, and how many dinners you plan to cook at home. The calculator divides the budget by the number of meals (dinners multiplied by people) to give a per-meal, per-person figure you can check a recipe against.": "वह राशि दर्ज करें जो आप प्रत्येक सप्ताह किराने के सामान पर खर्च करना चाहते हैं, आप कितने लोगों के लिए खाना बनाते हैं, और आप घर पर कितने रात्रिभोज पकाने की योजना बनाते हैं। कैलकुलेटर बजट को भोजन की संख्या (रात के खाने को लोगों से गुणा करने पर) से विभाजित करता है ताकि प्रति भोजन, प्रति व्यक्ति का आंकड़ा दिया जा सके जिसके आधार पर आप एक नुस्खा की जांच कर सकें।",
+  "Enter at least 1 person and 1 dinner.": "कम से कम 1 व्यक्ति और 1 रात का खाना दर्ज करें।",
+  "Enter the amount you want to spend on groceries each week, the number of people you cook for, and how many dinners you plan to cook at home. The calculator divides the budget by the number of meals (dinners multiplied by people) to give a per-meal, per-person figure you can check a recipe against.": "वह राशि दर्ज करें जो आप हर सप्ताह किराने के सामान पर खर्च करना चाहते हैं, आप कितने लोगों के लिए खाना बनाते हैं, और आप घर पर कितने रात के खाने पकाने की योजना बनाते हैं। कैलकुलेटर बजट को भोजन की संख्या (रात के खाने को लोगों से गुणा करने पर) से विभाजित करता है ताकि प्रति भोजन, प्रति व्यक्ति का आंकड़ा मिल सके, जिससे आप किसी रेसिपी की तुलना कर सकें।",
   "Grocery Budget Planner | ApexDaily Blog": "किराना बजट योजनाकार | ApexDaily Blog",
   "Grocery budget planner | ApexDaily Blog": "किराना बजट योजनाकार | ApexDaily Blog",
-  "Meals planned": "भोजन की योजना बनाई गई",
+  "Meals planned": "नियोजित भोजन",
   "Monthly estimate (52 weeks / 12)": "मासिक अनुमान (52 सप्ताह / 12)",
   "People you cook for": "जिन लोगों के लिए आप खाना बनाते हैं",
   "Per meal, per person": "प्रति भोजन, प्रति व्यक्ति",
-  "Planned dinners this week": "इस सप्ताह रात्रिभोज की योजना बनाई",
+  "Planned dinners this week": "इस सप्ताह नियोजित रात के खाने",
   "Read the guide: a grocery budget that works": "गाइड पढ़ें: एक किराना बजट जो काम करता है",
   "Turn a weekly food budget, the number of people and the dinners you plan into a simple per-meal budget.": "साप्ताहिक भोजन बजट, लोगों की संख्या और आपके द्वारा नियोजित रात्रिभोज को एक साधारण प्रति-भोजन बजट में बदलें।",
   "Weekly grocery budget ($)": "साप्ताहिक किराना बजट ($)",
   "Weekly total": "साप्ताहिक कुल",
-  "Work it out": "इसका हल करना"
+  "Work it out": "गणना करें"
 }

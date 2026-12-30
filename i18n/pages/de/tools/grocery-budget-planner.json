@@ -1,5 +1,5 @@
 {
-  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "Frühstück, Mittagessen und Snacks stammen aus demselben Wochenbudget. Planen Sie diese daher aus dem Betrag, der nach dem Abendessen übrig bleibt. Die monatliche Zahl verteilt sich auf 52 Wochen über 12 Monate. Dies ist eine bessere Schätzung, als einfach eine Woche mit vier zu multiplizieren.",
+  "Breakfasts, lunches and snacks come out of the same weekly budget, so plan those from the amount that is left after dinners. The monthly figure spreads 52 weeks over 12 months, which is a better estimate than simply multiplying a week by four.": "Frühstück, Mittagessen und Snacks werden aus demselben Wochenbudget bezahlt. Planen Sie sie daher mit dem Betrag, der nach den Abendessen übrig bleibt. Die Monatszahl verteilt 52 Wochen auf 12 Monate. Das ist eine bessere Schätzung, als einfach eine Woche mit vier zu multiplizieren.",
   "Enter a weekly budget above 0.": "Geben Sie ein Wochenbudget über 0 ein.",
   "Enter at least 1 person and 1 dinner.": "Geben Sie mindestens 1 Person und 1 Abendessen ein.",
   "Enter the amount you want to spend on groceries each week, the number of people you cook for, and how many dinners you plan to cook at home. The calculator divides the budget by the number of meals (dinners multiplied by people) to give a per-meal, per-person figure you can check a recipe against.": "Geben Sie den Betrag ein, den Sie jede Woche für Lebensmittel ausgeben möchten, die Anzahl der Personen, für die Sie kochen, und wie viele Abendessen Sie zu Hause zubereiten möchten. Der Rechner dividiert das Budget durch die Anzahl der Mahlzeiten (Abendessen multipliziert mit Personen), um einen Wert pro Mahlzeit und pro Person zu erhalten, anhand dessen Sie ein Rezept vergleichen können.",
@@ -7,12 +7,12 @@
   "Grocery budget planner | ApexDaily Blog": "Lebensmittelbudgetplaner | ApexDaily Blog",
   "Meals planned": "Mahlzeiten geplant",
   "Monthly estimate (52 weeks / 12)": "Monatliche Schätzung (52 Wochen / 12)",
-  "People you cook for": "Menschen, für die du kochst",
+  "People you cook for": "Personen, für die Sie kochen",
   "Per meal, per person": "Pro Mahlzeit, pro Person",
   "Planned dinners this week": "Geplante Abendessen diese Woche",
   "Read the guide: a grocery budget that works": "Lesen Sie den Leitfaden: Ein Lebensmittelbudget, das funktioniert",
   "Turn a weekly food budget, the number of people and the dinners you plan into a simple per-meal budget.": "Wandeln Sie ein wöchentliches Essensbudget, die Anzahl der Personen und die Abendessen, die Sie planen, in ein einfaches Budget pro Mahlzeit um.",
   "Weekly grocery budget ($)": "Wöchentliches Lebensmittelbudget ($)",
   "Weekly total": "Wöchentliche Summe",
-  "Work it out": "Mach es aus"
+  "Work it out": "Berechnen"
 }
