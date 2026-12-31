@@ -293,6 +293,17 @@
   var hint = document.getElementById("ef-hint");
   var result = document.getElementById("ef-result");
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function pageLocale() {
+    var code = document.documentElement.getAttribute("lang") || "en";
+    return code === "en" ? "en-US" : code + "-u-nu-latn";
+  }
+  function formatDate(d) {
+    try {
+      return d.toLocaleDateString(pageLocale(), { month: "short", day: "numeric", year: "numeric" });
+    } catch (error) {
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+  }
   function isoDate(d) {
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
@@ -315,7 +326,7 @@
     var chosen = dateEl.value ? new Date(dateEl.value + "T00:00:00") : null;
     hint.textContent = "";
     if (left === 0) {
-      dateLabel.textContent = dateEl.value || "your date";
+      dateLabel.textContent = chosen && !isNaN(chosen.getTime()) ? formatDate(chosen) : "your date";
       monthlyEl.textContent = money(0);
       hint.textContent = "You have already saved this target.";
     } else if (!chosen || isNaN(chosen.getTime())) {
@@ -332,7 +343,7 @@
         hint.textContent = "Choose a date in the future to see the monthly saving.";
       } else {
         var monthsLeft = Math.max(1, Math.round(days / 30.44));
-        dateLabel.textContent = chosen.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        dateLabel.textContent = formatDate(chosen);
         monthlyEl.textContent = money(Math.ceil(left / monthsLeft));
         hint.textContent = window.apexTf ? window.apexTf(monthsLeft === 1 ? "ui.tool.aboutMonth" : "ui.tool.aboutMonths", { n: monthsLeft }) : "About " + monthsLeft + (monthsLeft === 1 ? " month" : " months") + " from today.";
       }
