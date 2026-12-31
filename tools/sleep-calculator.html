@@ -288,13 +288,19 @@
     if (h > 23 || min > 59) return null;
     return h * 60 + min;
   }
+  function pageLocale() {
+    var code = document.documentElement.getAttribute("lang") || "en";
+    return code === "en" ? "en-US" : code + "-u-nu-latn";
+  }
   function fmt(mins) {
     var total = ((mins % 1440) + 1440) % 1440;
     var h24 = Math.floor(total / 60), m = total % 60;
-    var suffix = h24 >= 12 ? "PM" : "AM";
-    var h12 = h24 % 12;
-    if (h12 === 0) h12 = 12;
-    return h12 + ":" + (m < 10 ? "0" : "") + m + " " + suffix;
+    if (window.Intl && Intl.DateTimeFormat) {
+      try {
+        return new Intl.DateTimeFormat(pageLocale(), { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, h24, m));
+      } catch (error) { /* fall back to 24-hour time */ }
+    }
+    return (h24 < 10 ? "0" : "") + h24 + ":" + (m < 10 ? "0" : "") + m;
   }
   function fill(listId, start, sign) {
     var ul = document.getElementById(listId);
